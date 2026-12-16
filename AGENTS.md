@@ -134,10 +134,10 @@ through the stack. Trace it end to end before you add a feature:
 
 ## Effect (v4, pinned)
 
-`effect` is pinned to **`4.1.4`** across the workspace. The paired version is
-**`drizzle-orm@1.0.0-rc.5`**. Read `docs/adr/0014-track-the-stable-effect-and-drizzle-pair.md`
+`effect` is pinned to **`4.2.1`** across the workspace. The paired version is
+**`drizzle-orm@1.0.0-rc.6`**. Read `docs/adr/0014-track-the-stable-effect-and-drizzle-pair.md`
 before you change either pin. Never mask a dangling Drizzle import with `skipLibCheck` or a tsconfig
-path shim. Effect 4.1 uses the stable `effect/sql` path segment; the `effect/unstable/*` paths no longer
+path shim. Effect 4.2 uses the stable `effect/sql` path segment; the `effect/unstable/*` paths no longer
 exist. Before you write Effect code, read `node_modules/effect/AGENTS.md` if present, and search
 `node_modules/effect/src` for the exact API. Do not assume v3 shapes.
 
@@ -167,11 +167,11 @@ Conventions:
 - **Effect is server-only.** Do not import `effect` from browser code, from `packages/ui`, or from a route
   component.
 
-### Effect 4.1 API cheat sheet
+### Effect 4.2 API cheat sheet
 
 These differ from both v3 and the rc line. Verified against the installed package:
 
-| Need                             | At 4.1.4                                                                                                                                                                                                  |
+| Need                             | At 4.2.1                                                                                                                                                                                                  |
 | -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Import paths                     | `effect/http`, `effect/sql`, `effect/rpc`. There is **no** `effect/unstable/*` path segment.                                                                                                               |
 | Service definition               | `class X extends Context.Service<X, Shape>()("pkg/X") { static readonly layer = Layer.effect(X, ...) }`, then `X.of({ ... })`. **`Effect.Service`, `Context.Tag` and `Context.GenericTag` do not exist.** |
@@ -183,7 +183,7 @@ These differ from both v3 and the rc line. Verified against the installed packag
 | Boundary decode                  | `Schema.decodeUnknownEffect` / `Schema.decodeUnknownSync`. There is no plain `decodeUnknown`.                                                                                                             |
 | Dates                            | `Schema.Date` and `Schema.DateTimeUtc` are **self** schemas (they accept `Date` / `DateTime.Utc` values). String decoding is on `Schema.DateFromString` and `Schema.DateTimeUtcFromString`.               |
 | Bun runtime                      | `import { BunRuntime } from "@effect/platform-bun"` → `BunRuntime.runMain(effect)`. `BunServices.layer` provides filesystem/path/stdio/crypto/terminal/spawner.                                           |
-| Drizzle                          | `drizzle-orm/effect-postgres` exports `makeWithDefaults` / `EffectPgDatabase`; it requires a `PgClient` from `@effect/sql-pg`. Pinned at `1.0.0-rc.5`.                                                      |
+| Drizzle                          | `drizzle-orm/effect-postgres` exports `makeWithDefaults` / `EffectPgDatabase`; it requires a `PgClient` from `@effect/sql-pg`. Pinned at `1.0.0-rc.6`.                                                      |
 
 ## Logging
 
@@ -308,7 +308,7 @@ The shadcn CLI generates `packages/ui` (`bun run --filter @acme/ui ui -- add <na
 style on Base UI. You then fix the output by hand. Two post-steps are necessary on every `add`, because the
 registry is written for Next.js:
 
-1. **Repair `cn` imports.** shadcn 4.21.0 writes `import { cn } from "cn"` and installs the unrelated npm
+1. **Repair `cn` imports.** shadcn 4.24.1 writes `import { cn } from "cn"` and installs the unrelated npm
    package `cn`. Every import must become `from "#lib/utils"`. Remove the `cn` dependency from
    `packages/ui/package.json`. Do this in the same commit as the `add`.
 2. **Strip `"use client"`.** There is no RSC boundary in this app. The directive is dead code that only

@@ -19,14 +19,14 @@
   "dependencies": {
     "@acme/db": "workspace:*",
     "@acme/env": "workspace:*",
-    "@better-auth/drizzle-adapter": "1.7.26",
-    "better-auth": "1.7.26",
-    "effect": "4.1.4"
+    "@better-auth/drizzle-adapter": "1.7.30",
+    "better-auth": "1.7.30",
+    "effect": "4.2.1"
   },
   "devDependencies": {
     "@acme/oxlint-config": "workspace:*",
     "@acme/typescript-config": "workspace:*",
-    "auth": "1.7.26",
+    "auth": "1.7.30",
     "typescript": "7.0.2"
   }
 }
