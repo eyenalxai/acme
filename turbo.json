@@ -1,7 +1,6 @@
 {
   "$schema": "https://turborepo.dev/schema.json",
   "ui": "tui",
-  "agentGuidance": true,
   "globalDependencies": [
     ".env.schema",
     ".env.development",

@@ -4,8 +4,7 @@ A full-stack web-app starter with no product domain. TanStack Start and React 19
 the browser. Effect v4, oRPC, Drizzle and Better Auth run on the server. varlock manages
 the environment, shadcn/ui provides the components, and Bun and Turbo provide the
 tooling. The Notes example is the end-to-end reference that shows how to wire a
-feature. [AGENTS.md](./AGENTS.md) is the operating manual, [GLOSSARY.md](./GLOSSARY.md)
-holds the domain vocabulary, and [docs/adr](./docs/adr) holds the decisions.
+feature. [AGENTS.md](./AGENTS.md) is the operating manual.
 
 ## Requirements
 
@@ -33,8 +32,6 @@ needs `BETTER_AUTH_SECRET`, `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET` in `.e
 The load fails in every environment when one of them is missing. Staging and production
 receive every value as an injected environment variable. `bunx varlock load` checks the
 current environment. `bunx varlock load --agent` prints the environment as redacted JSON.
-The full arrangement is in [AGENTS.md](./AGENTS.md#environment): which file wins, and
-which commands can reach 1Password.
 
 ## GitHub sign-in
 
