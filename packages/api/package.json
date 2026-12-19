@@ -12,8 +12,10 @@
   },
   "scripts": {
     "tsc": "tsc --noEmit",
-    "format": "oxfmt",
-    "lint": "oxlint --type-aware --fix --no-error-on-unmatched-pattern"
+    "format": "oxfmt --check",
+    "format:fix": "oxfmt",
+    "lint": "oxlint --type-aware",
+    "lint:fix": "oxlint --type-aware --fix"
   },
   "dependencies": {
     "@acme/db": "workspace:*",
