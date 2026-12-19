@@ -11,6 +11,7 @@
   "type": "module",
   "scripts": {
     "dev": "turbo run dev --framework-inference=false",
+    "dev:worktree": "bun scripts/dev-worktree.ts",
     "build": "bun run codegen && bun run typegen && turbo run build",
     "typegen": "turbo run typegen",
     "codegen": "turbo run codegen",
