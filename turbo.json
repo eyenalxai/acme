@@ -1,66 +1,177 @@
 {
   "$schema": "https://turborepo.dev/schema.json",
-  "ui": "tui",
-  "globalDependencies": [
-    ".env.schema",
-    ".env.development",
-    "oxlint.config.ts",
-    "packages/oxlint-config/src/**",
-    "packages/oxlint-config/package.json",
-    "packages/typescript-config/*.json",
-    "apps/*/oxlint.config.ts",
-    "packages/*/oxlint.config.ts"
-  ],
-  "globalEnv": ["NODE_ENV", "APP_ENV", "VARLOCK_ENV", "APP_URL", "GITHUB_CLIENT_ID"],
-  "globalPassThroughEnv": [
-    "DATABASE_URL",
-    "BETTER_AUTH_SECRET",
-    "GITHUB_CLIENT_SECRET",
-    "OP_TOKEN"
-  ],
+  "ui": "stream",
+  "envMode": "strict",
   "tasks": {
-    "dev": {
-      "dependsOn": ["^tsc"],
+    "transit": {
+      "dependsOn": ["^transit"]
+    },
+    "codegen": {
       "cache": false,
-      "persistent": true
-    },
-    "build": {
-      "dependsOn": ["^tsc"],
-      "outputs": [".output/**", "dist/**"],
-      "inputs": ["src/**", "public/**", "*.config.*", "tsconfig.json"]
-    },
-    "tsc": {
-      "dependsOn": ["^tsc"],
-      "inputs": ["src/**/*.ts", "src/**/*.tsx", "*.config.*", "tsconfig.json", "package.json"]
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/.env.schema"],
+      "outputs": ["src/env.d.ts"]
     },
     "typegen": {
-      "dependsOn": ["^tsc"],
-      "outputs": ["src/routeTree.gen.ts"],
-      "inputs": ["src/routes/**", "vite.config.*", "tsr.config.json"]
+      "dependsOn": ["transit"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "src/routes/**",
+        "vite.config.*",
+        "tsr.config.json"
+      ],
+      "outputs": ["src/routeTree.gen.ts"]
+    },
+    "tsc": {
+      "dependsOn": ["transit"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "src/**/*.ts",
+        "src/**/*.tsx",
+        "tsconfig.json",
+        "$TURBO_ROOT$/.env.schema",
+        "$TURBO_ROOT$/packages/typescript-config/**"
+      ],
+      "outputs": []
+    },
+    "build": {
+      "dependsOn": ["transit", "typegen"],
+      "env": [
+        "APP_ENV",
+        "NODE_ENV",
+        "VARLOCK_ENV",
+        "APP_URL",
+        "GITHUB_CLIENT_ID"
+      ],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "src/**",
+        "public/**",
+        "*.config.*",
+        "tsconfig.json",
+        "$TURBO_ROOT$/.env.schema",
+        "$TURBO_ROOT$/.env.development",
+        "$TURBO_ROOT$/packages/typescript-config/**"
+      ],
+      "outputs": [".output/**", "dist/**"]
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true,
+      "passThroughEnv": [
+        "APP_ENV",
+        "NODE_ENV",
+        "VARLOCK_ENV",
+        "DATABASE_URL",
+        "BETTER_AUTH_SECRET",
+        "GITHUB_CLIENT_ID",
+        "GITHUB_CLIENT_SECRET",
+        "OP_TOKEN",
+        "APP_URL",
+        "PORTLESS",
+        "PORTLESS_URL",
+        "PORT",
+        "HOST"
+      ]
     },
     "format": {
-      "dependsOn": ["^format"],
-      "inputs": ["src/**", "*.config.*", "*.json", "*.jsonc"]
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/.oxfmtrc.json"],
+      "outputs": [],
+      "outputLogs": "errors-only"
+    },
+    "format:fix": {
+      "cache": false
     },
     "lint": {
-      "dependsOn": ["^lint"],
-      "inputs": ["src/**", "*.config.*", "tsconfig.json", "package.json"]
+      "dependsOn": ["transit"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "src/**/*.ts",
+        "src/**/*.tsx",
+        "tsconfig.json",
+        "oxlint.config.ts",
+        "$TURBO_ROOT$/oxlint.config.ts",
+        "$TURBO_ROOT$/packages/oxlint-config/src/**",
+        "$TURBO_ROOT$/packages/oxlint-config/package.json",
+        "$TURBO_ROOT$/packages/oxlint-config/oxlint.config.ts",
+        "$TURBO_ROOT$/packages/typescript-config/**",
+        "$TURBO_ROOT$/.env.schema"
+      ],
+      "outputs": [],
+      "outputLogs": "errors-only"
+    },
+    "lint:fix": {
+      "cache": false
     },
     "db:generate": {
-      "cache": false
+      "cache": false,
+      "passThroughEnv": [
+        "APP_ENV",
+        "NODE_ENV",
+        "VARLOCK_ENV",
+        "APP_URL",
+        "DATABASE_URL",
+        "BETTER_AUTH_SECRET",
+        "GITHUB_CLIENT_ID",
+        "GITHUB_CLIENT_SECRET",
+        "OP_TOKEN"
+      ]
     },
     "db:migrate": {
-      "cache": false
+      "cache": false,
+      "passThroughEnv": [
+        "APP_ENV",
+        "NODE_ENV",
+        "VARLOCK_ENV",
+        "APP_URL",
+        "DATABASE_URL",
+        "BETTER_AUTH_SECRET",
+        "GITHUB_CLIENT_ID",
+        "GITHUB_CLIENT_SECRET",
+        "OP_TOKEN"
+      ]
     },
     "db:push": {
-      "cache": false
+      "cache": false,
+      "passThroughEnv": [
+        "APP_ENV",
+        "NODE_ENV",
+        "VARLOCK_ENV",
+        "APP_URL",
+        "DATABASE_URL",
+        "BETTER_AUTH_SECRET",
+        "GITHUB_CLIENT_ID",
+        "GITHUB_CLIENT_SECRET",
+        "OP_TOKEN"
+      ]
     },
     "db:studio": {
       "cache": false,
-      "persistent": true
+      "persistent": true,
+      "passThroughEnv": [
+        "APP_ENV",
+        "NODE_ENV",
+        "VARLOCK_ENV",
+        "APP_URL",
+        "DATABASE_URL",
+        "BETTER_AUTH_SECRET",
+        "GITHUB_CLIENT_ID",
+        "GITHUB_CLIENT_SECRET",
+        "OP_TOKEN"
+      ]
     },
     "auth:generate": {
-      "cache": false
+      "cache": false,
+      "passThroughEnv": [
+        "APP_ENV",
+        "NODE_ENV",
+        "VARLOCK_ENV",
+        "APP_URL",
+        "DATABASE_URL",
+        "BETTER_AUTH_SECRET",
+        "GITHUB_CLIENT_ID",
+        "GITHUB_CLIENT_SECRET",
+        "OP_TOKEN"
+      ]
     }
   }
 }

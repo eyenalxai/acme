@@ -10,9 +10,11 @@
     "build": "vite build",
     "start": "varlock run --path ../.. -- bun --bun dist/server/server.js",
     "typegen": "tsr generate",
-    "tsc": "bun run typegen && tsc --noEmit",
-    "format": "oxfmt",
-    "lint": "oxlint --type-aware --fix --no-error-on-unmatched-pattern"
+    "tsc": "tsc --noEmit",
+    "format": "oxfmt --check",
+    "format:fix": "oxfmt",
+    "lint": "oxlint --type-aware",
+    "lint:fix": "oxlint --type-aware --fix"
   },
   "dependencies": {
     "@acme/api": "workspace:*",
