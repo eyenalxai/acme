@@ -5,8 +5,8 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "dev": "portless run --prefix \"\"",
-    "dev:app": "vite dev",
+    "dev": "portless",
+    "dev:app": "bun ../../scripts/with-dev-origin.ts vite dev",
     "build": "vite build",
     "start": "varlock run --path ../.. -- bun --bun dist/server/server.js",
     "typegen": "tsr generate",
