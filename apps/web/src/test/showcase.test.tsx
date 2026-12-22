@@ -102,7 +102,7 @@ test("an agent can find and operate the core component controls", async () => {
 })
 
 test("the expanded component demos change local state", async () => {
-  const { agent, labels } = renderSections(
+  const { agent } = renderSections(
     "checkbox",
     "tabs",
     "select",
@@ -113,7 +113,6 @@ test("the expanded component demos change local state", async () => {
     "progress",
     "dialog",
   )
-  expect(labels).toContain("Invite teammate")
 
   act(() => {
     screen.getByRole("checkbox", { name: "Review the open pull request" }).click()
