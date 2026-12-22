@@ -12,7 +12,7 @@
   },
   "scripts": {
     "codegen": "varlock codegen --path ../.. && oxfmt src/env.d.ts",
-    "tsc": "tsc --noEmit",
+    "tsc": "tsrs --noEmit",
     "format": "oxfmt --check",
     "format:fix": "oxfmt",
     "lint": "oxlint --type-aware",
@@ -24,7 +24,6 @@
   "devDependencies": {
     "@acme/oxlint-config": "workspace:*",
     "@acme/typescript-config": "workspace:*",
-    "typescript": "7.0.2",
     "varlock": "1.26.0"
   }
 }
