@@ -1,3 +1,4 @@
+import { AnimatedNumber } from "@acme/ui/components/animated-number"
 import { Button } from "@acme/ui/components/button"
 import {
   Progress,
@@ -74,11 +75,17 @@ const ProgressSection = () => {
               Reset upload
             </Button>
             <output className="text-sm leading-normal text-muted-foreground" aria-live="polite">
-              {running
-                ? `Uploading… ${Math.round(progress)}%`
-                : progress >= 100
-                  ? "Upload complete"
-                  : "Ready to upload"}
+              {running ? (
+                <AnimatedNumber
+                  value={Math.round(progress)}
+                  duration={300}
+                  format={(value) => `Uploading… ${Math.round(value)}%`}
+                />
+              ) : progress >= 100 ? (
+                "Upload complete"
+              ) : (
+                "Ready to upload"
+              )}
             </output>
           </div>
         </div>

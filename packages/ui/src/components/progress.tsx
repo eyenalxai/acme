@@ -9,6 +9,7 @@ import * as React from "react"
 
 import type { WithClassName } from "#lib/props"
 
+import { AnimatedNumberText } from "#components/animated-number"
 import { cn } from "#lib/utils"
 
 type ProgressProps = WithClassName<React.ComponentProps<typeof ProgressPrimitive>>
@@ -55,12 +56,17 @@ function ProgressLabel({ className, ...props }: ProgressLabelProps) {
 
 type ProgressValueProps = WithClassName<React.ComponentProps<typeof ProgressValuePrimitive>>
 
-function ProgressValue({ className, ...props }: ProgressValueProps) {
+function ProgressValue({ className, children, ...props }: ProgressValueProps) {
   return (
     <ProgressValuePrimitive
       className={cn("text-sm text-muted-foreground tabular-nums", className)}
       {...props}
-    />
+    >
+      {children ??
+        ((state) => {
+          return <AnimatedNumberText text={state.text} duration={300} />
+        })}
+    </ProgressValuePrimitive>
   )
 }
 

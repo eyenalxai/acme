@@ -14,6 +14,7 @@ import * as React from "react"
 
 import type { WithClassName } from "#lib/props"
 
+import { AnimatedNumberText } from "#components/animated-number"
 import { cn } from "#lib/utils"
 
 type SliderProps<Value extends number | number[] = number | number[]> = WithClassName<
@@ -55,7 +56,10 @@ type SliderIndicatorProps = WithClassName<React.ComponentProps<typeof SliderIndi
 function SliderIndicator({ className, ...props }: SliderIndicatorProps) {
   return (
     <SliderIndicatorPrimitive
-      className={cn("absolute h-full rounded-full bg-primary", className)}
+      className={cn(
+        "absolute h-full rounded-full bg-primary transition-[inset-inline-start,width,bottom,height] duration-150 ease-out data-[dragging]:transition-none motion-reduce:transition-none",
+        className,
+      )}
       {...props}
     />
   )
@@ -67,7 +71,7 @@ function SliderThumb({ className, ...props }: SliderThumbProps) {
   return (
     <SliderThumbPrimitive
       className={cn(
-        "block size-4 rounded-full border border-primary bg-background shadow-sm transition-[box-shadow,scale] duration-150 ease-out outline-none select-none has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/50 active:scale-95 data-disabled:pointer-events-none data-disabled:opacity-50 motion-reduce:transition-none",
+        "block size-4 rounded-full border border-primary bg-background shadow-sm transition-[inset-inline-start,inset-inline-end,bottom,translate,box-shadow,scale] duration-150 ease-out outline-none select-none has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/50 active:scale-95 data-[dragging]:transition-none data-disabled:pointer-events-none data-disabled:opacity-50 motion-reduce:transition-none",
         className,
       )}
       {...props}
@@ -77,12 +81,17 @@ function SliderThumb({ className, ...props }: SliderThumbProps) {
 
 type SliderValueProps = WithClassName<React.ComponentProps<typeof SliderValuePrimitive>>
 
-function SliderValue({ className, ...props }: SliderValueProps) {
+function SliderValue({ className, children, ...props }: SliderValueProps) {
   return (
     <SliderValuePrimitive
       className={cn("text-sm text-muted-foreground tabular-nums", className)}
       {...props}
-    />
+    >
+      {children ??
+        ((state) => {
+          return <AnimatedNumberText text={state.text} duration={140} />
+        })}
+    </SliderValuePrimitive>
   )
 }
 

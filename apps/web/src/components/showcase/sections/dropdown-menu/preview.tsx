@@ -1,19 +1,20 @@
+import { AutoHeight } from "@acme/ui/components/auto-height"
 import { Badge } from "@acme/ui/components/badge"
 import { Button } from "@acme/ui/components/button"
 
 import type { Project } from "@/components/showcase/sections/dropdown-menu/project"
 
-import { densityPadding } from "@/components/showcase/sections/dropdown-menu/project"
+import { densityLabel, densityPadding } from "@/components/showcase/sections/dropdown-menu/project"
 
 const ProjectPreview = ({ project, onClose }: { project: Project; onClose: () => void }) => (
-  <div className="overflow-hidden rounded-xl bg-card text-card-foreground ring-1 ring-foreground/10">
+  <AutoHeight className="overflow-hidden rounded-xl bg-card text-card-foreground ring-1 ring-foreground/10">
     <div className="flex flex-wrap items-center gap-2 border-b px-4 py-3">
       <span className="text-sm leading-snug font-medium">{project.name}</span>
       <Badge variant={project.location === "Inbox" ? "info" : "secondary"} size="sm">
         {project.location}
       </Badge>
       <Badge variant="outline" size="sm">
-        {project.density}
+        {densityLabel[project.density]}
       </Badge>
       {project.open ? (
         <Badge variant="success" size="sm">
@@ -60,7 +61,7 @@ const ProjectPreview = ({ project, onClose }: { project: Project; onClose: () =>
         ) : null}
       </div>
     </div>
-  </div>
+  </AutoHeight>
 )
 
 export { ProjectPreview }

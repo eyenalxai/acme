@@ -1,6 +1,7 @@
 import { cva, type VariantProps } from "class-variance-authority"
 import * as React from "react"
 
+import { AnimatedNumber } from "#components/animated-number"
 import { cn } from "#lib/utils"
 
 const badgeVariants = cva(
@@ -30,13 +31,17 @@ const badgeVariants = cva(
 
 type BadgeProps = React.ComponentProps<"span"> & VariantProps<typeof badgeVariants>
 
-function Badge({ className, variant = "default", size = "default", ...props }: BadgeProps) {
+function Badge({
+  className,
+  variant = "default",
+  size = "default",
+  children,
+  ...props
+}: BadgeProps) {
   return (
-    <span
-      data-slot="badge"
-      className={cn(badgeVariants({ variant, size, className }))}
-      {...props}
-    />
+    <span data-slot="badge" className={cn(badgeVariants({ variant, size, className }))} {...props}>
+      {typeof children === "number" ? <AnimatedNumber value={children} duration={220} /> : children}
+    </span>
   )
 }
 

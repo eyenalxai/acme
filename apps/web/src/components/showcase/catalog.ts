@@ -33,7 +33,7 @@ const showcaseComponents = [
   { id: "card", label: "Card", Section: CardSection },
   { id: "checkbox", label: "Checkbox", Section: CheckboxSection },
   { id: "dialog", label: "Dialog", Section: DialogSection },
-  { id: "dropdown-menu", label: "Dropdown menu", Section: DropdownMenuSection },
+  { id: "dropdown-menu", label: "Dropdown", Section: DropdownMenuSection },
   { id: "empty", label: "Empty", Section: EmptySection },
   { id: "input", label: "Input", Section: InputSection },
   { id: "item", label: "Item", Section: ItemSection },

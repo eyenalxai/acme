@@ -13,7 +13,7 @@
   },
   "scripts": {
     "codegen": "varlock codegen --path ../.. && oxfmt src/env.d.ts",
-    "tsc": "tsrs --noEmit",
+    "typecheck": "tsrs --noEmit",
     "format": "oxfmt --check",
     "format:fix": "oxfmt",
     "lint": "oxlint --type-aware",

@@ -21,7 +21,7 @@
       ],
       "outputs": ["src/routeTree.gen.ts"]
     },
-    "tsc": {
+    "typecheck": {
       "dependsOn": ["transit", "typegen"],
       "inputs": [
         "$TURBO_DEFAULT$",

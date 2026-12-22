@@ -1,3 +1,4 @@
+import { AnimatedNumber } from "@acme/ui/components/animated-number"
 import { Switch } from "@acme/ui/components/switch"
 import { useState } from "react"
 
@@ -79,7 +80,10 @@ const SwitchSection = () => {
             className="rounded-lg bg-muted/50 px-3 py-2 text-sm leading-normal text-muted-foreground"
             aria-live="polite"
           >
-            {enabledCount} of 3 settings on
+            <AnimatedNumber
+              value={enabledCount}
+              format={(value) => `${Math.round(value)} of 3 settings on`}
+            />
             {emailNotifications ? " · email mentions" : ""}
             {weeklyDigest ? " · Monday digest" : ""}
             {publicProfile ? " · public profile" : ""}

@@ -1,3 +1,5 @@
+import { AnimatedList } from "@acme/ui/components/animated-list"
+import { Collapsible, CollapsiblePanel } from "@acme/ui/components/collapsible"
 import {
   SidebarContent,
   SidebarFooter,
@@ -18,7 +20,6 @@ import {
   SidebarSeparator,
 } from "@acme/ui/components/sidebar"
 import {
-  ChevronDownIcon,
   ChevronRightIcon,
   ClockIcon,
   HouseIcon,
@@ -156,32 +157,34 @@ const SidebarNav = ({
                 >
                   <MoreHorizontalIcon />
                 </SidebarMenuAction>
-                {settingsExpanded ? (
-                  <SidebarMenuSub>
-                    <SidebarMenuSubItem>
-                      <SidebarMenuSubButton
-                        render={<button type="button" aria-label="Profile" />}
-                        isActive={activePage === "profile"}
-                        onClick={() => {
-                          onSelectPage("profile")
-                        }}
-                      >
-                        <span>Profile</span>
-                      </SidebarMenuSubButton>
-                    </SidebarMenuSubItem>
-                    <SidebarMenuSubItem>
-                      <SidebarMenuSubButton
-                        render={<button type="button" aria-label="Billing" />}
-                        isActive={activePage === "billing"}
-                        onClick={() => {
-                          onSelectPage("billing")
-                        }}
-                      >
-                        <span>Billing</span>
-                      </SidebarMenuSubButton>
-                    </SidebarMenuSubItem>
-                  </SidebarMenuSub>
-                ) : null}
+                <Collapsible open={settingsExpanded}>
+                  <CollapsiblePanel className="group-data-[collapsible=icon]:hidden">
+                    <SidebarMenuSub>
+                      <SidebarMenuSubItem>
+                        <SidebarMenuSubButton
+                          render={<button type="button" aria-label="Profile" />}
+                          isActive={activePage === "profile"}
+                          onClick={() => {
+                            onSelectPage("profile")
+                          }}
+                        >
+                          <span>Profile</span>
+                        </SidebarMenuSubButton>
+                      </SidebarMenuSubItem>
+                      <SidebarMenuSubItem>
+                        <SidebarMenuSubButton
+                          render={<button type="button" aria-label="Billing" />}
+                          isActive={activePage === "billing"}
+                          onClick={() => {
+                            onSelectPage("billing")
+                          }}
+                        >
+                          <span>Billing</span>
+                        </SidebarMenuSubButton>
+                      </SidebarMenuSubItem>
+                    </SidebarMenuSub>
+                  </CollapsiblePanel>
+                </Collapsible>
               </SidebarMenuItem>
             </SidebarMenu>
           </SidebarGroupContent>
@@ -202,37 +205,43 @@ const SidebarNav = ({
                 >
                   <ClockIcon />
                   <span>Recent</span>
-                  {recentExpanded ? (
-                    <ChevronDownIcon className="ms-auto" aria-hidden="true" />
-                  ) : (
-                    <ChevronRightIcon className="ms-auto" aria-hidden="true" />
-                  )}
+                  <ChevronRightIcon
+                    className={
+                      recentExpanded
+                        ? "ms-auto rotate-90 transition-transform duration-200"
+                        : "ms-auto transition-transform duration-200"
+                    }
+                    aria-hidden="true"
+                  />
                 </SidebarMenuButton>
-                {recentExpanded ? (
-                  <SidebarMenuSub>
+                <Collapsible open={recentExpanded}>
+                  <CollapsiblePanel className="group-data-[collapsible=icon]:hidden">
+                    <AnimatedList
+                      items={filteredViews}
+                      getKey={(view) => view.id}
+                      className="mx-3.5 flex min-w-0 translate-x-px flex-col gap-1 border-l border-sidebar-border px-2.5 py-0.5"
+                    >
+                      {(view) => (
+                        <SidebarMenuSubButton
+                          render={<button type="button" aria-label={view.title} />}
+                          isActive={activePage === "view" && activeViewId === view.id}
+                          onClick={() => {
+                            onSelectView(view)
+                          }}
+                        >
+                          <span>{view.title}</span>
+                        </SidebarMenuSubButton>
+                      )}
+                    </AnimatedList>
                     {filteredViews.length === 0 ? (
-                      <SidebarMenuSubItem>
+                      <div className="mx-3.5 translate-x-px border-l border-sidebar-border px-2.5 py-0.5">
                         <span className="block px-2 py-1 text-xs leading-normal text-muted-foreground">
                           No saved views match.
                         </span>
-                      </SidebarMenuSubItem>
-                    ) : (
-                      filteredViews.map((view) => (
-                        <SidebarMenuSubItem key={view.id}>
-                          <SidebarMenuSubButton
-                            render={<button type="button" aria-label={view.title} />}
-                            isActive={activePage === "view" && activeViewId === view.id}
-                            onClick={() => {
-                              onSelectView(view)
-                            }}
-                          >
-                            <span>{view.title}</span>
-                          </SidebarMenuSubButton>
-                        </SidebarMenuSubItem>
-                      ))
-                    )}
-                  </SidebarMenuSub>
-                ) : null}
+                      </div>
+                    ) : null}
+                  </CollapsiblePanel>
+                </Collapsible>
               </SidebarMenuItem>
             </SidebarMenu>
           </SidebarGroupContent>

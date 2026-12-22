@@ -1,3 +1,4 @@
+import { AnimatedNumber } from "@acme/ui/components/animated-number"
 import { Button } from "@acme/ui/components/button"
 import {
   Card,
@@ -133,7 +134,10 @@ const WeeklyPlanningCard = () => {
               <div className="flex items-center justify-between gap-3 text-xs leading-normal text-muted-foreground">
                 <span>Board progress</span>
                 <span className="tabular-nums">
-                  {completed} of {tasks.length} done
+                  <AnimatedNumber
+                    value={completed}
+                    format={(value) => `${Math.round(value)} of ${tasks.length} done`}
+                  />
                 </span>
               </div>
               <Progress value={percent} aria-label="Weekly planning progress" className="gap-0">

@@ -16,7 +16,7 @@
     "./lib/*": "./src/lib/*.ts"
   },
   "scripts": {
-    "tsc": "tsrs --noEmit",
+    "typecheck": "tsrs --noEmit",
     "format": "oxfmt --check",
     "format:fix": "oxfmt",
     "lint": "oxlint --type-aware",

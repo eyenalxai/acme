@@ -1,22 +1,37 @@
 import * as React from "react"
 
+import { useAutoHeight } from "#hooks/use-auto-height"
+import { mergeRefs } from "#lib/refs"
 import { cn } from "#lib/utils"
 
 function Card({
   className,
   size = "default",
+  ref,
+  children,
   ...props
 }: React.ComponentProps<"div"> & { size?: "default" | "sm" }) {
+  const { outerRef, innerRef } = useAutoHeight<HTMLDivElement>()
+
   return (
     <div
+      ref={mergeRefs(ref, outerRef)}
       data-slot="card"
       data-size={size}
       className={cn(
-        "group/card flex flex-col gap-(--card-spacing) overflow-hidden rounded-xl bg-card py-(--card-spacing) text-sm text-card-foreground ring-1 ring-foreground/10 [--card-spacing:--spacing(4)] has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0 data-[size=sm]:[--card-spacing:--spacing(3)] data-[size=sm]:has-data-[slot=card-footer]:pb-0 *:[img:first-child]:rounded-t-xl *:[img:last-child]:rounded-b-xl",
+        "group/card flex flex-col overflow-hidden rounded-xl bg-card py-(--card-spacing) text-sm text-card-foreground ring-1 ring-foreground/10 [--card-spacing:--spacing(4)] has-data-[slot=card-footer]:pb-0 has-[>[data-slot=card-inner]>img:first-child]:pt-0 data-[size=sm]:[--card-spacing:--spacing(3)] data-[size=sm]:has-data-[slot=card-footer]:pb-0 [&>[data-slot=card-inner]>img:first-child]:rounded-t-xl [&>[data-slot=card-inner]>img:last-child]:rounded-b-xl",
         className,
       )}
       {...props}
-    />
+    >
+      <div
+        ref={innerRef}
+        data-slot="card-inner"
+        className="flex min-w-0 flex-auto flex-col gap-(--card-spacing)"
+      >
+        {children}
+      </div>
+    </div>
   )
 }
 

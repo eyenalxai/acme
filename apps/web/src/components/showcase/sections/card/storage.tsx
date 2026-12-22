@@ -1,3 +1,5 @@
+import { AnimatedList } from "@acme/ui/components/animated-list"
+import { AnimatedNumber } from "@acme/ui/components/animated-number"
 import { Button } from "@acme/ui/components/button"
 import {
   Card,
@@ -63,7 +65,10 @@ const StorageCard = () => {
           <h3>Storage</h3>
         </CardTitle>
         <CardDescription>
-          {used.toFixed(1)} GB of {storageLimit} GB used
+          <AnimatedNumber
+            value={used}
+            format={(value) => `${value.toFixed(1)} GB of ${storageLimit} GB used`}
+          />
         </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-2">
@@ -93,39 +98,46 @@ const StorageCard = () => {
           <DialogHeader>
             <DialogTitle>Manage storage</DialogTitle>
             <DialogDescription>
-              Delete files to free space. {used.toFixed(1)} GB of {storageLimit} GB is in use.
+              Delete files to free space.{" "}
+              <AnimatedNumber
+                value={used}
+                format={(value) => `${value.toFixed(1)} GB of ${storageLimit} GB is in use.`}
+              />
             </DialogDescription>
           </DialogHeader>
+          <AnimatedList
+            items={files}
+            getKey={(file) => file.id}
+            className="flex flex-col divide-y divide-border rounded-lg ring-1 ring-foreground/10"
+          >
+            {(file) => (
+              <div className="flex items-center gap-3 p-3">
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-sm leading-snug font-medium">
+                    {file.name}
+                  </span>
+                  <span className="block text-xs leading-normal text-muted-foreground tabular-nums">
+                    {file.size.toFixed(1)} GB
+                  </span>
+                </span>
+                <Button
+                  variant="ghost"
+                  size="icon-sm"
+                  aria-label={`Delete ${file.name}`}
+                  onClick={() => {
+                    removeFile(file.id)
+                  }}
+                >
+                  <Trash2Icon aria-hidden="true" />
+                </Button>
+              </div>
+            )}
+          </AnimatedList>
           {files.length === 0 ? (
             <p className="rounded-lg bg-muted/50 px-3 py-2 text-sm leading-normal text-muted-foreground">
               Storage is empty. Add a sample file to try the flow again.
             </p>
-          ) : (
-            <ul className="flex flex-col divide-y divide-border rounded-lg ring-1 ring-foreground/10">
-              {files.map((file) => (
-                <li key={file.id} className="flex items-center gap-3 p-3">
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate text-sm leading-snug font-medium">
-                      {file.name}
-                    </span>
-                    <span className="block text-xs leading-normal text-muted-foreground tabular-nums">
-                      {file.size.toFixed(1)} GB
-                    </span>
-                  </span>
-                  <Button
-                    variant="ghost"
-                    size="icon-sm"
-                    aria-label={`Delete ${file.name}`}
-                    onClick={() => {
-                      removeFile(file.id)
-                    }}
-                  >
-                    <Trash2Icon aria-hidden="true" />
-                  </Button>
-                </li>
-              ))}
-            </ul>
-          )}
+          ) : null}
           <DialogFooter>
             <Button
               type="button"

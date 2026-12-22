@@ -78,7 +78,7 @@
  * utilities that only those components mention.
  */
 @source "../../../../apps/web/src/**/*.{ts,tsx}";
-@source "../components/{alert,avatar,badge,button,card,checkbox,dialog,dropdown-menu,empty,input,item,progress,select,separator,sheet,sidebar,skeleton,slider,spinner,switch,tabs,textarea,toast,tooltip}.tsx";
+@source "../components/{alert,animated-list,animated-number,auto-height,avatar,badge,button,card,checkbox,collapsible,dialog,dropdown-menu,empty,input,item,progress,select,separator,sheet,sidebar,skeleton,slider,spinner,switch,tabs,textarea,toast,tooltip}.tsx";
 
 @theme inline {
   --color-background: var(--background);
@@ -230,6 +230,11 @@
 [data-slot="button"]:not([data-pending]) [data-show="pending"],
 [data-slot="button"][data-pending] [data-show="idle"] {
   display: none;
+}
+
+[data-slot="tabs-list"]:not(:has(> [data-slot="tabs-indicator"][data-visible]))
+  > [data-slot="tabs-tab"][aria-selected="true"] {
+  background-color: var(--background);
 }
 
 .no-transitions,

@@ -1,3 +1,5 @@
+import { AnimatedList } from "@acme/ui/components/animated-list"
+import { AnimatedNumber } from "@acme/ui/components/animated-number"
 import { Avatar, AvatarFallback } from "@acme/ui/components/avatar"
 import { Badge } from "@acme/ui/components/badge"
 import { Button } from "@acme/ui/components/button"
@@ -63,22 +65,22 @@ const NotesPanel = ({
 
   return (
     <div className="flex max-w-sm flex-col gap-3">
-      <h3 className="text-sm leading-snug font-medium">Notes · {notes.length}</h3>
-      <ul className="flex flex-col gap-2">
-        {notes.map((note) => (
-          <li key={note}>
-            <button
-              type="button"
-              className="w-full rounded-lg border bg-card px-3 py-2 text-left text-sm leading-normal transition-colors duration-150 hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-              onClick={() => {
-                onSelectNote(note)
-              }}
-            >
-              {note}
-            </button>
-          </li>
-        ))}
-      </ul>
+      <h3 className="text-sm leading-snug font-medium">
+        Notes · <AnimatedNumber value={notes.length} />
+      </h3>
+      <AnimatedList items={notes} getKey={(note) => note} className="flex flex-col gap-2">
+        {(note) => (
+          <button
+            type="button"
+            className="w-full rounded-lg border bg-card px-3 py-2 text-left text-sm leading-normal transition-colors duration-150 hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+            onClick={() => {
+              onSelectNote(note)
+            }}
+          >
+            {note}
+          </button>
+        )}
+      </AnimatedList>
       <div>
         <Button variant="outline" size="sm" onClick={onAddNote}>
           <PlusIcon data-icon="inline-start" aria-hidden="true" />

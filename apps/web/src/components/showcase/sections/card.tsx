@@ -7,9 +7,9 @@ const CardSection = () => (
     id="card"
     title="Card"
     module="components/card.tsx"
-    description="A surface for one grouped piece of content, with working task and storage demos whose footers stay aligned."
+    description="A surface for one grouped piece of content, with working task and storage demos that expand independently."
   >
-    <Demo label="Default and compact" className="grid items-stretch gap-4 sm:grid-cols-2">
+    <Demo label="Default and compact" className="grid items-start gap-4 sm:grid-cols-2">
       <WeeklyPlanningCard />
       <StorageCard />
     </Demo>

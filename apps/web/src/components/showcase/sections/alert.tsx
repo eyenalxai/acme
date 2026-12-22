@@ -54,7 +54,7 @@ const ConnectionNotice = () => {
         <AlertDescription>Your session is active again and notes can sync.</AlertDescription>
         <AlertAction>
           <Button
-            variant="outline"
+            variant="ghost"
             size="xs"
             onClick={() => {
               setRestored(false)
@@ -76,8 +76,9 @@ const ConnectionNotice = () => {
       </AlertDescription>
       <AlertAction>
         <Button
-          variant="outline"
+          variant="ghost"
           size="xs"
+          className="text-destructive hover:bg-destructive/10 hover:text-destructive"
           onClick={() => {
             setRestored(true)
           }}

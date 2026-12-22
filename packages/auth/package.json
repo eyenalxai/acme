@@ -12,7 +12,7 @@
   },
   "scripts": {
     "auth:generate": "varlock run --path ../.. -- auth generate --yes --config src/server.ts --output ../db/src/schema/auth.generated.ts",
-    "tsc": "tsrs --noEmit",
+    "typecheck": "tsrs --noEmit",
     "format": "oxfmt --check",
     "format:fix": "oxfmt",
     "lint": "oxlint --type-aware",
