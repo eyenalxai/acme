@@ -102,7 +102,7 @@ for (const other of worktrees) {
 }
 
 if (current.isMain && current.detached) {
-  console.error("[dev-worktree] Warning: main worktree is detached; using the unprefixed route.")
+  console.warn("[dev-worktree] Warning: main worktree is detached; using the unprefixed route.")
 }
 
 console.log(

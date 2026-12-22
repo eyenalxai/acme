@@ -17,11 +17,22 @@ const currentWorktree = selectCurrentWorktree(worktrees)
 
 const ignoreCheck = spawnSync("git", ["check-ignore", "--quiet", ENV_FILE], {
   cwd: currentWorktree.path,
-  stdio: "ignore",
+  encoding: "utf8",
 })
-if (ignoreCheck.status !== 0) {
+if (ignoreCheck.error !== undefined) {
+  throw new Error(`git check-ignore failed: ${ignoreCheck.error.message}`)
+}
+if (ignoreCheck.status === 1) {
   console.error(`[setup-worktree] ${ENV_FILE} is not ignored by git; refusing to continue.`)
   process.exit(1)
+}
+if (ignoreCheck.status !== 0) {
+  const detail =
+    ignoreCheck.stderr.trim() ||
+    (ignoreCheck.signal !== null
+      ? `signal ${ignoreCheck.signal}`
+      : `exit code ${ignoreCheck.status ?? "unknown"}`)
+  throw new Error(`git check-ignore failed: ${detail}`)
 }
 
 const currentEnvPath = join(currentWorktree.path, ENV_FILE)
