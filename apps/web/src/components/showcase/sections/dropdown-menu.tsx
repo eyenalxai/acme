@@ -27,13 +27,12 @@ import {
 } from "lucide-react"
 import { useState } from "react"
 
+import type { Density, Project } from "@/components/showcase/sections/dropdown-menu/project"
+
 import { Demo, ShowcaseSection } from "@/components/showcase/section"
-
-import type { Density, Project } from "./dropdown-menu/project"
-
-import { ProjectPreview } from "./dropdown-menu/preview"
-import { initialProjects, isDensity } from "./dropdown-menu/project"
-import { RenameDialog } from "./dropdown-menu/rename-dialog"
+import { ProjectPreview } from "@/components/showcase/sections/dropdown-menu/preview"
+import { initialProjects, isDensity } from "@/components/showcase/sections/dropdown-menu/project"
+import { RenameDialog } from "@/components/showcase/sections/dropdown-menu/rename-dialog"
 
 const DropdownMenuSection = () => {
   const [projects, setProjects] = useState(initialProjects)

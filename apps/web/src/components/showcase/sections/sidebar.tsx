@@ -6,8 +6,6 @@ import { Sidebar, SidebarInset, SidebarProvider, SidebarTrigger } from "@acme/ui
 import { cn } from "@acme/ui/lib/utils"
 import { useRef, useState } from "react"
 
-import { Demo, ShowcaseSection } from "@/components/showcase/section"
-
 import type {
   ActivePage,
   Plan,
@@ -15,12 +13,17 @@ import type {
   SidebarCollapsible,
   SidebarSide,
   SidebarVariant,
-} from "./sidebar/types"
+} from "@/components/showcase/sections/sidebar/types"
 
-import { collapsibleOptions, sideOptions, variantOptions } from "./sidebar/config"
-import { LoadingMenuDemo } from "./sidebar/loading-menu"
-import { SidebarNav } from "./sidebar/nav"
-import { OptionGroup } from "./sidebar/options"
+import { Demo, ShowcaseSection } from "@/components/showcase/section"
+import {
+  collapsibleOptions,
+  sideOptions,
+  variantOptions,
+} from "@/components/showcase/sections/sidebar/config"
+import { LoadingMenuDemo } from "@/components/showcase/sections/sidebar/loading-menu"
+import { SidebarNav } from "@/components/showcase/sections/sidebar/nav"
+import { OptionGroup } from "@/components/showcase/sections/sidebar/options"
 import {
   BillingPanel,
   HomePanel,
@@ -29,7 +32,7 @@ import {
   SettingsPanel,
   SignedOutPanel,
   ViewPanel,
-} from "./sidebar/panels"
+} from "@/components/showcase/sections/sidebar/panels"
 
 const initialViews: SavedView[] = [
   { id: "morning", title: "Morning pages" },

@@ -4,11 +4,10 @@ import { cn } from "@acme/ui/lib/utils"
 import { Link } from "@tanstack/react-router"
 import { ChevronDownIcon } from "lucide-react"
 
+import type { ShowcaseComponent, ShowcaseComponentId } from "@/components/showcase/catalog"
+
+import { showcaseComponents } from "@/components/showcase/catalog"
 import { ThemeToggle } from "@/components/theme-toggle"
-
-import type { ShowcaseComponent, ShowcaseComponentId } from "./catalog"
-
-import { showcaseComponents } from "./catalog"
 
 const navLinkBaseClassName =
   "rounded-sm text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
