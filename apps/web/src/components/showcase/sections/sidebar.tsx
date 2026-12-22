@@ -21,7 +21,6 @@ import {
   SidebarMenuSubButton,
   SidebarMenuSubItem,
   SidebarProvider,
-  SidebarRail,
   SidebarSeparator,
   SidebarTrigger,
 } from "@acme/ui/components/sidebar"
@@ -253,7 +252,6 @@ const SidebarSection = () => {
                   </SidebarMenuItem>
                 </SidebarMenu>
               </SidebarFooter>
-              <SidebarRail />
             </Sidebar>
             <SidebarInset className="min-h-0">
               <header className="flex h-12 shrink-0 items-center gap-2 border-b px-3">

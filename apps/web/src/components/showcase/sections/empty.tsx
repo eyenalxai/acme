@@ -7,7 +7,7 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "@acme/ui/components/empty"
-import { toast } from "@acme/ui/components/sonner"
+import { toast } from "@acme/ui/components/toast"
 import { ArchiveIcon, InboxIcon } from "lucide-react"
 
 import { Demo, ShowcaseSection } from "@/components/showcase/section"

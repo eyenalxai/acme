@@ -25,10 +25,10 @@ const popupMotion =
   "origin-(--transform-origin) transition-[opacity,scale] duration-150 ease-out data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0 motion-reduce:transition-none"
 
 const itemLayout =
-  "group/dropdown-menu-item relative flex cursor-default items-center gap-1.5 rounded-md px-1.5 py-1 text-sm outline-hidden select-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
+  "group/dropdown-menu-item relative flex min-h-8 cursor-default items-center gap-2 rounded-md py-1.5 pr-2 pl-7 text-sm leading-5 outline-hidden select-none [&>svg]:pointer-events-none [&>svg]:absolute [&>svg]:left-1.5 [&>svg]:top-1/2 [&>svg]:shrink-0 [&>svg]:-translate-y-1/2 [&>svg:not([class*='size-'])]:size-4"
 
 const checkableItemLayout =
-  "relative flex cursor-default items-center gap-1.5 rounded-md py-1 pr-8 pl-1.5 text-sm outline-hidden select-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4"
+  "relative flex min-h-8 cursor-default items-center gap-2 rounded-md py-1.5 pr-8 pl-7 text-sm leading-5 outline-hidden select-none [&>svg]:pointer-events-none [&>svg]:shrink-0 [&>svg:not([class*='size-'])]:size-4"
 
 type DropdownMenuProps = React.ComponentProps<typeof MenuPrimitive>
 
@@ -59,7 +59,7 @@ function DropdownMenuContent({
       side={side}
       sideOffset={sideOffset}
       className={cn(
-        "z-50 max-h-(--available-height) w-(--anchor-width) min-w-32 overflow-x-hidden overflow-y-auto rounded-lg bg-popover p-1 text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-none",
+        "z-50 max-h-(--available-height) w-(--anchor-width) min-w-44 overflow-x-hidden overflow-y-auto rounded-lg bg-popover p-1 text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-none",
         popupMotion,
         className,
       )}
@@ -83,7 +83,7 @@ function DropdownMenuLabel({ className, inset, ...props }: DropdownMenuLabelProp
     <MenuGroupLabelPrimitive
       data-inset={inset}
       className={cn(
-        "px-1.5 py-1 text-xs font-medium text-muted-foreground data-inset:pl-7",
+        "px-1.5 py-1.5 text-xs leading-4 font-medium text-muted-foreground data-inset:pl-7",
         className,
       )}
       {...props}
@@ -101,7 +101,7 @@ function DropdownMenuItem({ className, inset, ...props }: DropdownMenuItemProps)
       data-inset={inset}
       className={cn(
         itemLayout,
-        "data-highlighted:bg-accent data-highlighted:text-accent-foreground data-inset:pl-7 data-destructive:text-destructive data-destructive:data-highlighted:bg-destructive/10 data-destructive:data-highlighted:text-destructive dark:data-destructive:data-highlighted:bg-destructive/20 data-disabled:pointer-events-none data-disabled:opacity-50 data-pending:opacity-50 data-destructive:*:[svg]:text-destructive **:data-[slot=menu-shortcut]:ml-auto **:data-[slot=menu-shortcut]:text-xs **:data-[slot=menu-shortcut]:tracking-widest **:data-[slot=menu-shortcut]:text-muted-foreground",
+        "data-highlighted:bg-accent data-highlighted:text-accent-foreground data-inset:pl-7 data-destructive:text-destructive data-destructive:data-highlighted:bg-destructive/10 data-destructive:data-highlighted:text-destructive dark:data-destructive:data-highlighted:bg-destructive/20 data-disabled:pointer-events-none data-disabled:opacity-50 data-pending:opacity-50 data-destructive:*:[svg]:text-destructive **:data-[slot=menu-shortcut]:ml-auto **:data-[slot=menu-shortcut]:text-xs **:data-[slot=menu-shortcut]:leading-4 **:data-[slot=menu-shortcut]:tracking-wide **:data-[slot=menu-shortcut]:text-muted-foreground [&[data-highlighted]_*[data-slot=menu-shortcut]]:text-accent-foreground",
         className,
       )}
       {...props}
@@ -199,16 +199,7 @@ function DropdownMenuSeparator({ className, ...props }: DropdownMenuSeparatorPro
 type DropdownMenuShortcutProps = WithClassName<React.ComponentProps<"span">>
 
 function DropdownMenuShortcut({ className, ...props }: DropdownMenuShortcutProps) {
-  return (
-    <span
-      data-slot="dropdown-menu-shortcut"
-      className={cn(
-        "ml-auto text-xs tracking-widest text-muted-foreground group-data-[highlighted]/dropdown-menu-item:text-accent-foreground",
-        className,
-      )}
-      {...props}
-    />
-  )
+  return <span data-slot="menu-shortcut" className={cn(className)} {...props} />
 }
 
 type DropdownMenuSubProps = React.ComponentProps<typeof MenuSubPrimitive>
@@ -236,13 +227,15 @@ function DropdownMenuSubTrigger({
       data-inset={inset}
       className={cn(
         itemLayout,
-        "focus:bg-accent focus:text-accent-foreground data-open:bg-accent data-open:text-accent-foreground data-inset:pl-7 data-disabled:pointer-events-none data-disabled:opacity-50",
+        "data-highlighted:bg-accent data-highlighted:text-accent-foreground data-open:bg-accent data-open:text-accent-foreground data-inset:pl-7 data-disabled:pointer-events-none data-disabled:opacity-50",
         className,
       )}
       {...props}
     >
       {children}
-      <ChevronRightIcon className="ml-auto" aria-hidden="true" />
+      <span aria-hidden="true" className="ms-auto flex size-4 shrink-0 items-center justify-center">
+        <ChevronRightIcon className="size-4" />
+      </span>
     </MenuSubTriggerPrimitive>
   )
 }
@@ -266,7 +259,7 @@ function DropdownMenuSubContent({
       side={side}
       sideOffset={sideOffset}
       className={cn(
-        "z-50 w-auto min-w-[96px] rounded-lg bg-popover p-1 text-popover-foreground shadow-lg ring-1 ring-foreground/10 outline-none",
+        "z-50 w-auto min-w-32 rounded-lg bg-popover p-1 text-popover-foreground shadow-lg ring-1 ring-foreground/10 outline-none",
         popupMotion,
         className,
       )}

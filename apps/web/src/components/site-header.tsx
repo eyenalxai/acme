@@ -2,6 +2,7 @@ import { Button } from "@acme/ui/components/button"
 import { useSuspenseQuery } from "@tanstack/react-query"
 import { Link } from "@tanstack/react-router"
 
+import { ThemeToggle } from "@/components/theme-toggle"
 import { sessionQueryOptions } from "@/lib/session"
 
 const SiteHeader = () => {
@@ -14,6 +15,7 @@ const SiteHeader = () => {
           Acme
         </Link>
         <nav aria-label="Account" className="ml-auto flex items-center gap-1">
+          <ThemeToggle />
           {user === null ? (
             <Button size="sm" render={<Link to="/sign-in" />}>
               Sign in
