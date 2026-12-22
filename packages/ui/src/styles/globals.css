@@ -213,6 +213,11 @@
   }
 }
 
+[data-slot="button"]:not([data-pending]) [data-show="pending"],
+[data-slot="button"][data-pending] [data-show="idle"] {
+  display: none;
+}
+
 /*
  * The shadcn components animate width, position and opacity unconditionally.
  * None of them ships a reduced-motion guard of its own. This block is the one
