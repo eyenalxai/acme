@@ -17,7 +17,6 @@ const reactDoctorPolicy: {
   rules: Record<string, ReactDoctorSeverity>
 } = {
   capabilities: [
-    "base-ui",
     "react",
     "react-compiler",
     "react:19",

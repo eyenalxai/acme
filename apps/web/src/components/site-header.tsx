@@ -15,11 +15,11 @@ const SiteHeader = () => {
         </Link>
         <nav aria-label="Account" className="ml-auto flex items-center gap-1">
           {user === null ? (
-            <Button size="sm" nativeButton={false} render={<Link to="/sign-in" />}>
+            <Button size="sm" render={<Link to="/sign-in" />}>
               Sign in
             </Button>
           ) : (
-            <Button variant="secondary" size="sm" nativeButton={false} render={<Link to="/app" />}>
+            <Button variant="secondary" size="sm" render={<Link to="/app" />}>
               Open app
             </Button>
           )}

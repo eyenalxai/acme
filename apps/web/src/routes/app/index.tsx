@@ -16,7 +16,7 @@ const HomePage = () => (
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <Button nativeButton={false} render={<Link to="/app/notes" />}>
+        <Button render={<Link to="/app/notes" />}>
           Open Notes
           <ArrowRightIcon data-icon="inline-end" />
         </Button>

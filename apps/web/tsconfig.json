@@ -5,6 +5,7 @@
     "paths": {
       "@/*": ["./src/*"]
     },
+    "types": ["vite/client", "bun"],
     "noEmit": true,
     // TanStack Start's build docs warn that verbatimModuleSyntax can cause server
     // bundles to leak into client bundles, which is a security boundary here.
