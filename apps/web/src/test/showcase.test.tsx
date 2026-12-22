@@ -14,21 +14,30 @@ const actWithAgent = async (agent: Agent, steps: Parameters<Agent["act"]>[0]["st
   return results.at(0)
 }
 
-test("an agent can find and operate every control on the components page", async () => {
+const renderShowcase = () => {
   render(<ShowcasePage />)
   const agent = createAgent()
-  const entries = agent.snapshot()
+  const entries = agent
+    .snapshot()
+    .filter((entry) => entry.component !== "more" && entry.component !== "closed")
 
   for (const entry of entries) {
     expect(entry.label, `${entry.component} ${entry.ref} has no name`).toBeTruthy()
   }
 
-  const labels = entries.map((entry) => entry.label)
+  return { agent, labels: entries.map((entry) => entry.label) }
+}
+
+test("an agent can find and operate the core component controls", async () => {
+  const { agent, labels } = renderShowcase()
+
   for (const label of [
     "Email address",
     "Project actions",
     "Open right sheet",
     "Show success toast",
+    "Manage storage",
+    "Invite teammate",
   ]) {
     expect(labels, `${label} is missing from the snapshot`).toContain(label)
   }
@@ -51,7 +60,72 @@ test("an agent can find and operate every control on the components page", async
   const menuResult = await actWithAgent(agent, [
     { ref: "Project actions", action: "press" },
     { ref: "Rename project", action: "press" },
+    { ref: "Project name", action: "setValue", args: ["Atlas"] },
+    { ref: "Save name", action: "press" },
   ])
   expect(menuResult?.ok, menuResult?.error?.message).toBe(true)
-  expect(screen.getByText("Last action: Rename project")).toBeTruthy()
+  expect(screen.getByRole("button", { name: "Atlas" })).toBeTruthy()
+
+  const storageResult = await actWithAgent(agent, [
+    { ref: "Manage storage", action: "press" },
+    { ref: "Delete Design archive.zip", action: "press" },
+    { ref: "Done", action: "press" },
+  ])
+  expect(storageResult?.ok, storageResult?.error?.message).toBe(true)
+  expect(screen.getAllByText(/1\.2 GB of 5 GB/u).length).toBeGreaterThan(0)
+})
+
+test("the expanded component demos change local state", async () => {
+  const { agent } = renderShowcase()
+
+  act(() => {
+    screen.getByRole("checkbox", { name: "Review the open pull request" }).click()
+  })
+  expect(screen.getByText("2 of 3 done")).toBeTruthy()
+
+  act(() => {
+    screen.getByRole("tab", { name: /Activity/u }).click()
+  })
+  const markAllRead = screen.getByRole<HTMLButtonElement>("button", { name: "Mark all read" })
+  act(() => {
+    markAllRead.click()
+  })
+  expect(markAllRead.disabled).toBe(true)
+
+  act(() => {
+    screen.getByRole("combobox", { name: "Role" }).click()
+  })
+  act(() => {
+    screen.getByRole("option", { name: "Owner" }).click()
+  })
+  expect(
+    screen.getByText("Owners can change billing, delete the workspace and manage everyone."),
+  ).toBeTruthy()
+
+  const newSectionsResult = await actWithAgent(agent, [
+    { ref: "New tag", action: "setValue", args: ["Backend"] },
+    { ref: "Add tag", action: "press" },
+    { ref: "Weekly digest", action: "setChecked", args: [true] },
+    { ref: "Output volume", action: "setValue", args: [85] },
+    { ref: "Release note", action: "setValue", args: ["Shipped it."] },
+    { ref: "Save release note", action: "press" },
+    { ref: "Invite teammate", action: "press" },
+    { ref: "Start upload", action: "press" },
+    { ref: "Reset upload", action: "press" },
+  ])
+  expect(newSectionsResult?.ok, newSectionsResult?.error?.message).toBe(true)
+  expect(screen.getByText("Backend")).toBeTruthy()
+  expect(screen.getByText(/2 of 3 settings on/u)).toBeTruthy()
+  expect(screen.getByText("2 members in the workspace")).toBeTruthy()
+  expect(screen.getByText("85%")).toBeTruthy()
+  expect(screen.getByText("Saved · 11 characters")).toBeTruthy()
+  expect(screen.getByText("Ready to upload")).toBeTruthy()
+
+  const workspaceResult = await actWithAgent(agent, [
+    { ref: "Rename workspace", action: "press" },
+    { ref: "Workspace name", action: "setValue", args: ["Northwind"] },
+    { ref: "Save name", action: "press" },
+  ])
+  expect(workspaceResult?.ok, workspaceResult?.error?.message).toBe(true)
+  expect(screen.getByText(/Workspace name:/u).textContent).toContain("Northwind")
 })

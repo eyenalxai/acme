@@ -23,7 +23,7 @@ const ShowcaseSection = ({ id, title, module, description, children }: ShowcaseS
         </h2>
         <code className="font-mono text-xs text-muted-foreground">{module}</code>
       </div>
-      <p className="text-sm leading-relaxed text-pretty text-muted-foreground">{description}</p>
+      <p className="text-sm leading-normal text-pretty text-muted-foreground">{description}</p>
     </header>
     <div className="mt-6 flex flex-col gap-8">{children}</div>
   </section>
@@ -37,7 +37,7 @@ type DemoProps = {
 
 const Demo = ({ label, className, children }: DemoProps) => (
   <div className="flex min-w-0 flex-col gap-3">
-    <h3 className="text-xs font-medium text-muted-foreground">{label}</h3>
+    <h3 className="text-xs leading-4 font-medium text-muted-foreground">{label}</h3>
     <div className={cn("flex min-w-0 flex-wrap items-center gap-3", className)}>{children}</div>
   </div>
 )

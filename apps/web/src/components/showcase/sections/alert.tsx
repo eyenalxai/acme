@@ -1,6 +1,6 @@
 import { Alert, AlertAction, AlertDescription, AlertTitle } from "@acme/ui/components/alert"
 import { Button } from "@acme/ui/components/button"
-import { InfoIcon, TriangleAlertIcon, XIcon } from "lucide-react"
+import { CircleCheckIcon, InfoIcon, TriangleAlertIcon, XIcon } from "lucide-react"
 import { useState } from "react"
 
 import { Demo, ShowcaseSection } from "@/components/showcase/section"
@@ -43,6 +43,52 @@ const SavedNotice = () => {
   )
 }
 
+const ConnectionNotice = () => {
+  const [restored, setRestored] = useState(false)
+
+  if (restored) {
+    return (
+      <Alert className="max-w-xl">
+        <CircleCheckIcon />
+        <AlertTitle>Connection restored</AlertTitle>
+        <AlertDescription>Your session is active again and notes can sync.</AlertDescription>
+        <AlertAction>
+          <Button
+            variant="outline"
+            size="xs"
+            onClick={() => {
+              setRestored(false)
+            }}
+          >
+            Simulate failure
+          </Button>
+        </AlertAction>
+      </Alert>
+    )
+  }
+
+  return (
+    <Alert variant="destructive" className="max-w-xl">
+      <TriangleAlertIcon />
+      <AlertTitle>Sign-in failed</AlertTitle>
+      <AlertDescription>
+        The request could not reach the server. Check your connection and try again.
+      </AlertDescription>
+      <AlertAction>
+        <Button
+          variant="outline"
+          size="xs"
+          onClick={() => {
+            setRestored(true)
+          }}
+        >
+          Retry
+        </Button>
+      </AlertAction>
+    </Alert>
+  )
+}
+
 const AlertSection = () => (
   <ShowcaseSection
     id="alert"
@@ -54,13 +100,7 @@ const AlertSection = () => (
       <SavedNotice />
     </Demo>
     <Demo label="Destructive">
-      <Alert variant="destructive" className="max-w-xl">
-        <TriangleAlertIcon />
-        <AlertTitle>Sign-in failed</AlertTitle>
-        <AlertDescription>
-          The request could not reach the server. Check your connection and try again.
-        </AlertDescription>
-      </Alert>
+      <ConnectionNotice />
     </Demo>
   </ShowcaseSection>
 )

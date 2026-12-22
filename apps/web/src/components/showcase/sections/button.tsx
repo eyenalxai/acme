@@ -164,7 +164,7 @@ const ButtonSection = () => {
           />
           Save changes
         </Button>
-        <output className="text-sm text-muted-foreground" aria-live="polite">
+        <output className="text-sm leading-normal text-muted-foreground" aria-live="polite">
           Last pressed: {lastPressed}
         </output>
       </Demo>

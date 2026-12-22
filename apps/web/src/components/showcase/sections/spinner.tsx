@@ -1,7 +1,57 @@
 import { Button } from "@acme/ui/components/button"
 import { Spinner } from "@acme/ui/components/spinner"
+import { useEffect, useState } from "react"
 
 import { Demo, ShowcaseSection } from "@/components/showcase/section"
+
+const syncDelayMs = 1100
+
+type SyncStatus = "idle" | "syncing" | "synced"
+
+const SyncDemo = () => {
+  const [status, setStatus] = useState<SyncStatus>("idle")
+
+  useEffect(() => {
+    const timeout = setTimeout(() => {
+      if (status === "syncing") {
+        setStatus("synced")
+      }
+    }, syncDelayMs)
+
+    return () => {
+      clearTimeout(timeout)
+    }
+  }, [status])
+
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      <Button
+        variant="outline"
+        disabled={status === "syncing"}
+        onClick={() => {
+          setStatus("syncing")
+        }}
+      >
+        Run sync
+      </Button>
+      <output
+        aria-live="polite"
+        className="flex items-center gap-2 text-sm leading-normal text-muted-foreground"
+      >
+        {status === "syncing" ? (
+          <>
+            <Spinner aria-hidden="true" />
+            Syncing notes…
+          </>
+        ) : status === "synced" ? (
+          "Last synced just now"
+        ) : (
+          "Not synced yet"
+        )}
+      </output>
+    </div>
+  )
+}
 
 const SpinnerSection = () => (
   <ShowcaseSection
@@ -24,6 +74,9 @@ const SpinnerSection = () => (
         <Spinner aria-hidden="true" />
         Loading notes
       </Button>
+    </Demo>
+    <Demo label="Sync status">
+      <SyncDemo />
     </Demo>
   </ShowcaseSection>
 )

@@ -1,50 +1,165 @@
+import type { SubmitEvent } from "react"
+
+import { Alert, AlertDescription, AlertTitle } from "@acme/ui/components/alert"
+import { Button } from "@acme/ui/components/button"
 import { Input } from "@acme/ui/components/input"
-import { CircleAlertIcon } from "lucide-react"
+import { CircleAlertIcon, CircleCheckIcon } from "lucide-react"
 import { useState } from "react"
 
+import { copyText } from "@/components/showcase/clipboard"
 import { Demo, ShowcaseSection } from "@/components/showcase/section"
+
+const accountId = "acct_2048"
+
+const isValidEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/u.test(value.trim())
+
+const emailErrorMessage = (value: string) => {
+  if (value.trim() === "") {
+    return "Enter your email address."
+  }
+  return isValidEmail(value) ? null : "Enter a valid email address like ada@example.com."
+}
 
 const InputSection = () => {
   const [email, setEmail] = useState("")
+  const [emailError, setEmailError] = useState<string | null>(null)
+  const [savedEmail, setSavedEmail] = useState<string | null>(null)
+  const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "failed">("idle")
+  const [recoveryEmail, setRecoveryEmail] = useState("you.example")
+
+  const recoveryIsValid = isValidEmail(recoveryEmail)
+
+  const handleEmailChange = (value: string) => {
+    setEmail(value)
+    setSavedEmail(null)
+    if (emailError !== null && isValidEmail(value)) {
+      setEmailError(null)
+    }
+  }
+
+  const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    const error = emailErrorMessage(email)
+    if (error !== null) {
+      setEmailError(error)
+      setSavedEmail(null)
+      return
+    }
+    setEmailError(null)
+    setSavedEmail(email.trim())
+  }
+
+  const copyAccountId = async () => {
+    const copied = await copyText(accountId)
+    setCopyStatus(copied ? "copied" : "failed")
+  }
 
   return (
     <ShowcaseSection
       id="input"
       title="Input"
       module="components/input.tsx"
-      description="A single-line text field with states for disabled, read-only and invalid values."
+      description="A profile email form with validation and saved feedback, plus disabled, read-only and recovery field states."
     >
-      <Demo label="States" className="items-start gap-6">
-        <div className="flex w-full max-w-sm flex-col gap-2">
-          <label htmlFor="showcase-email" className="text-sm font-medium">
-            Email address
-          </label>
-          <Input
-            id="showcase-email"
-            type="email"
-            placeholder="you@example.com"
-            value={email}
-            onChange={(event) => {
-              setEmail(event.target.value)
-            }}
-          />
-          <p className="text-xs text-muted-foreground">Used for sign-in and notifications.</p>
+      <Demo label="Profile form" className="items-start">
+        <div className="flex w-full max-w-sm flex-col gap-3">
+          <form
+            className="flex flex-col gap-3"
+            aria-label="Profile email"
+            noValidate
+            onSubmit={handleSubmit}
+          >
+            <div className="flex flex-col gap-2">
+              <label htmlFor="showcase-email" className="text-sm font-medium">
+                Email address
+              </label>
+              <Input
+                id="showcase-email"
+                type="email"
+                autoComplete="email"
+                placeholder="you@example.com"
+                value={email}
+                required
+                aria-invalid={emailError !== null || undefined}
+                aria-describedby={
+                  emailError === null
+                    ? "showcase-email-hint"
+                    : "showcase-email-error showcase-email-hint"
+                }
+                onChange={(event) => {
+                  handleEmailChange(event.target.value)
+                }}
+                onBlur={() => {
+                  setEmailError(emailErrorMessage(email))
+                }}
+              />
+              {emailError !== null && (
+                <p
+                  id="showcase-email-error"
+                  className="flex items-center gap-1.5 text-xs leading-normal text-destructive"
+                >
+                  <CircleAlertIcon className="size-3.5 shrink-0" aria-hidden="true" />
+                  {emailError}
+                </p>
+              )}
+              <p id="showcase-email-hint" className="text-xs leading-normal text-muted-foreground">
+                Used for sign-in and notifications.
+              </p>
+            </div>
+            <div>
+              <Button type="submit">Save email</Button>
+            </div>
+          </form>
+          {savedEmail !== null && (
+            <Alert>
+              <CircleCheckIcon />
+              <AlertTitle>Email saved</AlertTitle>
+              <AlertDescription>
+                Sign-in and notifications will go to {savedEmail}.
+              </AlertDescription>
+            </Alert>
+          )}
         </div>
+      </Demo>
+      <Demo label="Field states" className="items-start gap-6">
         <div className="flex w-full max-w-sm flex-col gap-2">
           <label htmlFor="showcase-slug" className="text-sm font-medium">
             Workspace slug
           </label>
-          <Input id="showcase-slug" defaultValue="acme-starter" disabled />
-          <p className="text-xs text-muted-foreground">Disabled rooms keep their current slug.</p>
+          <Input
+            id="showcase-slug"
+            defaultValue="acme-starter"
+            disabled
+            aria-describedby="showcase-slug-hint"
+          />
+          <p id="showcase-slug-hint" className="text-xs leading-normal text-muted-foreground">
+            Disabled workspaces keep their current slug.
+          </p>
         </div>
         <div className="flex w-full max-w-sm flex-col gap-2">
           <label htmlFor="showcase-account" className="text-sm font-medium">
             Account ID
           </label>
-          <Input id="showcase-account" defaultValue="acct_2048" readOnly />
-          <p className="text-xs text-muted-foreground">
+          <div className="flex items-center gap-2">
+            <Input
+              id="showcase-account"
+              defaultValue={accountId}
+              readOnly
+              aria-describedby="showcase-account-hint"
+            />
+            <Button type="button" variant="outline" size="sm" onClick={copyAccountId}>
+              Copy
+            </Button>
+          </div>
+          <p id="showcase-account-hint" className="text-xs leading-normal text-muted-foreground">
             Read-only values can be focused and copied.
           </p>
+          {copyStatus === "copied" && (
+            <output className="block text-xs leading-normal text-muted-foreground">Copied</output>
+          )}
+          {copyStatus === "failed" && (
+            <output className="block text-xs leading-normal text-destructive">Copy failed</output>
+          )}
         </div>
         <div className="flex w-full max-w-sm flex-col gap-2">
           <label htmlFor="showcase-recovery" className="text-sm font-medium">
@@ -53,16 +168,29 @@ const InputSection = () => {
           <Input
             id="showcase-recovery"
             type="email"
-            defaultValue="you.example"
-            aria-invalid
-            aria-describedby="showcase-recovery-error"
+            autoComplete="email"
+            value={recoveryEmail}
+            aria-invalid={!recoveryIsValid || undefined}
+            aria-describedby={
+              recoveryIsValid
+                ? "showcase-recovery-hint"
+                : "showcase-recovery-error showcase-recovery-hint"
+            }
+            onChange={(event) => {
+              setRecoveryEmail(event.target.value)
+            }}
           />
-          <p
-            id="showcase-recovery-error"
-            className="flex items-center gap-1.5 text-xs text-destructive"
-          >
-            <CircleAlertIcon className="size-3.5 shrink-0" aria-hidden="true" />
-            Enter an email address with an @ symbol.
+          {!recoveryIsValid && (
+            <p
+              id="showcase-recovery-error"
+              className="flex items-center gap-1.5 text-xs leading-normal text-destructive"
+            >
+              <CircleAlertIcon className="size-3.5 shrink-0" aria-hidden="true" />
+              Enter a valid email address like ada@example.com.
+            </p>
+          )}
+          <p id="showcase-recovery-hint" className="text-xs leading-normal text-muted-foreground">
+            Used to recover access if you lose your password.
           </p>
         </div>
       </Demo>
