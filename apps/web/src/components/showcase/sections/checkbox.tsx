@@ -1,3 +1,4 @@
+import { AnimatedNumber } from "@acme/ui/components/animated-number"
 import { Checkbox } from "@acme/ui/components/checkbox"
 import { useState } from "react"
 
@@ -35,7 +36,10 @@ const TaskChecklist = () => {
           className="text-xs leading-normal text-muted-foreground tabular-nums"
           aria-live="polite"
         >
-          {completed} of {tasks.length} done
+          <AnimatedNumber
+            value={completed}
+            format={(value) => `${Math.round(value)} of ${tasks.length} done`}
+          />
         </output>
       </div>
       <div className="flex flex-col gap-2.5">

@@ -2,6 +2,7 @@ import type { SubmitEvent } from "react"
 
 import { Button } from "@acme/ui/components/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@acme/ui/components/card"
+import { Collapsible, CollapsiblePanel } from "@acme/ui/components/collapsible"
 import { Input } from "@acme/ui/components/input"
 import {
   Sheet,
@@ -103,8 +104,8 @@ const SheetSection = () => {
                   noValidate
                 >
                   <div className="flex flex-col gap-4 px-4">
-                    <div className="flex flex-col gap-1.5">
-                      <label htmlFor={titleId} className="text-sm font-medium">
+                    <div className="flex flex-col">
+                      <label htmlFor={titleId} className="mb-1.5 text-sm font-medium">
                         Title
                       </label>
                       <Input
@@ -119,14 +120,19 @@ const SheetSection = () => {
                         aria-invalid={titleError === null ? undefined : true}
                         aria-describedby={titleError === null ? undefined : titleErrorId}
                       />
-                      {titleError !== null && (
-                        <p id={titleErrorId} className="text-xs leading-normal text-destructive">
-                          {titleError}
-                        </p>
-                      )}
+                      <Collapsible open={titleError !== null}>
+                        <CollapsiblePanel>
+                          <p
+                            id={titleErrorId}
+                            className="pt-1.5 text-xs leading-normal text-destructive"
+                          >
+                            {titleError}
+                          </p>
+                        </CollapsiblePanel>
+                      </Collapsible>
                     </div>
-                    <div className="flex flex-col gap-1.5">
-                      <label htmlFor={bodyId} className="text-sm font-medium">
+                    <div className="flex flex-col">
+                      <label htmlFor={bodyId} className="mb-1.5 text-sm font-medium">
                         Note
                       </label>
                       <Textarea
@@ -142,11 +148,16 @@ const SheetSection = () => {
                         aria-invalid={bodyError === null ? undefined : true}
                         aria-describedby={bodyError === null ? undefined : bodyErrorId}
                       />
-                      {bodyError !== null && (
-                        <p id={bodyErrorId} className="text-xs leading-normal text-destructive">
-                          {bodyError}
-                        </p>
-                      )}
+                      <Collapsible open={bodyError !== null}>
+                        <CollapsiblePanel>
+                          <p
+                            id={bodyErrorId}
+                            className="pt-1.5 text-xs leading-normal text-destructive"
+                          >
+                            {bodyError}
+                          </p>
+                        </CollapsiblePanel>
+                      </Collapsible>
                     </div>
                   </div>
                   <SheetFooter>

@@ -5,6 +5,7 @@ import * as React from "react"
 
 import type { WithClassName } from "#lib/props"
 
+import { AnimatedNumber } from "#components/animated-number"
 import { Button } from "#components/button"
 import { Input } from "#components/input"
 import { Separator } from "#components/separator"
@@ -13,6 +14,9 @@ import { Skeleton } from "#components/skeleton"
 import { Tooltip, TooltipContent, TooltipTrigger } from "#components/tooltip"
 import { useIsMobile } from "#hooks/use-mobile"
 import { cn } from "#lib/utils"
+
+const useIsomorphicLayoutEffect =
+  typeof window === "undefined" ? React.useEffect : React.useLayoutEffect
 
 type SidebarRenderProps<Tag extends keyof React.JSX.IntrinsicElements> = WithClassName<
   Omit<PartProps<Tag>, "style">
@@ -38,6 +42,20 @@ type SidebarContextProps = {
 }
 
 const SidebarContext = React.createContext<SidebarContextProps | null>(null)
+
+type SidebarActiveIndicatorContextValue = {
+  register: (element: HTMLElement) => () => void
+}
+
+const SidebarActiveIndicatorContext =
+  React.createContext<SidebarActiveIndicatorContextValue | null>(null)
+
+type SidebarIndicatorRect = {
+  top: number
+  left: number
+  width: number
+  height: number
+}
 
 function useSidebar() {
   const context = React.useContext(SidebarContext)
@@ -234,7 +252,7 @@ function Sidebar({
         <div
           data-sidebar="sidebar"
           data-slot="sidebar-inner"
-          className="flex size-full flex-col bg-sidebar group-data-[variant=floating]:rounded-lg group-data-[variant=floating]:shadow-sm group-data-[variant=floating]:ring-1 group-data-[variant=floating]:ring-sidebar-border"
+          className="flex size-full flex-col bg-sidebar group-data-[variant=floating]:rounded-lg group-data-[variant=floating]:shadow-sm group-data-[variant=floating]:ring-1 group-data-[variant=floating]:ring-sidebar-border group-data-[variant=inset]:rounded-xl"
         >
           {children}
         </div>
@@ -270,7 +288,7 @@ function SidebarInset({ className, ...props }: React.ComponentProps<"main">) {
     <main
       data-slot="sidebar-inset"
       className={cn(
-        "relative flex w-full flex-1 flex-col bg-background md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:peer-data-[side=left]:ml-0 md:peer-data-[variant=inset]:peer-data-[side=right]:mr-0 md:peer-data-[variant=inset]:rounded-xl md:peer-data-[variant=inset]:shadow-sm md:peer-data-[variant=inset]:peer-data-[side=left]:rounded-l-none md:peer-data-[variant=inset]:peer-data-[side=right]:rounded-r-none md:peer-data-[variant=inset]:peer-data-[state=collapsed]:peer-data-[side=left]:ml-2 md:peer-data-[variant=inset]:peer-data-[state=collapsed]:peer-data-[side=right]:mr-2",
+        "relative flex w-full flex-1 flex-col bg-background md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:peer-data-[side=left]:ml-0 md:peer-data-[variant=inset]:peer-data-[side=right]:mr-0 md:peer-data-[variant=inset]:rounded-xl md:peer-data-[variant=inset]:shadow-sm md:peer-data-[variant=inset]:peer-data-[state=collapsed]:peer-data-[side=left]:ml-2 md:peer-data-[variant=inset]:peer-data-[state=collapsed]:peer-data-[side=right]:mr-2",
         className,
       )}
       {...props}
@@ -322,17 +340,152 @@ function SidebarSeparator({ className, ...props }: React.ComponentProps<typeof S
   )
 }
 
-function SidebarContent({ className, ...props }: React.ComponentProps<"div">) {
+function SidebarContent({ className, children, ...props }: React.ComponentProps<"div">) {
+  const contentRef = React.useRef<HTMLDivElement | null>(null)
+  const indicatorRef = React.useRef<HTMLSpanElement | null>(null)
+  const [activeElements, setActiveElements] = React.useState<HTMLElement[]>([])
+  const [rect, setRect] = React.useState<SidebarIndicatorRect | null>(null)
+  const [ready, setReady] = React.useState(false)
+
+  const register = React.useCallback((element: HTMLElement) => {
+    setActiveElements((current) => (current.includes(element) ? current : [...current, element]))
+    return () => {
+      setActiveElements((current) => current.filter((item) => item !== element))
+    }
+  }, [])
+
+  const contextValue = React.useMemo(() => ({ register }), [register])
+
+  useIsomorphicLayoutEffect(() => {
+    const content = contentRef.current
+    if (!content || activeElements.length === 0) {
+      setRect(null)
+      return
+    }
+
+    let frame = 0
+    const measure = () => {
+      const contentBox = content.getBoundingClientRect()
+      const target = [...activeElements].reverse().find((element) => {
+        if (element.closest("[inert], [hidden]")) {
+          return false
+        }
+        const box = element.getBoundingClientRect()
+        return box.width > 0 && box.height > 0
+      })
+      if (!target || contentBox.width === 0) {
+        setRect(null)
+        return
+      }
+      const targetBox = target.getBoundingClientRect()
+      const next = {
+        top: targetBox.top - contentBox.top + content.scrollTop,
+        left: targetBox.left - contentBox.left + content.scrollLeft,
+        width: targetBox.width,
+        height: targetBox.height,
+      }
+      setRect((current) => {
+        if (
+          current &&
+          Math.abs(current.top - next.top) < 0.5 &&
+          Math.abs(current.left - next.left) < 0.5 &&
+          Math.abs(current.width - next.width) < 0.5 &&
+          Math.abs(current.height - next.height) < 0.5
+        ) {
+          return current
+        }
+        return next
+      })
+    }
+
+    const scheduleMeasure = () => {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(measure)
+    }
+
+    measure()
+
+    const resizeObserver = new ResizeObserver(measure)
+    const observeAll = () => {
+      resizeObserver.disconnect()
+      resizeObserver.observe(content)
+      for (const element of content.querySelectorAll<HTMLElement>("*")) {
+        if (element === indicatorRef.current) {
+          continue
+        }
+        resizeObserver.observe(element)
+      }
+    }
+    observeAll()
+
+    const mutationObserver = new MutationObserver(() => {
+      observeAll()
+      measure()
+    })
+    mutationObserver.observe(content, { childList: true, subtree: true })
+
+    content.addEventListener("transitionrun", scheduleMeasure)
+    content.addEventListener("transitionend", scheduleMeasure)
+
+    return () => {
+      resizeObserver.disconnect()
+      mutationObserver.disconnect()
+      content.removeEventListener("transitionrun", scheduleMeasure)
+      content.removeEventListener("transitionend", scheduleMeasure)
+      cancelAnimationFrame(frame)
+    }
+  }, [activeElements])
+
+  useIsomorphicLayoutEffect(() => {
+    if (!rect) {
+      setReady(false)
+      return
+    }
+    if (ready) {
+      return
+    }
+    const frame = requestAnimationFrame(() => {
+      setReady(true)
+    })
+    return () => {
+      cancelAnimationFrame(frame)
+    }
+  }, [rect, ready])
+
   return (
-    <div
-      data-slot="sidebar-content"
-      data-sidebar="content"
-      className={cn(
-        "no-scrollbar flex min-h-0 flex-1 flex-col gap-0 overflow-auto group-data-[collapsible=icon]:overflow-hidden",
-        className,
-      )}
-      {...props}
-    />
+    <SidebarActiveIndicatorContext.Provider value={contextValue}>
+      <div
+        ref={contentRef}
+        data-slot="sidebar-content"
+        data-sidebar="content"
+        className={cn(
+          "no-scrollbar relative flex min-h-0 flex-1 flex-col gap-0 overflow-auto group-data-[collapsible=icon]:overflow-hidden",
+          className,
+        )}
+        {...props}
+      >
+        <span
+          ref={indicatorRef}
+          data-slot="sidebar-menu-indicator"
+          data-ready={ready ? "" : undefined}
+          aria-hidden="true"
+          className={cn(
+            "pointer-events-none absolute top-0 left-0 z-0 rounded-md bg-sidebar-accent opacity-0 transition-opacity duration-150 data-[ready]:opacity-100 data-[ready]:transition-[translate,width,height,opacity] data-[ready]:duration-200 data-[ready]:ease-out motion-reduce:transition-none",
+            rect ? "opacity-100" : undefined,
+          )}
+          style={
+            rect
+              ? {
+                  translate: `${rect.left}px ${rect.top}px`,
+                  width: `${rect.width}px`,
+                  height: `${rect.height}px`,
+                }
+              : undefined
+          }
+        />
+        {children}
+      </div>
+    </SidebarActiveIndicatorContext.Provider>
   )
 }
 
@@ -417,7 +570,7 @@ function SidebarMenuItem({ className, ...props }: React.ComponentProps<"li">) {
 }
 
 const sidebarMenuButtonVariants = cva(
-  "peer/menu-button group/menu-button flex w-full touch-manipulation items-center gap-2 overflow-hidden rounded-md p-2 text-left text-sm leading-5 ring-sidebar-ring outline-hidden transition-[width,height,padding,background-color,color] duration-150 ease-out group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-open:hover:bg-sidebar-accent data-open:hover:text-sidebar-accent-foreground data-active:bg-sidebar-accent data-active:font-medium data-active:text-sidebar-accent-foreground [&_svg]:size-4 [&_svg]:shrink-0 [&>span:last-child]:truncate",
+  "peer/menu-button group/menu-button relative z-10 flex w-full touch-manipulation items-center gap-2 overflow-hidden rounded-md p-2 text-left text-sm leading-5 ring-sidebar-ring outline-hidden transition-[width,height,padding,background-color,color] duration-150 ease-out group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-open:hover:bg-sidebar-accent data-open:hover:text-sidebar-accent-foreground data-active:font-medium data-active:text-sidebar-accent-foreground [&_svg]:size-4 [&_svg]:shrink-0 [&>span:last-child]:truncate",
   {
     variants: {
       variant: {
@@ -451,9 +604,28 @@ function SidebarMenuButton({
   tooltip?: string | React.ComponentProps<typeof TooltipContent>
 } & VariantProps<typeof sidebarMenuButtonVariants>) {
   const { isMobile, state } = useSidebar()
+  const indicator = React.useContext(SidebarActiveIndicatorContext)
+  const buttonRef = React.useRef<HTMLElement | null>(null)
+
+  useIsomorphicLayoutEffect(() => {
+    if (!isActive || !indicator) {
+      return
+    }
+    const element = buttonRef.current
+    if (!element) {
+      return
+    }
+    return indicator.register(element)
+  }, [isActive, indicator])
+
   const buttonProps = mergeProps(
     {
-      className: cn(sidebarMenuButtonVariants({ variant, size }), className),
+      ref: buttonRef,
+      className: cn(
+        sidebarMenuButtonVariants({ variant, size }),
+        indicator ? undefined : "data-active:bg-sidebar-accent",
+        className,
+      ),
       "data-slot": "sidebar-menu-button",
       "data-sidebar": "menu-button",
       "data-size": size,
@@ -508,7 +680,7 @@ function SidebarMenuAction({
   )
 }
 
-function SidebarMenuBadge({ className, ...props }: React.ComponentProps<"div">) {
+function SidebarMenuBadge({ className, children, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="sidebar-menu-badge"
@@ -518,7 +690,9 @@ function SidebarMenuBadge({ className, ...props }: React.ComponentProps<"div">) 
         className,
       )}
       {...props}
-    />
+    >
+      {typeof children === "number" ? <AnimatedNumber value={children} duration={220} /> : children}
+    </div>
   )
 }
 
@@ -590,12 +764,28 @@ function SidebarMenuSubButton({
   size?: "sm" | "md"
   isActive?: boolean
 }) {
+  const indicator = React.useContext(SidebarActiveIndicatorContext)
+  const buttonRef = React.useRef<HTMLElement | null>(null)
+
+  useIsomorphicLayoutEffect(() => {
+    if (!isActive || !indicator) {
+      return
+    }
+    const element = buttonRef.current
+    if (!element) {
+      return
+    }
+    return indicator.register(element)
+  }, [isActive, indicator])
+
   return renderElement(
     "a",
     mergeProps(
       {
+        ref: buttonRef,
         className: cn(
-          "flex h-7 min-w-0 -translate-x-px touch-manipulation items-center gap-2 overflow-hidden rounded-md px-2 text-sidebar-foreground ring-sidebar-ring outline-hidden transition-colors duration-150 group-data-[collapsible=icon]:hidden hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[size=md]:text-sm data-[size=sm]:text-xs data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-sidebar-accent-foreground",
+          "relative z-10 flex h-7 min-w-0 -translate-x-px touch-manipulation items-center gap-2 overflow-hidden rounded-md px-2 text-sidebar-foreground ring-sidebar-ring outline-hidden transition-colors duration-150 group-data-[collapsible=icon]:hidden hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[size=md]:text-sm data-[size=sm]:text-xs data-active:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-sidebar-accent-foreground",
+          indicator ? undefined : "data-active:bg-sidebar-accent",
           className,
         ),
         "data-slot": "sidebar-menu-sub-button",

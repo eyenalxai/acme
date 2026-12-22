@@ -1,3 +1,4 @@
+import { AnimatedNumber } from "@acme/ui/components/animated-number"
 import {
   Slider,
   SliderControl,
@@ -47,7 +48,11 @@ const SliderSection = () => {
             <span className="text-sm leading-snug font-medium">Output volume</span>
             <span className="flex items-center gap-1.5 text-sm leading-normal text-muted-foreground tabular-nums">
               <VolumeIcon volume={volume} />
-              {volume}%
+              <AnimatedNumber
+                value={volume}
+                duration={140}
+                format={(value) => `${Math.round(value)}%`}
+              />
             </span>
           </div>
           <Slider
@@ -57,7 +62,6 @@ const SliderSection = () => {
             }}
             min={0}
             max={100}
-            step={5}
             format={{ style: "unit", unit: "percent" }}
           >
             <SliderControl>
@@ -73,8 +77,8 @@ const SliderSection = () => {
                 key={bar.id}
                 className={
                   index * volumeStep < volume
-                    ? `w-1.5 flex-1 rounded-sm bg-primary transition-colors duration-150 ${bar.height}`
-                    : `w-1.5 flex-1 rounded-sm bg-muted transition-colors duration-150 ${bar.height}`
+                    ? `w-1.5 flex-1 rounded-sm bg-primary transition-colors duration-150 ease-out ${bar.height}`
+                    : `w-1.5 flex-1 rounded-sm bg-muted transition-colors duration-150 ease-out ${bar.height}`
                 }
               />
             ))}

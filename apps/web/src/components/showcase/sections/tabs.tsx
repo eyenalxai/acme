@@ -1,5 +1,6 @@
 import { Badge } from "@acme/ui/components/badge"
 import { Button } from "@acme/ui/components/button"
+import { Collapsible, CollapsiblePanel } from "@acme/ui/components/collapsible"
 import { Switch } from "@acme/ui/components/switch"
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@acme/ui/components/tabs"
 import { CheckIcon, CircleDotIcon } from "lucide-react"
@@ -47,12 +48,16 @@ const TabsSection = () => {
           <TabsList aria-label="Project workspace">
             <TabsTab value="overview">Overview</TabsTab>
             <TabsTab value="activity">
-              Activity
-              {unreadCount > 0 ? (
-                <Badge size="sm" variant="secondary" className="ml-0.5">
-                  {unreadCount}
-                </Badge>
-              ) : null}
+              <span className="inline-flex items-center">
+                Activity
+                <Collapsible open={unreadCount > 0} orientation="horizontal">
+                  <CollapsiblePanel>
+                    <Badge size="sm" variant="secondary" className="ml-0.5">
+                      {unreadCount}
+                    </Badge>
+                  </CollapsiblePanel>
+                </Collapsible>
+              </span>
             </TabsTab>
             <TabsTab value="settings">Settings</TabsTab>
           </TabsList>

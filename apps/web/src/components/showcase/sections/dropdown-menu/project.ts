@@ -17,6 +17,12 @@ const densityPadding: Record<Density, string> = {
   spacious: "p-5",
 }
 
+const densityLabel: Record<Density, string> = {
+  compact: "Compact",
+  comfortable: "Comfortable",
+  spacious: "Spacious",
+}
+
 const initialProjects: Project[] = [
   {
     id: 1,
@@ -41,5 +47,5 @@ const initialProjects: Project[] = [
 const isDensity = (value: string): value is Density =>
   value === "compact" || value === "comfortable" || value === "spacious"
 
-export { densityPadding, initialProjects, isDensity }
+export { densityLabel, densityPadding, initialProjects, isDensity }
 export type { Density, Location, Project }

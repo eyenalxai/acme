@@ -1,3 +1,4 @@
+import { AnimatedNumber } from "@acme/ui/components/animated-number"
 import { Button } from "@acme/ui/components/button"
 import { Checkbox } from "@acme/ui/components/checkbox"
 import {
@@ -21,6 +22,7 @@ import {
   SheetHeader,
   SheetTitle,
 } from "@acme/ui/components/sheet"
+import { Switch } from "@acme/ui/components/switch"
 import { BellIcon, BellOffIcon, FileTextIcon } from "lucide-react"
 import { useState } from "react"
 
@@ -126,25 +128,20 @@ const ItemSection = () => {
               </Button>
             </ItemActions>
           </Item>
-          <Item
-            variant="muted"
-            size="xs"
-            render={<button type="button" aria-labelledby="weekly-review-title" />}
-            aria-pressed={reminderOn}
-            className="cursor-pointer text-left hover:bg-muted"
-            onClick={() => {
-              setReminderOn((current) => !current)
-            }}
-          >
+          <Item variant="muted" size="xs">
             <ItemMedia>{reminderOn ? <BellIcon /> : <BellOffIcon />}</ItemMedia>
             <ItemContent>
               <ItemTitle id="weekly-review-title">Weekly review reminder</ItemTitle>
               <ItemDescription>Fridays at 16:00</ItemDescription>
             </ItemContent>
             <ItemActions>
-              <span className="text-xs leading-normal text-muted-foreground">
-                {reminderOn ? "Reminder on" : "Reminder off"}
-              </span>
+              <Switch
+                aria-labelledby="weekly-review-title"
+                checked={reminderOn}
+                onCheckedChange={(checked) => {
+                  setReminderOn(checked)
+                }}
+              />
             </ItemActions>
           </Item>
         </ItemGroup>
@@ -201,7 +198,10 @@ const ItemSection = () => {
           </SheetHeader>
           <div className="flex flex-col gap-3 px-4">
             <output className="block text-xs leading-normal text-muted-foreground">
-              {completedSteps} of {checklist.length} done
+              <AnimatedNumber
+                value={completedSteps}
+                format={(value) => `${Math.round(value)} of ${checklist.length} done`}
+              />
             </output>
             <div className="flex flex-col gap-2.5">
               {checklist.map((step) => (

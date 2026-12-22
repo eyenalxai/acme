@@ -128,7 +128,7 @@ const DropdownMenuSection = () => {
   return (
     <ShowcaseSection
       id="dropdown-menu"
-      title="Dropdown menu"
+      title="Dropdown"
       module="components/dropdown-menu.tsx"
       description="Actions and settings in a menu, with aligned items, groups, checkboxes, radio choices, shortcuts and submenus that drive a live project preview."
     >

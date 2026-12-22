@@ -9,19 +9,21 @@ import { Demo, ShowcaseSection } from "@/components/showcase/section"
 const reloadDelayMs = 900
 
 const LoadingCard = () => (
-  <div className="w-full max-w-sm rounded-xl bg-card p-4 text-card-foreground ring-1 ring-foreground/10">
-    <div className="flex items-center gap-3">
-      <Skeleton className="size-9 shrink-0 rounded-full" aria-hidden="true" />
-      <div className="flex flex-1 flex-col gap-2">
-        <Skeleton className="h-3 w-24" aria-hidden="true" />
-        <Skeleton className="h-3 w-16" aria-hidden="true" />
+  <Card size="sm" className="w-full max-w-sm" aria-hidden="true">
+    <CardHeader>
+      <CardTitle className="flex h-[22px] items-center">
+        <Skeleton className="h-4 w-28" />
+      </CardTitle>
+      <CardDescription className="flex h-[21px] items-center">
+        <Skeleton className="h-3.5 w-20" />
+      </CardDescription>
+    </CardHeader>
+    <CardContent>
+      <div className="flex h-5 items-center">
+        <Skeleton className="h-3.5 w-full" />
       </div>
-    </div>
-    <div className="mt-4 flex flex-col gap-2">
-      <Skeleton className="h-3 w-full" aria-hidden="true" />
-      <Skeleton className="h-3 w-4/5" aria-hidden="true" />
-    </div>
-  </div>
+    </CardContent>
+  </Card>
 )
 
 const LoadedCard = () => (

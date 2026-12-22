@@ -44,12 +44,14 @@ function SheetContent({
   className,
   children,
   showCloseButton = true,
+  initialFocus = "content",
   ...props
 }: SheetContentProps) {
   return (
     <>
       <SheetBackdropPrimitive className="fixed inset-0 z-50 bg-black/10 supports-backdrop-filter:backdrop-blur-xs" />
       <SheetContentPrimitive
+        initialFocus={initialFocus}
         className={cn(
           "z-50 flex flex-col gap-4 bg-popover bg-clip-padding text-sm text-popover-foreground shadow-lg outline-none data-[side=bottom]:h-auto data-[side=bottom]:w-full data-[side=bottom]:border-t data-[side=left]:h-full data-[side=left]:w-3/4 data-[side=left]:border-r data-[side=left]:sm:max-w-sm data-[side=right]:h-full data-[side=right]:w-3/4 data-[side=right]:border-l data-[side=right]:sm:max-w-sm data-[side=top]:h-auto data-[side=top]:w-full data-[side=top]:border-b",
           className,

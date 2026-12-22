@@ -2,6 +2,7 @@ import type { SubmitEvent } from "react"
 
 import { Alert, AlertDescription, AlertTitle } from "@acme/ui/components/alert"
 import { Button } from "@acme/ui/components/button"
+import { Collapsible, CollapsiblePanel } from "@acme/ui/components/collapsible"
 import { Input } from "@acme/ui/components/input"
 import { CircleAlertIcon, CircleCheckIcon } from "lucide-react"
 import { useState } from "react"
@@ -62,15 +63,15 @@ const InputSection = () => {
       description="A profile email form with validation and saved feedback, plus disabled, read-only and recovery field states."
     >
       <Demo label="Profile form" className="items-start">
-        <div className="flex w-full max-w-sm flex-col gap-3">
+        <div className="flex w-full max-w-sm flex-col">
           <form
             className="flex flex-col gap-3"
             aria-label="Profile email"
             noValidate
             onSubmit={handleSubmit}
           >
-            <div className="flex flex-col gap-2">
-              <label htmlFor="showcase-email" className="text-sm font-medium">
+            <div className="flex flex-col">
+              <label htmlFor="showcase-email" className="mb-2 text-sm font-medium">
                 Email address
               </label>
               <Input
@@ -93,16 +94,21 @@ const InputSection = () => {
                   setEmailError(emailErrorMessage(email))
                 }}
               />
-              {emailError !== null && (
-                <p
-                  id="showcase-email-error"
-                  className="flex items-center gap-1.5 text-xs leading-normal text-destructive"
-                >
-                  <CircleAlertIcon className="size-3.5 shrink-0" aria-hidden="true" />
-                  {emailError}
-                </p>
-              )}
-              <p id="showcase-email-hint" className="text-xs leading-normal text-muted-foreground">
+              <Collapsible open={emailError !== null}>
+                <CollapsiblePanel>
+                  <p
+                    id="showcase-email-error"
+                    className="flex items-center gap-1.5 pt-2 text-xs leading-normal text-destructive"
+                  >
+                    <CircleAlertIcon className="size-3.5 shrink-0" aria-hidden="true" />
+                    {emailError}
+                  </p>
+                </CollapsiblePanel>
+              </Collapsible>
+              <p
+                id="showcase-email-hint"
+                className="pt-2 text-xs leading-normal text-muted-foreground"
+              >
                 Used for sign-in and notifications.
               </p>
             </div>
@@ -110,15 +116,19 @@ const InputSection = () => {
               <Button type="submit">Save email</Button>
             </div>
           </form>
-          {savedEmail !== null && (
-            <Alert>
-              <CircleCheckIcon />
-              <AlertTitle>Email saved</AlertTitle>
-              <AlertDescription>
-                Sign-in and notifications will go to {savedEmail}.
-              </AlertDescription>
-            </Alert>
-          )}
+          <Collapsible open={savedEmail !== null}>
+            <CollapsiblePanel>
+              <div className="pt-3">
+                <Alert>
+                  <CircleCheckIcon />
+                  <AlertTitle>Email saved</AlertTitle>
+                  <AlertDescription>
+                    Sign-in and notifications will go to {savedEmail}.
+                  </AlertDescription>
+                </Alert>
+              </div>
+            </CollapsiblePanel>
+          </Collapsible>
         </div>
       </Demo>
       <Demo label="Field states" className="items-start gap-6">
@@ -161,8 +171,8 @@ const InputSection = () => {
             <output className="block text-xs leading-normal text-destructive">Copy failed</output>
           )}
         </div>
-        <div className="flex w-full max-w-sm flex-col gap-2">
-          <label htmlFor="showcase-recovery" className="text-sm font-medium">
+        <div className="flex w-full max-w-sm flex-col">
+          <label htmlFor="showcase-recovery" className="mb-2 text-sm font-medium">
             Recovery email
           </label>
           <Input
@@ -180,16 +190,21 @@ const InputSection = () => {
               setRecoveryEmail(event.target.value)
             }}
           />
-          {!recoveryIsValid && (
-            <p
-              id="showcase-recovery-error"
-              className="flex items-center gap-1.5 text-xs leading-normal text-destructive"
-            >
-              <CircleAlertIcon className="size-3.5 shrink-0" aria-hidden="true" />
-              Enter a valid email address like ada@example.com.
-            </p>
-          )}
-          <p id="showcase-recovery-hint" className="text-xs leading-normal text-muted-foreground">
+          <Collapsible open={!recoveryIsValid}>
+            <CollapsiblePanel>
+              <p
+                id="showcase-recovery-error"
+                className="flex items-center gap-1.5 pt-2 text-xs leading-normal text-destructive"
+              >
+                <CircleAlertIcon className="size-3.5 shrink-0" aria-hidden="true" />
+                Enter a valid email address like ada@example.com.
+              </p>
+            </CollapsiblePanel>
+          </Collapsible>
+          <p
+            id="showcase-recovery-hint"
+            className="pt-2 text-xs leading-normal text-muted-foreground"
+          >
             Used to recover access if you lose your password.
           </p>
         </div>
