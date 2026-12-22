@@ -22,7 +22,7 @@
       "outputs": ["src/routeTree.gen.ts"]
     },
     "tsc": {
-      "dependsOn": ["transit"],
+      "dependsOn": ["transit", "typegen"],
       "inputs": [
         "$TURBO_DEFAULT$",
         "src/**/*.ts",
@@ -41,6 +41,12 @@
         "VARLOCK_ENV",
         "APP_URL",
         "GITHUB_CLIENT_ID"
+      ],
+      "passThroughEnv": [
+        "DATABASE_URL",
+        "BETTER_AUTH_SECRET",
+        "GITHUB_CLIENT_SECRET",
+        "OP_TOKEN"
       ],
       "inputs": [
         "$TURBO_DEFAULT$",
@@ -82,7 +88,7 @@
       "cache": false
     },
     "lint": {
-      "dependsOn": ["transit"],
+      "dependsOn": ["transit", "typegen"],
       "inputs": [
         "$TURBO_DEFAULT$",
         "src/**/*.ts",
@@ -100,7 +106,8 @@
       "outputLogs": "errors-only"
     },
     "lint:fix": {
-      "cache": false
+      "cache": false,
+      "dependsOn": ["typegen"]
     },
     "db:generate": {
       "cache": false,
