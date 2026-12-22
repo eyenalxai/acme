@@ -1,4 +1,5 @@
 import { Button } from "@acme/ui/components/button"
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@acme/ui/components/card"
 import {
   Empty,
   EmptyContent,
@@ -7,19 +8,47 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "@acme/ui/components/empty"
-import { toast } from "@acme/ui/components/toast"
-import { ArchiveIcon, InboxIcon } from "lucide-react"
+import { Input } from "@acme/ui/components/input"
+import { Item, ItemContent, ItemDescription, ItemTitle } from "@acme/ui/components/item"
+import { Textarea } from "@acme/ui/components/textarea"
+import { ArchiveIcon, InboxIcon, PlusIcon, Trash2Icon } from "lucide-react"
+import { useState, useRef } from "react"
 
 import { Demo, ShowcaseSection } from "@/components/showcase/section"
 
-const EmptySection = () => (
-  <ShowcaseSection
-    id="empty"
-    title="Empty"
-    module="components/empty.tsx"
-    description="A first-run state that explains what belongs here and offers the next step."
-  >
-    <Demo label="With an action">
+type Draft = {
+  id: number
+  title: string
+  body: string
+}
+
+const DraftDemo = () => {
+  const [drafts, setDrafts] = useState<Draft[]>([])
+  const [activeId, setActiveId] = useState<number | null>(null)
+  const nextId = useRef(1)
+  const activeDraft = drafts.find((draft) => draft.id === activeId) ?? null
+
+  const startDraft = () => {
+    const id = nextId.current
+    const draft: Draft = { id, title: `Untitled draft ${id}`, body: "" }
+    nextId.current += 1
+    setDrafts((current) => [...current, draft])
+    setActiveId(draft.id)
+  }
+
+  const updateDraft = (id: number, update: (draft: Draft) => Draft) => {
+    setDrafts((current) => current.map((draft) => (draft.id === id ? update(draft) : draft)))
+  }
+
+  const deleteDraft = (id: number) => {
+    setDrafts((current) => current.filter((draft) => draft.id !== id))
+    if (activeId === id) {
+      setActiveId(null)
+    }
+  }
+
+  if (drafts.length === 0) {
+    return (
       <Empty className="max-w-xl border">
         <EmptyHeader>
           <EmptyMedia variant="icon">
@@ -29,17 +58,123 @@ const EmptySection = () => (
           <EmptyDescription>Notes you start but do not publish show up here.</EmptyDescription>
         </EmptyHeader>
         <EmptyContent>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => {
-              toast("Draft started", { description: "Your new draft is ready to edit." })
-            }}
-          >
+          <Button variant="outline" size="sm" onClick={startDraft}>
+            <PlusIcon data-icon="inline-start" aria-hidden="true" />
             Start a draft
           </Button>
         </EmptyContent>
       </Empty>
+    )
+  }
+
+  return (
+    <div className="flex w-full max-w-xl flex-col gap-4">
+      <div className="flex flex-wrap items-center gap-2">
+        <Button variant="outline" size="sm" onClick={startDraft}>
+          <PlusIcon data-icon="inline-start" aria-hidden="true" />
+          Start another draft
+        </Button>
+        <span className="text-sm leading-normal text-muted-foreground tabular-nums">
+          {drafts.length} {drafts.length === 1 ? "draft" : "drafts"}
+        </span>
+      </div>
+      <div className="flex flex-col gap-2">
+        {drafts.map((draft) => (
+          <Item
+            key={draft.id}
+            variant={draft.id === activeId ? "outline" : "default"}
+            render={<button type="button" aria-label={`Open ${draft.title}`} />}
+            onClick={() => {
+              setActiveId(draft.id)
+            }}
+          >
+            <ItemContent>
+              <ItemTitle>{draft.title}</ItemTitle>
+              <ItemDescription>
+                {draft.body.trim() === ""
+                  ? "Empty draft"
+                  : `${draft.body.trim().length} characters`}
+              </ItemDescription>
+            </ItemContent>
+          </Item>
+        ))}
+      </div>
+      {activeDraft === null ? null : (
+        <Card>
+          <CardHeader>
+            <CardTitle>
+              <h4>{activeDraft.title}</h4>
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="flex flex-col gap-3">
+            <div className="flex flex-col gap-2">
+              <label htmlFor="showcase-draft-title" className="text-sm font-medium">
+                Draft title
+              </label>
+              <Input
+                id="showcase-draft-title"
+                value={activeDraft.title}
+                onChange={(event) => {
+                  const title = event.target.value
+                  updateDraft(activeDraft.id, (draft) => {
+                    return { ...draft, title }
+                  })
+                }}
+              />
+            </div>
+            <div className="flex flex-col gap-2">
+              <label htmlFor="showcase-draft-body" className="text-sm font-medium">
+                Draft body
+              </label>
+              <Textarea
+                id="showcase-draft-body"
+                value={activeDraft.body}
+                placeholder="Start writing…"
+                onChange={(event) => {
+                  const body = event.target.value
+                  updateDraft(activeDraft.id, (draft) => {
+                    return { ...draft, body }
+                  })
+                }}
+              />
+            </div>
+          </CardContent>
+          <CardFooter className="gap-2">
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => {
+                setActiveId(null)
+              }}
+            >
+              Close draft
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => {
+                deleteDraft(activeDraft.id)
+              }}
+            >
+              <Trash2Icon data-icon="inline-start" aria-hidden="true" />
+              Delete draft
+            </Button>
+          </CardFooter>
+        </Card>
+      )}
+    </div>
+  )
+}
+
+const EmptySection = () => (
+  <ShowcaseSection
+    id="empty"
+    title="Empty"
+    module="components/empty.tsx"
+    description="A first-run state that explains what belongs here and offers a next step that actually creates content."
+  >
+    <Demo label="With an action" className="items-start">
+      <DraftDemo />
     </Demo>
     <Demo label="Without an action">
       <Empty className="max-w-xl border">

@@ -1,272 +1,257 @@
-import { Button } from "@acme/ui/components/button"
+import type { ReactNode } from "react"
+
+import { Badge } from "@acme/ui/components/badge"
 import { Separator } from "@acme/ui/components/separator"
-import {
-  Sidebar,
-  SidebarContent,
-  SidebarFooter,
-  SidebarGroup,
-  SidebarGroupAction,
-  SidebarGroupContent,
-  SidebarGroupLabel,
-  SidebarHeader,
-  SidebarInput,
-  SidebarInset,
-  SidebarMenu,
-  SidebarMenuAction,
-  SidebarMenuBadge,
-  SidebarMenuButton,
-  SidebarMenuItem,
-  SidebarMenuSkeleton,
-  SidebarMenuSub,
-  SidebarMenuSubButton,
-  SidebarMenuSubItem,
-  SidebarProvider,
-  SidebarSeparator,
-  SidebarTrigger,
-} from "@acme/ui/components/sidebar"
+import { Sidebar, SidebarInset, SidebarProvider, SidebarTrigger } from "@acme/ui/components/sidebar"
 import { cn } from "@acme/ui/lib/utils"
-import {
-  ClockIcon,
-  HouseIcon,
-  MoreHorizontalIcon,
-  PlusIcon,
-  SettingsIcon,
-  StickyNoteIcon,
-  UserIcon,
-} from "lucide-react"
-import { useState, useSyncExternalStore } from "react"
+import { useRef, useState } from "react"
 
 import { Demo, ShowcaseSection } from "@/components/showcase/section"
 
-type SidebarVariant = "floating" | "inset" | "sidebar"
-type SidebarSide = "left" | "right"
-type SidebarCollapsible = "icon" | "none" | "offcanvas"
+import type {
+  ActivePage,
+  Plan,
+  SavedView,
+  SidebarCollapsible,
+  SidebarSide,
+  SidebarVariant,
+} from "./sidebar/types"
 
-const variantOptions: readonly { label: string; value: SidebarVariant }[] = [
-  { label: "Sidebar", value: "sidebar" },
-  { label: "Floating", value: "floating" },
-  { label: "Inset", value: "inset" },
+import { collapsibleOptions, sideOptions, variantOptions } from "./sidebar/config"
+import { LoadingMenuDemo } from "./sidebar/loading-menu"
+import { SidebarNav } from "./sidebar/nav"
+import { OptionGroup } from "./sidebar/options"
+import {
+  BillingPanel,
+  HomePanel,
+  NotesPanel,
+  ProfilePanel,
+  SettingsPanel,
+  SignedOutPanel,
+  ViewPanel,
+} from "./sidebar/panels"
+
+const initialViews: SavedView[] = [
+  { id: "morning", title: "Morning pages" },
+  { id: "weekly", title: "Weekly review" },
 ]
-const sideOptions: readonly { label: string; value: SidebarSide }[] = [
-  { label: "Left", value: "left" },
-  { label: "Right", value: "right" },
-]
-const collapsibleOptions: readonly { label: string; value: SidebarCollapsible }[] = [
-  { label: "Icon", value: "icon" },
-  { label: "Offcanvas", value: "offcanvas" },
-  { label: "None", value: "none" },
-]
 
-const subscribe = () => () => true
-const getClientSnapshot = () => true
-const getServerSnapshot = () => false
+const initialNotes = ["Morning pages", "Weekly review", "Launch checklist"]
 
-const LoadingMenuDemo = () => {
-  const mounted = useSyncExternalStore(subscribe, getClientSnapshot, getServerSnapshot)
+const pageTitles: Record<Exclude<ActivePage, "notes" | "view">, string> = {
+  home: "Overview",
+  settings: "Settings",
+  profile: "Profile",
+  billing: "Billing",
+  "signed-out": "Signed out",
+}
 
-  if (!mounted) {
-    return <div className="h-12 w-56" aria-hidden="true" />
+const pageTitleFor = (
+  activePage: ActivePage,
+  activeView: SavedView | null,
+  selectedNote: string | null,
+): string => {
+  if (activePage === "notes") {
+    return selectedNote ?? "Notes"
   }
-
-  return (
-    <SidebarMenu className="w-56 rounded-lg bg-sidebar p-2 text-sidebar-foreground ring-1 ring-sidebar-border">
-      <SidebarMenuItem>
-        <SidebarMenuSkeleton showIcon />
-      </SidebarMenuItem>
-    </SidebarMenu>
-  )
+  if (activePage === "view") {
+    return activeView?.title ?? "Saved view"
+  }
+  return pageTitles[activePage]
 }
 
 const SidebarSection = () => {
   const [open, setOpen] = useState(true)
-  const [active, setActive] = useState("home")
   const [variant, setVariant] = useState<SidebarVariant>("inset")
   const [side, setSide] = useState<SidebarSide>("left")
   const [collapsible, setCollapsible] = useState<SidebarCollapsible>("icon")
+  const [activePage, setActivePage] = useState<ActivePage>("home")
+  const [activeViewId, setActiveViewId] = useState("morning")
+  const [search, setSearch] = useState("")
+  const [views, setViews] = useState(initialViews)
+  const [recentExpanded, setRecentExpanded] = useState(true)
+  const [settingsExpanded, setSettingsExpanded] = useState(false)
+  const [notes, setNotes] = useState(initialNotes)
+  const [selectedNote, setSelectedNote] = useState<string | null>(null)
+  const [showNotesBadge, setShowNotesBadge] = useState(true)
+  const [compactNavigation, setCompactNavigation] = useState(false)
+  const [plan, setPlan] = useState<Plan>("Free")
+  const nextViewId = useRef(3)
+  const nextNoteId = useRef(4)
+
+  const activeView = views.find((view) => view.id === activeViewId) ?? null
+
+  const selectPage = (page: ActivePage) => {
+    setActivePage(page)
+    if (page === "notes") {
+      setSelectedNote(null)
+    }
+  }
+
+  const selectView = (view: SavedView) => {
+    setActivePage("view")
+    setActiveViewId(view.id)
+  }
+
+  const addView = () => {
+    const id = `view-${nextViewId.current}`
+    const view: SavedView = { id, title: `Untitled view ${nextViewId.current}` }
+    nextViewId.current += 1
+    setViews((current) => [...current, view])
+    setSearch("")
+    setRecentExpanded(true)
+    selectView(view)
+  }
+
+  const addNote = () => {
+    const title = `Untitled note ${nextNoteId.current}`
+    nextNoteId.current += 1
+    setNotes((current) => [...current, title])
+    setSelectedNote(null)
+    setActivePage("notes")
+  }
+
+  const removeView = (id: string) => {
+    setViews((current) => current.filter((view) => view.id !== id))
+    if (activeViewId === id) {
+      setActivePage("home")
+    }
+  }
+
+  const panels: Record<ActivePage, ReactNode> = {
+    home: (
+      <HomePanel
+        onAddNote={addNote}
+        onOpenNotes={() => {
+          selectPage("notes")
+        }}
+      />
+    ),
+    notes: (
+      <NotesPanel
+        notes={notes}
+        selectedNote={selectedNote}
+        onAddNote={addNote}
+        onBackToNotes={() => {
+          setSelectedNote(null)
+        }}
+        onSelectNote={setSelectedNote}
+      />
+    ),
+    settings: (
+      <SettingsPanel
+        showNotesBadge={showNotesBadge}
+        compactNavigation={compactNavigation}
+        onShowNotesBadgeChange={setShowNotesBadge}
+        onCompactNavigationChange={setCompactNavigation}
+      />
+    ),
+    view:
+      activeView === null ? null : (
+        <ViewPanel
+          view={activeView}
+          onOpenNotes={() => {
+            selectPage("notes")
+          }}
+          onRemoveView={removeView}
+        />
+      ),
+    profile: (
+      <ProfilePanel
+        onBack={() => {
+          setActivePage("home")
+        }}
+      />
+    ),
+    billing: <BillingPanel plan={plan} onSetPlan={setPlan} />,
+    "signed-out": (
+      <SignedOutPanel
+        onSignIn={() => {
+          setActivePage("home")
+        }}
+      />
+    ),
+  }
+
+  const pageTitle = pageTitleFor(activePage, activeView, selectedNote)
 
   return (
     <ShowcaseSection
       id="sidebar"
       title="Sidebar"
       module="components/sidebar.tsx"
-      description="A collapsible navigation frame with an icon rail, tooltips, nested links and a sheet presentation on narrow screens."
+      description="A collapsible navigation frame with an icon rail, tooltips, nested links and a working workspace demo with labeled configuration controls."
     >
-      <Demo label="Configuration" className="gap-2">
-        <fieldset className="flex flex-wrap items-center gap-1 border-0 p-0">
-          <legend className="sr-only">Variant</legend>
-          {variantOptions.map((option) => (
-            <Button
-              key={option.value}
-              size="xs"
-              variant={variant === option.value ? "secondary" : "ghost"}
-              aria-label={`Variant: ${option.label}`}
-              aria-pressed={variant === option.value}
-              onClick={() => {
-                setVariant(option.value)
-              }}
-            >
-              {option.label}
-            </Button>
-          ))}
-        </fieldset>
-        <fieldset className="flex flex-wrap items-center gap-1 border-0 p-0">
-          <legend className="sr-only">Side</legend>
-          {sideOptions.map((option) => (
-            <Button
-              key={option.value}
-              size="xs"
-              variant={side === option.value ? "secondary" : "ghost"}
-              aria-label={`Side: ${option.label}`}
-              aria-pressed={side === option.value}
-              onClick={() => {
-                setSide(option.value)
-              }}
-            >
-              {option.label}
-            </Button>
-          ))}
-        </fieldset>
-        <fieldset className="flex flex-wrap items-center gap-1 border-0 p-0">
-          <legend className="sr-only">Collapse mode</legend>
-          {collapsibleOptions.map((option) => (
-            <Button
-              key={option.value}
-              size="xs"
-              variant={collapsible === option.value ? "secondary" : "ghost"}
-              aria-label={`Collapse mode: ${option.label}`}
-              aria-pressed={collapsible === option.value}
-              onClick={() => {
-                setCollapsible(option.value)
-              }}
-            >
-              {option.label}
-            </Button>
-          ))}
-        </fieldset>
+      <Demo label="Configuration" className="items-start">
+        <div className="flex flex-wrap gap-x-6 gap-y-3">
+          <OptionGroup
+            label="Variant"
+            options={variantOptions}
+            value={variant}
+            onChange={setVariant}
+          />
+          <OptionGroup label="Side" options={sideOptions} value={side} onChange={setSide} />
+          <OptionGroup
+            label="Collapse"
+            options={collapsibleOptions}
+            value={collapsible}
+            onChange={(next) => {
+              setCollapsible(next)
+              if (next === "none") {
+                setOpen(true)
+              }
+            }}
+          />
+        </div>
       </Demo>
       <div className="overflow-hidden rounded-xl bg-card ring-1 ring-foreground/10">
-        <div className="relative isolate h-[360px] overflow-hidden md:h-[460px] md:[transform:translateZ(0)]">
+        <div className="relative isolate h-[420px] overflow-hidden md:h-[520px] md:[transform:translateZ(0)]">
           <SidebarProvider
             open={open}
             onOpenChange={setOpen}
             className={cn("h-full min-h-0", side === "right" && "flex-row-reverse")}
           >
             <Sidebar variant={variant} side={side} collapsible={collapsible} className="h-full">
-              <SidebarHeader>
-                <div className="flex h-10 items-center px-2">
-                  <span className="truncate text-sm font-semibold tracking-tight group-data-[collapsible=icon]:hidden">
-                    Acme
-                  </span>
-                </div>
-                <SidebarInput
-                  aria-label="Search workspace"
-                  placeholder="Search workspace"
-                  className="group-data-[collapsible=icon]:hidden"
-                />
-              </SidebarHeader>
-              <SidebarContent>
-                <SidebarGroup>
-                  <SidebarGroupLabel>Workspace</SidebarGroupLabel>
-                  <SidebarGroupAction aria-label="New note">
-                    <PlusIcon />
-                  </SidebarGroupAction>
-                  <SidebarGroupContent>
-                    <SidebarMenu>
-                      <SidebarMenuItem>
-                        <SidebarMenuButton
-                          isActive={active === "home"}
-                          tooltip="Home"
-                          onClick={() => {
-                            setActive("home")
-                          }}
-                        >
-                          <HouseIcon />
-                          <span>Home</span>
-                        </SidebarMenuButton>
-                      </SidebarMenuItem>
-                      <SidebarMenuItem>
-                        <SidebarMenuButton
-                          isActive={active === "notes"}
-                          tooltip="Notes"
-                          onClick={() => {
-                            setActive("notes")
-                          }}
-                        >
-                          <StickyNoteIcon />
-                          <span>Notes</span>
-                        </SidebarMenuButton>
-                        <SidebarMenuBadge>3</SidebarMenuBadge>
-                      </SidebarMenuItem>
-                      <SidebarMenuItem>
-                        <SidebarMenuButton
-                          isActive={active === "settings"}
-                          tooltip="Settings"
-                          onClick={() => {
-                            setActive("settings")
-                          }}
-                        >
-                          <SettingsIcon />
-                          <span>Settings</span>
-                        </SidebarMenuButton>
-                        <SidebarMenuAction showOnHover aria-label="More settings options">
-                          <MoreHorizontalIcon />
-                        </SidebarMenuAction>
-                      </SidebarMenuItem>
-                    </SidebarMenu>
-                  </SidebarGroupContent>
-                </SidebarGroup>
-                <SidebarSeparator />
-                <SidebarGroup>
-                  <SidebarGroupLabel>Saved views</SidebarGroupLabel>
-                  <SidebarGroupContent>
-                    <SidebarMenu>
-                      <SidebarMenuItem>
-                        <SidebarMenuButton tooltip="Recent notes">
-                          <ClockIcon />
-                          <span>Recent</span>
-                        </SidebarMenuButton>
-                        <SidebarMenuSub>
-                          <SidebarMenuSubItem>
-                            <SidebarMenuSubButton href="#sidebar" isActive>
-                              Morning pages
-                            </SidebarMenuSubButton>
-                          </SidebarMenuSubItem>
-                          <SidebarMenuSubItem>
-                            <SidebarMenuSubButton href="#sidebar">
-                              Weekly review
-                            </SidebarMenuSubButton>
-                          </SidebarMenuSubItem>
-                        </SidebarMenuSub>
-                      </SidebarMenuItem>
-                    </SidebarMenu>
-                  </SidebarGroupContent>
-                </SidebarGroup>
-              </SidebarContent>
-              <SidebarFooter>
-                <SidebarMenu>
-                  <SidebarMenuItem>
-                    <SidebarMenuButton tooltip="Account">
-                      <UserIcon />
-                      <span>Ada Lovelace</span>
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
-                </SidebarMenu>
-              </SidebarFooter>
+              <SidebarNav
+                activePage={activePage}
+                activeViewId={activeViewId}
+                compactNavigation={compactNavigation}
+                notesCount={notes.length}
+                onAddView={addView}
+                onProfile={() => {
+                  setActivePage("profile")
+                }}
+                onPreferences={() => {
+                  setActivePage("settings")
+                }}
+                onRecentExpandedChange={setRecentExpanded}
+                onSearchChange={setSearch}
+                onSelectPage={selectPage}
+                onSelectView={selectView}
+                onSettingsExpandedChange={setSettingsExpanded}
+                onSignOut={() => {
+                  setActivePage("signed-out")
+                }}
+                recentExpanded={recentExpanded}
+                search={search}
+                settingsExpanded={settingsExpanded}
+                showNotesBadge={showNotesBadge}
+                views={views}
+              />
             </Sidebar>
             <SidebarInset className="min-h-0">
               <header className="flex h-12 shrink-0 items-center gap-2 border-b px-3">
-                <SidebarTrigger className="-ms-1" />
+                {collapsible === "none" ? null : <SidebarTrigger className="-ms-1" />}
                 <Separator orientation="vertical" className="h-4" />
-                <span className="text-sm font-medium">Overview</span>
+                <span className="truncate text-sm font-medium">{pageTitle}</span>
+                {plan === "Pro" ? (
+                  <Badge variant="info" size="sm" className="ms-auto me-2">
+                    Pro
+                  </Badge>
+                ) : null}
               </header>
-              <div className="flex flex-1 flex-col gap-4 p-6">
-                <div className="max-w-sm">
-                  <h3 className="text-sm font-medium">Navigation frame</h3>
-                  <p className="mt-1 text-sm text-muted-foreground">
-                    Collapse the sidebar with the trigger or Ctrl+B. Hover a collapsed item to see
-                    its tooltip.
-                  </p>
-                </div>
+              <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-6">
+                {panels[activePage]}
               </div>
             </SidebarInset>
           </SidebarProvider>

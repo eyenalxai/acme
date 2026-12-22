@@ -1,4 +1,8 @@
+import type { SubmitEvent } from "react"
+
 import { Button } from "@acme/ui/components/button"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@acme/ui/components/card"
+import { Input } from "@acme/ui/components/input"
 import {
   Sheet,
   SheetClose,
@@ -9,43 +13,167 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@acme/ui/components/sheet"
+import { Textarea } from "@acme/ui/components/textarea"
+import { useState } from "react"
 
 import { Demo, ShowcaseSection } from "@/components/showcase/section"
 
 const sheetSides = ["left", "right", "top", "bottom"] as const
+type SheetSide = (typeof sheetSides)[number]
 
-const SheetSection = () => (
-  <ShowcaseSection
-    id="sheet"
-    title="Sheet"
-    module="components/sheet.tsx"
-    description="A panel that slides in from any edge, closes with Escape or a press outside, and returns focus when it goes."
-  >
-    <Demo label="Open from an edge">
-      {sheetSides.map((side) => (
-        <Sheet key={side} side={side}>
-          <SheetTrigger render={<Button variant="outline" />}>Open {side} sheet</SheetTrigger>
-          <SheetContent showCloseButton={side !== "bottom"}>
-            <SheetHeader>
-              <SheetTitle>Sheet from {side}</SheetTitle>
-              <SheetDescription>
-                This panel renders above the page and returns focus when it closes.
-              </SheetDescription>
-            </SheetHeader>
-            <div className="flex flex-col gap-2 px-4 text-sm">
-              <p>Use a sheet for a task that needs context from the page behind it.</p>
-              <p className="text-muted-foreground">
-                The panel keeps its side, backdrop and motion while the content changes.
-              </p>
-            </div>
-            <SheetFooter>
-              <SheetClose render={<Button />}>Done</SheetClose>
-            </SheetFooter>
-          </SheetContent>
-        </Sheet>
-      ))}
-    </Demo>
-  </ShowcaseSection>
-)
+const initialNote = {
+  title: "Weekly planning",
+  body: "Draft the agenda, gather open decisions and share notes before the meeting.",
+}
+
+const SheetSection = () => {
+  const [savedNote, setSavedNote] = useState(initialNote)
+  const [draftTitle, setDraftTitle] = useState(initialNote.title)
+  const [draftBody, setDraftBody] = useState(initialNote.body)
+  const [titleError, setTitleError] = useState<string | null>(null)
+  const [bodyError, setBodyError] = useState<string | null>(null)
+  const [openSide, setOpenSide] = useState<SheetSide | null>(null)
+
+  const handleOpenChange = (side: SheetSide, open: boolean) => {
+    if (open) {
+      setDraftTitle(savedNote.title)
+      setDraftBody(savedNote.body)
+      setTitleError(null)
+      setBodyError(null)
+      setOpenSide(side)
+      return
+    }
+
+    setOpenSide((current) => (current === side ? null : current))
+  }
+
+  const handleSave = (event: SubmitEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    const title = draftTitle.trim()
+    const body = draftBody.trim()
+    const nextTitleError = title.length > 0 ? null : "Enter a title for the note."
+    const nextBodyError = body.length > 0 ? null : "Enter some note text."
+    setTitleError(nextTitleError)
+    setBodyError(nextBodyError)
+
+    if (nextTitleError !== null || nextBodyError !== null) {
+      return
+    }
+
+    setSavedNote({ title, body })
+    setOpenSide(null)
+  }
+
+  return (
+    <ShowcaseSection
+      id="sheet"
+      title="Sheet"
+      module="components/sheet.tsx"
+      description="A panel that slides in from any edge, closes with Escape or a press outside, and returns focus when it goes."
+    >
+      <Demo label="Open from an edge">
+        {sheetSides.map((side) => {
+          const formId = `showcase-sheet-form-${side}`
+          const titleId = `showcase-sheet-title-${side}`
+          const bodyId = `showcase-sheet-body-${side}`
+          const titleErrorId = `${titleId}-error`
+          const bodyErrorId = `${bodyId}-error`
+
+          return (
+            <Sheet
+              key={side}
+              side={side}
+              open={openSide === side}
+              onOpenChange={(open) => {
+                handleOpenChange(side, open)
+              }}
+            >
+              <SheetTrigger render={<Button variant="outline" />}>Open {side} sheet</SheetTrigger>
+              <SheetContent showCloseButton={side !== "bottom"}>
+                <SheetHeader>
+                  <SheetTitle>Sheet from {side}</SheetTitle>
+                  <SheetDescription>
+                    Edit the note and save it to update the preview on this page.
+                  </SheetDescription>
+                </SheetHeader>
+                <form
+                  id={formId}
+                  onSubmit={handleSave}
+                  className="flex flex-1 flex-col gap-4"
+                  noValidate
+                >
+                  <div className="flex flex-col gap-4 px-4">
+                    <div className="flex flex-col gap-1.5">
+                      <label htmlFor={titleId} className="text-sm font-medium">
+                        Title
+                      </label>
+                      <Input
+                        id={titleId}
+                        value={draftTitle}
+                        onChange={(event) => {
+                          setDraftTitle(event.target.value)
+                          if (titleError !== null) {
+                            setTitleError(null)
+                          }
+                        }}
+                        aria-invalid={titleError === null ? undefined : true}
+                        aria-describedby={titleError === null ? undefined : titleErrorId}
+                      />
+                      {titleError !== null && (
+                        <p id={titleErrorId} className="text-xs leading-normal text-destructive">
+                          {titleError}
+                        </p>
+                      )}
+                    </div>
+                    <div className="flex flex-col gap-1.5">
+                      <label htmlFor={bodyId} className="text-sm font-medium">
+                        Note
+                      </label>
+                      <Textarea
+                        id={bodyId}
+                        rows={4}
+                        value={draftBody}
+                        onChange={(event) => {
+                          setDraftBody(event.target.value)
+                          if (bodyError !== null) {
+                            setBodyError(null)
+                          }
+                        }}
+                        aria-invalid={bodyError === null ? undefined : true}
+                        aria-describedby={bodyError === null ? undefined : bodyErrorId}
+                      />
+                      {bodyError !== null && (
+                        <p id={bodyErrorId} className="text-xs leading-normal text-destructive">
+                          {bodyError}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                  <SheetFooter>
+                    <Button type="submit">Save</Button>
+                    <SheetClose render={<Button variant="outline" />}>Done</SheetClose>
+                  </SheetFooter>
+                </form>
+              </SheetContent>
+            </Sheet>
+          )
+        })}
+      </Demo>
+      <Demo label="Note preview">
+        <Card className="w-full max-w-xl" aria-live="polite">
+          <CardHeader>
+            <CardTitle>
+              <h3>{savedNote.title}</h3>
+            </CardTitle>
+            <CardDescription>Saved from the sheet form.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <p className="text-sm leading-normal whitespace-pre-wrap">{savedNote.body}</p>
+          </CardContent>
+        </Card>
+      </Demo>
+    </ShowcaseSection>
+  )
+}
 
 export { SheetSection }
