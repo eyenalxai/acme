@@ -1,5 +1,7 @@
 import type { OxlintConfig } from "oxlint"
 
+import { cloudflarePlugins } from "#cloudflare-config"
+
 type PluginConfig = NonNullable<OxlintConfig["plugins"]>
 type RuleConfig = NonNullable<OxlintConfig["rules"]>
 type OverridesConfig = NonNullable<OxlintConfig["overrides"]>
@@ -18,7 +20,7 @@ const categories: CategoriesConfig = {
   restriction: "error",
 }
 
-const basePlugins: PluginConfig = ["typescript", "unicorn", "oxc", "promise", "import", "node"]
+const basePlugins: PluginConfig = [...cloudflarePlugins, "node"]
 
 const baseRules: RuleConfig = {
   // Category members we deliberately do not want.

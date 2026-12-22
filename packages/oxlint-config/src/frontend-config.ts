@@ -3,15 +3,17 @@ import type { OxlintConfig } from "oxlint"
 import type { OverridesConfig, RuleConfig } from "#base-config"
 
 import { baseIgnorePatterns, basePlugins } from "#base-config"
+import { cloudflareJsPlugins } from "#cloudflare-config"
 import { buildReactDoctorRules } from "#react-doctor/rules"
 
 type PluginConfig = NonNullable<OxlintConfig["plugins"]>
 type SettingsConfig = NonNullable<OxlintConfig["settings"]>
 type JsPluginsConfig = NonNullable<OxlintConfig["jsPlugins"]>
 
-const frontendPlugins: PluginConfig = [...basePlugins, "react", "react-perf"]
+const frontendPlugins: PluginConfig = [...basePlugins, "react-perf"]
 
 const frontendJsPlugins: JsPluginsConfig = [
+  ...cloudflareJsPlugins,
   { name: "react-doctor", specifier: "oxlint-plugin-react-doctor" },
 ]
 

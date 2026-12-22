@@ -35,7 +35,7 @@
     "varlock": "1.26.0"
   },
   "devDependencies": {
-    "@types/bun": "1.4.5",
+    "@types/bun": "1.5.0",
     "@types/node": "26.6.12",
     "@acme/oxlint-config": "workspace:*",
     "oxfmt": "0.82.0",
@@ -45,10 +45,10 @@
     "turbo": "2.11.14"
   },
   "engines": {
-    "bun": "1.4.5",
+    "bun": "1.5.0",
     "node": ">=22.12.0"
   },
-  "packageManager": "bun@1.4.5",
+  "packageManager": "bun@1.5.0",
   "trustedDependencies": [
     "@tailwindcss/oxide",
     "esbuild",

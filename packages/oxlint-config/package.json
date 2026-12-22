@@ -6,6 +6,7 @@
   "type": "module",
   "imports": {
     "#base-config": "./src/base-config.ts",
+    "#cloudflare-config": "./src/cloudflare-config.ts",
     "#frontend-config": "./src/frontend-config.ts",
     "#react-doctor/policy": "./src/react-doctor/policy.ts",
     "#react-doctor/rules": "./src/react-doctor/rules.ts"
@@ -13,6 +14,7 @@
   "exports": {
     ".": "./src/index.ts",
     "./base-config": "./src/base-config.ts",
+    "./cloudflare-config": "./src/cloudflare-config.ts",
     "./frontend-config": "./src/frontend-config.ts",
     "./react-doctor/policy": "./src/react-doctor/policy.ts",
     "./react-doctor/rules": "./src/react-doctor/rules.ts"
@@ -23,6 +25,9 @@
     "format:fix": "oxfmt",
     "lint": "oxlint --type-aware",
     "lint:fix": "oxlint --type-aware --fix"
+  },
+  "dependencies": {
+    "@cloudflare/oxlint-config": "0.3.0"
   },
   "devDependencies": {
     "@acme/typescript-config": "workspace:*",
