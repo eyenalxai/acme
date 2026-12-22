@@ -6,6 +6,7 @@ import {
   SliderThumb,
   SliderTrack,
 } from "@acme/ui/components/slider"
+import { Swap } from "@acme/ui/components/swap"
 import { Volume1Icon, Volume2Icon, VolumeXIcon } from "lucide-react"
 import { useState } from "react"
 
@@ -25,11 +26,18 @@ const volumeBars = [
 const volumeStep = 100 / volumeBars.length
 
 const VolumeIcon = ({ volume }: { volume: number }) => {
-  if (volume === 0) {
-    return <VolumeXIcon aria-hidden="true" />
-  }
+  const state = volume === 0 ? "muted" : volume < 50 ? "low" : "high"
 
-  return volume < 50 ? <Volume1Icon aria-hidden="true" /> : <Volume2Icon aria-hidden="true" />
+  return (
+    <span
+      aria-hidden="true"
+      className="inline-flex size-4 shrink-0 items-center justify-center [&_svg]:size-4"
+    >
+      <Swap swapKey={state}>
+        {state === "muted" ? <VolumeXIcon /> : state === "low" ? <Volume1Icon /> : <Volume2Icon />}
+      </Swap>
+    </span>
+  )
 }
 
 const SliderSection = () => {
@@ -50,7 +58,7 @@ const SliderSection = () => {
               <VolumeIcon volume={volume} />
               <AnimatedNumber
                 value={volume}
-                duration={140}
+                duration={180}
                 format={(value) => `${Math.round(value)}%`}
               />
             </span>
@@ -77,8 +85,8 @@ const SliderSection = () => {
                 key={bar.id}
                 className={
                   index * volumeStep < volume
-                    ? `w-1.5 flex-1 rounded-sm bg-primary transition-colors duration-150 ease-out ${bar.height}`
-                    : `w-1.5 flex-1 rounded-sm bg-muted transition-colors duration-150 ease-out ${bar.height}`
+                    ? `w-1.5 flex-1 rounded-sm bg-primary transition-colors duration-200 ease-out ${bar.height}`
+                    : `w-1.5 flex-1 rounded-sm bg-muted transition-colors duration-200 ease-out ${bar.height}`
                 }
               />
             ))}

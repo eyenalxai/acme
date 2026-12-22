@@ -1,8 +1,10 @@
 import { AnimatedList } from "@acme/ui/components/animated-list"
 import { AnimatedNumber } from "@acme/ui/components/animated-number"
+import { AutoSize } from "@acme/ui/components/auto-size"
 import { Avatar, AvatarFallback } from "@acme/ui/components/avatar"
 import { Badge } from "@acme/ui/components/badge"
 import { Button } from "@acme/ui/components/button"
+import { Swap } from "@acme/ui/components/swap"
 import { Switch } from "@acme/ui/components/switch"
 import { PlusIcon } from "lucide-react"
 
@@ -45,51 +47,51 @@ const NotesPanel = ({
   onAddNote: () => void
   onBackToNotes: () => void
   onSelectNote: (note: string) => void
-}) => {
-  if (selectedNote !== null) {
-    return (
-      <div className="flex max-w-sm flex-col gap-3">
-        <h3 className="text-sm leading-snug font-medium">{selectedNote}</h3>
-        <p className="text-sm leading-normal text-muted-foreground">
-          This note lives in local state. Add another note or switch views to see the badge and list
-          update.
-        </p>
-        <div>
-          <Button variant="outline" size="sm" onClick={onBackToNotes}>
-            Back to notes
-          </Button>
+}) => (
+  <div className="w-full max-w-sm">
+    <Swap swapKey={selectedNote === null ? "list" : `note:${selectedNote}`} block>
+      {selectedNote === null ? (
+        <div className="flex flex-col gap-3">
+          <h3 className="text-sm leading-snug font-medium">
+            Notes · <AnimatedNumber value={notes.length} />
+          </h3>
+          <AnimatedList items={notes} getKey={(note) => note} className="flex flex-col gap-2">
+            {(note) => (
+              <button
+                type="button"
+                className="w-full rounded-lg border bg-card px-3 py-2 text-left text-sm leading-normal transition-colors duration-150 hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                onClick={() => {
+                  onSelectNote(note)
+                }}
+              >
+                {note}
+              </button>
+            )}
+          </AnimatedList>
+          <div>
+            <Button variant="outline" size="sm" onClick={onAddNote}>
+              <PlusIcon data-icon="inline-start" aria-hidden="true" />
+              Add note
+            </Button>
+          </div>
         </div>
-      </div>
-    )
-  }
-
-  return (
-    <div className="flex max-w-sm flex-col gap-3">
-      <h3 className="text-sm leading-snug font-medium">
-        Notes · <AnimatedNumber value={notes.length} />
-      </h3>
-      <AnimatedList items={notes} getKey={(note) => note} className="flex flex-col gap-2">
-        {(note) => (
-          <button
-            type="button"
-            className="w-full rounded-lg border bg-card px-3 py-2 text-left text-sm leading-normal transition-colors duration-150 hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-            onClick={() => {
-              onSelectNote(note)
-            }}
-          >
-            {note}
-          </button>
-        )}
-      </AnimatedList>
-      <div>
-        <Button variant="outline" size="sm" onClick={onAddNote}>
-          <PlusIcon data-icon="inline-start" aria-hidden="true" />
-          Add note
-        </Button>
-      </div>
-    </div>
-  )
-}
+      ) : (
+        <div className="flex flex-col gap-3">
+          <h3 className="text-sm leading-snug font-medium">{selectedNote}</h3>
+          <p className="text-sm leading-normal text-muted-foreground">
+            This note lives in local state. Add another note or switch views to see the badge and
+            list update.
+          </p>
+          <div>
+            <Button variant="outline" size="sm" onClick={onBackToNotes}>
+              Back to notes
+            </Button>
+          </div>
+        </div>
+      )}
+    </Swap>
+  </div>
+)
 
 const SettingsPanel = ({
   showNotesBadge,
@@ -194,15 +196,26 @@ const BillingPanel = ({ plan, onSetPlan }: { plan: Plan; onSetPlan: (plan: Plan)
   <div className="flex max-w-sm flex-col gap-3">
     <div className="flex items-center gap-2">
       <h3 className="text-sm leading-snug font-medium">Workspace plan</h3>
-      <Badge variant={plan === "Pro" ? "info" : "secondary"} size="sm">
-        {plan}
-      </Badge>
+      <AutoSize
+        animateWidth
+        animateHeight={false}
+        className="inline-flex items-center"
+        innerClassName="inline-flex items-center"
+      >
+        <Swap swapKey={plan}>
+          <Badge variant={plan === "Pro" ? "info" : "secondary"} size="sm">
+            {plan}
+          </Badge>
+        </Swap>
+      </AutoSize>
     </div>
-    <p className="text-sm leading-normal text-muted-foreground">
-      {plan === "Pro"
-        ? "Unlimited saved views, 50 GB storage and priority support."
-        : "3 saved views, 5 GB storage and community support."}
-    </p>
+    <Swap swapKey={plan} block>
+      <p className="text-sm leading-normal text-muted-foreground">
+        {plan === "Pro"
+          ? "Unlimited saved views, 50 GB storage and priority support."
+          : "3 saved views, 5 GB storage and community support."}
+      </p>
+    </Swap>
     <div>
       <Button
         size="sm"
@@ -211,7 +224,14 @@ const BillingPanel = ({ plan, onSetPlan }: { plan: Plan; onSetPlan: (plan: Plan)
           onSetPlan(plan === "Pro" ? "Free" : "Pro")
         }}
       >
-        {plan === "Pro" ? "Switch to Free" : "Upgrade to Pro"}
+        <AutoSize
+          animateWidth
+          animateHeight={false}
+          className="inline-flex shrink-0 items-center"
+          innerClassName="inline-flex items-center"
+        >
+          <Swap swapKey={plan}>{plan === "Pro" ? "Switch to Free" : "Upgrade to Pro"}</Swap>
+        </AutoSize>
       </Button>
     </div>
   </div>

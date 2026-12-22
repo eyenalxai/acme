@@ -101,7 +101,7 @@ function DropdownMenuItem({ className, inset, ...props }: DropdownMenuItemProps)
       data-inset={inset}
       className={cn(
         itemLayout,
-        "data-highlighted:bg-accent data-highlighted:text-accent-foreground data-inset:pl-7 data-destructive:text-destructive data-destructive:data-highlighted:bg-destructive/10 data-destructive:data-highlighted:text-destructive dark:data-destructive:data-highlighted:bg-destructive/20 data-disabled:pointer-events-none data-disabled:opacity-50 data-pending:opacity-50 data-destructive:*:[svg]:text-destructive **:data-[slot=menu-shortcut]:ml-auto **:data-[slot=menu-shortcut]:text-xs **:data-[slot=menu-shortcut]:leading-4 **:data-[slot=menu-shortcut]:tracking-wide **:data-[slot=menu-shortcut]:text-muted-foreground [&[data-highlighted]_*[data-slot=menu-shortcut]]:text-accent-foreground",
+        "data-highlighted:bg-accent data-highlighted:text-accent-foreground data-inset:pl-7 data-destructive:text-destructive data-destructive:data-highlighted:bg-destructive/10 data-destructive:data-highlighted:text-destructive dark:data-destructive:data-highlighted:bg-destructive/20 data-disabled:pointer-events-none data-disabled:opacity-50 data-pending:opacity-50 data-destructive:*:[svg]:text-destructive **:data-[slot=menu-shortcut]:ml-auto **:data-[slot=menu-shortcut]:text-xs **:data-[slot=menu-shortcut]:leading-4 **:data-[slot=menu-shortcut]:tracking-wide **:data-[slot=menu-shortcut]:text-muted-foreground [&[data-highlighted]_*[data-slot=menu-shortcut]]:text-inherit",
         className,
       )}
       {...props}
@@ -113,9 +113,9 @@ function DropdownMenuIndicator() {
   return (
     <MenuItemIndicatorPrimitive
       keepMounted
-      className="pointer-events-none absolute right-2 flex items-center justify-center data-unchecked:invisible"
+      className="pointer-events-none absolute right-2 flex size-4 items-center justify-center data-unchecked:invisible [&_svg]:size-4"
     >
-      <CheckIcon />
+      <CheckIcon aria-hidden="true" />
     </MenuItemIndicatorPrimitive>
   )
 }

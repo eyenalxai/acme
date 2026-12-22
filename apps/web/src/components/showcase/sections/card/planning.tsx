@@ -1,4 +1,5 @@
 import { AnimatedNumber } from "@acme/ui/components/animated-number"
+import { AutoSize } from "@acme/ui/components/auto-size"
 import { Button } from "@acme/ui/components/button"
 import {
   Card,
@@ -17,6 +18,7 @@ import {
   DropdownMenuTrigger,
 } from "@acme/ui/components/dropdown-menu"
 import { Progress, ProgressIndicator, ProgressTrack } from "@acme/ui/components/progress"
+import { Swap } from "@acme/ui/components/swap"
 import {
   ArchiveIcon,
   ArchiveRestoreIcon,
@@ -84,7 +86,9 @@ const WeeklyPlanningCard = () => {
           <h3>Weekly planning</h3>
         </CardTitle>
         <CardDescription>
-          {archived ? "Archived until you restore it." : "Keep the team aligned before Monday."}
+          <Swap swapKey={archived} block>
+            {archived ? "Archived until you restore it." : "Keep the team aligned before Monday."}
+          </Swap>
         </CardDescription>
         <CardAction>
           <DropdownMenu onAction={handleMenuAction}>
@@ -110,70 +114,85 @@ const WeeklyPlanningCard = () => {
           </DropdownMenu>
         </CardAction>
       </CardHeader>
-      <CardContent className="flex flex-col gap-3">
-        {archived ? (
-          <div className="flex items-center justify-between gap-3 rounded-lg bg-muted/50 px-3 py-2 text-sm">
-            <span className="text-muted-foreground">This board is archived.</span>
-            <Button
-              variant="outline"
-              size="xs"
-              onClick={() => {
-                setArchived(false)
-              }}
-            >
-              <ArchiveRestoreIcon data-icon="inline-start" aria-hidden="true" />
-              Restore
-            </Button>
-          </div>
-        ) : (
-          <>
-            <p className="text-sm leading-normal">
-              Draft the agenda, gather open decisions and share notes before the meeting.
-            </p>
-            <div className="flex flex-col gap-1.5">
-              <div className="flex items-center justify-between gap-3 text-xs leading-normal text-muted-foreground">
-                <span>Board progress</span>
-                <span className="tabular-nums">
-                  <AnimatedNumber
-                    value={completed}
-                    format={(value) => `${Math.round(value)} of ${tasks.length} done`}
-                  />
-                </span>
-              </div>
-              <Progress value={percent} aria-label="Weekly planning progress" className="gap-0">
-                <ProgressTrack className="h-1.5">
-                  <ProgressIndicator />
-                </ProgressTrack>
-              </Progress>
+      <CardContent className="flex flex-col">
+        <Swap swapKey={archived ? "archived" : "active"} block>
+          {archived ? (
+            <div className="flex items-center justify-between gap-3 rounded-lg bg-muted/50 px-3 py-2 text-sm">
+              <span className="text-muted-foreground">This board is archived.</span>
+              <Button
+                variant="outline"
+                size="xs"
+                onClick={() => {
+                  setArchived(false)
+                }}
+              >
+                <ArchiveRestoreIcon data-icon="inline-start" aria-hidden="true" />
+                Restore
+              </Button>
             </div>
-            {showBoard ? (
-              <div className="flex flex-col gap-2.5 rounded-lg bg-muted/40 p-3">
-                {tasks.map((task) => (
-                  <div key={task.id} className="flex items-center gap-2.5 text-sm">
-                    <Checkbox
-                      id={`showcase-planning-${task.id}`}
-                      checked={task.done}
-                      onCheckedChange={(checked) => {
-                        toggleTask(task.id, checked === true)
-                      }}
-                    />
-                    <label
-                      htmlFor={`showcase-planning-${task.id}`}
-                      className={task.done ? "text-muted-foreground line-through" : undefined}
-                    >
-                      {task.label}
-                    </label>
+          ) : (
+            <div className="flex flex-col">
+              <div className="flex flex-col gap-3">
+                <p className="text-sm leading-normal">
+                  Draft the agenda, gather open decisions and share notes before the meeting.
+                </p>
+                <div className="flex flex-col gap-1.5">
+                  <div className="flex items-center justify-between gap-3 text-xs leading-normal text-muted-foreground">
+                    <span>Board progress</span>
+                    <span className="tabular-nums">
+                      <AnimatedNumber
+                        value={completed}
+                        format={(value) => `${Math.round(value)} of ${tasks.length} done`}
+                      />
+                    </span>
                   </div>
-                ))}
+                  <Progress value={percent} aria-label="Weekly planning progress" className="gap-0">
+                    <ProgressTrack className="h-1.5">
+                      <ProgressIndicator />
+                    </ProgressTrack>
+                  </Progress>
+                </div>
               </div>
-            ) : null}
-          </>
-        )}
-        {shareFailed ? (
-          <output className="block text-xs leading-normal text-destructive">
-            Clipboard access failed. The board link is https://acme.localhost/boards/weekly-planning
-          </output>
-        ) : null}
+              <Swap swapKey={showBoard ? "board" : "closed"} block>
+                {showBoard ? (
+                  <div className="pt-3">
+                    <div className="flex flex-col gap-2.5 rounded-lg bg-muted/40 p-3">
+                      {tasks.map((task) => (
+                        <div key={task.id} className="flex items-center gap-2.5 text-sm">
+                          <Checkbox
+                            id={`showcase-planning-${task.id}`}
+                            checked={task.done}
+                            onCheckedChange={(checked) => {
+                              toggleTask(task.id, checked === true)
+                            }}
+                          />
+                          <label
+                            htmlFor={`showcase-planning-${task.id}`}
+                            className={
+                              task.done
+                                ? "text-muted-foreground line-through transition-colors duration-200"
+                                : "transition-colors duration-200"
+                            }
+                          >
+                            {task.label}
+                          </label>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ) : null}
+              </Swap>
+            </div>
+          )}
+        </Swap>
+        <Swap swapKey={shareFailed ? "failed" : "none"} block>
+          {shareFailed ? (
+            <output className="block pt-3 text-xs leading-normal text-destructive">
+              Clipboard access failed. The board link is
+              https://acme.localhost/boards/weekly-planning
+            </output>
+          ) : null}
+        </Swap>
       </CardContent>
       <CardFooter className="gap-2">
         <Button
@@ -184,7 +203,16 @@ const WeeklyPlanningCard = () => {
             setShowBoard((current) => !current)
           }}
         >
-          {showBoard ? "Close board" : "Open board"}
+          <AutoSize
+            animateWidth
+            animateHeight={false}
+            className="inline-flex shrink-0 items-center"
+            innerClassName="inline-flex items-center"
+          >
+            <Swap swapKey={showBoard ? "close" : "open"}>
+              {showBoard ? "Close board" : "Open board"}
+            </Swap>
+          </AutoSize>
         </Button>
         <Button
           variant="ghost"
@@ -194,12 +222,26 @@ const WeeklyPlanningCard = () => {
             void share()
           }}
         >
-          {shared ? (
-            <CheckIcon data-icon="inline-start" aria-hidden="true" />
-          ) : (
-            <CopyIcon data-icon="inline-start" aria-hidden="true" />
-          )}
-          {shared ? "Link copied" : "Share board"}
+          <AutoSize
+            animateWidth
+            animateHeight={false}
+            className="inline-flex shrink-0 items-center"
+            innerClassName="inline-flex items-center"
+          >
+            <Swap swapKey={shared ? "copied" : "share"} contentClassName="gap-1">
+              {shared ? (
+                <>
+                  <CheckIcon data-icon="inline-start" aria-hidden="true" />
+                  Link copied
+                </>
+              ) : (
+                <>
+                  <CopyIcon data-icon="inline-start" aria-hidden="true" />
+                  Share board
+                </>
+              )}
+            </Swap>
+          </AutoSize>
         </Button>
       </CardFooter>
     </Card>

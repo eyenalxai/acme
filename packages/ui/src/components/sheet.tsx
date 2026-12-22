@@ -38,10 +38,12 @@ type SheetContentProps = Omit<
 > & {
   children?: React.ReactNode
   showCloseButton?: boolean
+  backdropClassName?: string
 }
 
 function SheetContent({
   className,
+  backdropClassName,
   children,
   showCloseButton = true,
   initialFocus = "content",
@@ -49,7 +51,12 @@ function SheetContent({
 }: SheetContentProps) {
   return (
     <>
-      <SheetBackdropPrimitive className="fixed inset-0 z-50 bg-black/10 supports-backdrop-filter:backdrop-blur-xs" />
+      <SheetBackdropPrimitive
+        className={cn(
+          "fixed inset-0 z-50 bg-black/10 supports-backdrop-filter:backdrop-blur-xs",
+          backdropClassName,
+        )}
+      />
       <SheetContentPrimitive
         initialFocus={initialFocus}
         className={cn(

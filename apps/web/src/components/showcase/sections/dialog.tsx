@@ -1,5 +1,6 @@
 import type { SubmitEvent } from "react"
 
+import { AutoSize } from "@acme/ui/components/auto-size"
 import { Button } from "@acme/ui/components/button"
 import {
   Dialog,
@@ -13,6 +14,7 @@ import {
   DialogTrigger,
 } from "@acme/ui/components/dialog"
 import { Input } from "@acme/ui/components/input"
+import { Swap } from "@acme/ui/components/swap"
 import { CheckIcon, CopyIcon, PencilIcon, Share2Icon } from "lucide-react"
 import { useState } from "react"
 
@@ -50,21 +52,44 @@ const ShareDialog = () => {
           <div className="flex items-center gap-2">
             <Input id="showcase-share-link" readOnly value={shareLink} />
             <Button variant="outline" size="sm" onClick={() => void copy()}>
-              {copyStatus === "copied" ? (
-                <CheckIcon data-icon="inline-start" aria-hidden="true" />
-              ) : (
-                <CopyIcon data-icon="inline-start" aria-hidden="true" />
-              )}
-              {copyStatus === "copied" ? "Copied" : "Copy link"}
+              <AutoSize
+                animateWidth
+                animateHeight={false}
+                className="inline-flex shrink-0 items-center"
+                innerClassName="inline-flex items-center"
+              >
+                <Swap
+                  swapKey={copyStatus === "copied" ? "copied" : "copy"}
+                  contentClassName="gap-1"
+                >
+                  {copyStatus === "copied" ? (
+                    <>
+                      <CheckIcon data-icon="inline-start" aria-hidden="true" />
+                      Copied
+                    </>
+                  ) : (
+                    <>
+                      <CopyIcon data-icon="inline-start" aria-hidden="true" />
+                      Copy link
+                    </>
+                  )}
+                </Swap>
+              </AutoSize>
             </Button>
           </div>
-          <p className="text-xs leading-normal text-muted-foreground" aria-live="polite">
-            {copyStatus === "copied"
-              ? "Link copied to the clipboard."
-              : copyStatus === "failed"
-                ? "Clipboard access failed. Select the link and copy it manually."
-                : "The link stays active until you revoke it."}
-          </p>
+          <AutoSize className="w-full" aria-live="polite">
+            <Swap
+              swapKey={copyStatus}
+              block
+              contentClassName="text-xs leading-normal text-muted-foreground"
+            >
+              {copyStatus === "copied"
+                ? "Link copied to the clipboard."
+                : copyStatus === "failed"
+                  ? "Clipboard access failed. Select the link and copy it manually."
+                  : "The link stays active until you revoke it."}
+            </Swap>
+          </AutoSize>
         </div>
         <DialogFooter>
           <DialogClose render={<Button />}>Done</DialogClose>
@@ -158,7 +183,10 @@ const DialogSection = () => {
             className="rounded-lg bg-muted/50 px-3 py-2 text-sm leading-normal text-muted-foreground"
             aria-live="polite"
           >
-            Workspace name: <span className="font-medium text-foreground">{workspaceName}</span>
+            Workspace name:{" "}
+            <Swap swapKey={workspaceName}>
+              <span className="font-medium text-foreground">{workspaceName}</span>
+            </Swap>
           </output>
         </div>
       </Demo>

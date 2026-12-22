@@ -1,5 +1,6 @@
 import { AnimatedList } from "@acme/ui/components/animated-list"
 import { AnimatedNumber } from "@acme/ui/components/animated-number"
+import { AutoHeight } from "@acme/ui/components/auto-height"
 import { Badge } from "@acme/ui/components/badge"
 import { Button } from "@acme/ui/components/button"
 import { Collapsible, CollapsiblePanel } from "@acme/ui/components/collapsible"
@@ -11,6 +12,7 @@ import {
   SelectLabel,
   SelectTrigger,
 } from "@acme/ui/components/select"
+import { Swap } from "@acme/ui/components/swap"
 import { UserPlusIcon, XIcon } from "lucide-react"
 import { useRef, useState } from "react"
 
@@ -84,7 +86,15 @@ const SelectSection = () => {
                 </SelectItem>
               </SelectContent>
             </Select>
-            <p className="text-xs leading-normal text-muted-foreground">{roleCopy[role]}</p>
+            <AutoHeight className="w-full">
+              <Swap
+                swapKey={role}
+                block
+                contentClassName="text-xs leading-normal text-muted-foreground"
+              >
+                {roleCopy[role]}
+              </Swap>
+            </AutoHeight>
           </div>
           <div className="mt-4 flex flex-wrap items-center gap-2">
             <Button variant="outline" size="sm" onClick={invite}>
@@ -102,39 +112,41 @@ const SelectSection = () => {
               />
             </output>
           </div>
-          <AnimatedList
-            items={members}
-            getKey={(member) => member.id}
-            className="mt-4 flex flex-col divide-y divide-border rounded-lg bg-card text-card-foreground ring-1 ring-foreground/10"
-          >
-            {(member) => (
-              <div className="flex items-center gap-3 p-3">
-                <span className="min-w-0 flex-1 truncate text-sm leading-snug font-medium">
-                  {member.name}
-                </span>
-                <Badge variant="secondary" size="sm">
-                  {roleLabel[member.role]}
-                </Badge>
-                <Button
-                  variant="ghost"
-                  size="icon-xs"
-                  aria-label={`Remove ${member.name}`}
-                  onClick={() => {
-                    remove(member.id)
-                  }}
-                >
-                  <XIcon aria-hidden="true" />
-                </Button>
-              </div>
-            )}
-          </AnimatedList>
-          <Collapsible open={members.length === 0}>
-            <CollapsiblePanel>
-              <p className="pt-4 text-sm leading-normal text-muted-foreground">
-                No teammates yet. Invite one to see the role in action.
-              </p>
-            </CollapsiblePanel>
-          </Collapsible>
+          <div className="mt-4">
+            <AnimatedList
+              items={members}
+              getKey={(member) => member.id}
+              className="flex flex-col divide-y divide-border rounded-lg bg-card text-card-foreground inset-ring-1 inset-ring-foreground/10"
+            >
+              {(member) => (
+                <div className="flex items-center gap-3 p-3">
+                  <span className="min-w-0 flex-1 truncate text-sm leading-snug font-medium">
+                    {member.name}
+                  </span>
+                  <Badge variant="secondary" size="sm">
+                    {roleLabel[member.role]}
+                  </Badge>
+                  <Button
+                    variant="ghost"
+                    size="icon-xs"
+                    aria-label={`Remove ${member.name}`}
+                    onClick={() => {
+                      remove(member.id)
+                    }}
+                  >
+                    <XIcon aria-hidden="true" />
+                  </Button>
+                </div>
+              )}
+            </AnimatedList>
+            <Collapsible open={members.length === 0}>
+              <CollapsiblePanel>
+                <p className="text-sm leading-normal text-muted-foreground">
+                  No teammates yet. Invite one to see the role in action.
+                </p>
+              </CollapsiblePanel>
+            </Collapsible>
+          </div>
         </div>
       </Demo>
     </ShowcaseSection>

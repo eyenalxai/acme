@@ -1,8 +1,10 @@
 import type { ReactNode } from "react"
 
+import { AutoHeight } from "@acme/ui/components/auto-height"
 import { Badge } from "@acme/ui/components/badge"
-import { Separator } from "@acme/ui/components/separator"
+import { Collapsible, CollapsiblePanel } from "@acme/ui/components/collapsible"
 import { Sidebar, SidebarInset, SidebarProvider, SidebarTrigger } from "@acme/ui/components/sidebar"
+import { Swap } from "@acme/ui/components/swap"
 import { cn } from "@acme/ui/lib/utils"
 import { useRef, useState } from "react"
 
@@ -244,17 +246,28 @@ const SidebarSection = () => {
             </Sidebar>
             <SidebarInset className="min-h-0">
               <header className="flex h-12 shrink-0 items-center gap-2 border-b px-3">
-                {collapsible === "none" ? null : <SidebarTrigger className="-ms-1" />}
-                <Separator orientation="vertical" className="h-4" />
-                <span className="truncate text-sm font-medium">{pageTitle}</span>
-                {plan === "Pro" ? (
-                  <Badge variant="info" size="sm" className="ms-auto me-2">
-                    Pro
-                  </Badge>
-                ) : null}
+                <Collapsible open={collapsible !== "none"} orientation="horizontal">
+                  <CollapsiblePanel className={cn("shrink-0", collapsible !== "none" && "-ms-1")}>
+                    <SidebarTrigger />
+                  </CollapsiblePanel>
+                </Collapsible>
+                <Swap swapKey={pageTitle} className="min-w-0" contentClassName="max-w-full">
+                  <span className="truncate text-sm font-medium">{pageTitle}</span>
+                </Swap>
+                <Collapsible open={plan === "Pro"} orientation="horizontal">
+                  <CollapsiblePanel className={cn("shrink-0", plan === "Pro" && "ms-auto me-2")}>
+                    <Badge variant="info" size="sm">
+                      Pro
+                    </Badge>
+                  </CollapsiblePanel>
+                </Collapsible>
               </header>
               <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-6">
-                {panels[activePage]}
+                <AutoHeight className="shrink-0">
+                  <Swap swapKey={activePage} block>
+                    {panels[activePage]}
+                  </Swap>
+                </AutoHeight>
               </div>
             </SidebarInset>
           </SidebarProvider>

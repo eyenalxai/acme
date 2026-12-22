@@ -1,4 +1,5 @@
 import { Button } from "@acme/ui/components/button"
+import { Swap } from "@acme/ui/components/swap"
 import { BellIcon, LoaderCircleIcon, SaveIcon, SettingsIcon, UserIcon } from "lucide-react"
 import { useState } from "react"
 
@@ -23,7 +24,7 @@ const ButtonSection = () => {
       id="button"
       title="Button"
       module="components/button.tsx"
-      description="Actions in six tones and five sizes, with pending, disabled and link rendering when a press needs them."
+      description="Actions in six tones and five sizes, with pending, disabled and icon-swap states when a press needs them."
     >
       <Demo label="Variants">
         <Button
@@ -137,14 +138,6 @@ const ButtonSection = () => {
           <BellIcon />
         </Button>
       </Demo>
-      <Demo label="As a link">
-        <Button
-          variant="outline"
-          render={<a href="https://ui-sdk.dev/docs" aria-label="Open ui-sdk documentation" />}
-        >
-          Open ui-sdk documentation
-        </Button>
-      </Demo>
       <Demo label="Disabled and pending">
         <Button disabled>Disabled action</Button>
         <Button
@@ -155,17 +148,19 @@ const ButtonSection = () => {
             record("Save changes completed")
           }}
         >
-          <SaveIcon data-show="idle" aria-hidden="true" />
-          <LoaderCircleIcon
-            data-show="pending"
-            data-slot="spinner"
-            aria-hidden="true"
-            className="animate-spin"
-          />
+          <span className="col-start-1 row-start-1 inline-grid size-4 shrink-0 place-items-center">
+            <SaveIcon data-show="idle" className="col-start-1 row-start-1" aria-hidden="true" />
+            <LoaderCircleIcon
+              data-show="pending"
+              data-slot="spinner"
+              aria-hidden="true"
+              className="col-start-1 row-start-1 animate-spin"
+            />
+          </span>
           Save changes
         </Button>
         <output className="text-sm leading-normal text-muted-foreground" aria-live="polite">
-          Last pressed: {lastPressed}
+          Last pressed: <Swap swapKey={lastPressed}>{lastPressed}</Swap>
         </output>
       </Demo>
     </ShowcaseSection>

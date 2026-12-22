@@ -7,7 +7,15 @@ const prefersReducedMotion = () =>
   typeof window.matchMedia === "function" &&
   window.matchMedia(reducedMotionQuery).matches
 
-const useAutoHeight = <T extends HTMLElement>() => {
+type AutoSizeOptions = {
+  width?: boolean
+  height?: boolean
+}
+
+const useAutoSize = <T extends HTMLElement>({
+  width = false,
+  height = true,
+}: AutoSizeOptions = {}) => {
   const outerRef = React.useRef<T | null>(null)
   const innerRef = React.useRef<HTMLDivElement | null>(null)
 
@@ -16,17 +24,37 @@ const useAutoHeight = <T extends HTMLElement>() => {
     const inner = innerRef.current
     if (!outer || !inner || typeof ResizeObserver === "undefined") {
       return () => {
-        outer?.style.removeProperty("overflow")
+        // No observer was installed, so there is nothing to clean up.
       }
     }
 
     let initialized = false
     let lastInnerWidth = 0
     let lastInnerHeight = 0
+    let lastOuterWidth = 0
     let lastOuterHeight = 0
-    let chrome = 0
+    let chromeWidth = 0
+    let chromeHeight = 0
     let animation: Animation | null = null
-    let overflowBefore = ""
+    let animationAxes = { width: false, height: false }
+    let overflowXBefore = ""
+    let overflowYBefore = ""
+    let flexGrowBefore = ""
+    let flexShrinkBefore = ""
+    let flexBasisBefore = ""
+    let stylesLocked = false
+
+    const restoreStyles = () => {
+      if (!stylesLocked) {
+        return
+      }
+      stylesLocked = false
+      outer.style.overflowX = overflowXBefore
+      outer.style.overflowY = overflowYBefore
+      inner.style.flexGrow = flexGrowBefore
+      inner.style.flexShrink = flexShrinkBefore
+      inner.style.flexBasis = flexBasisBefore
+    }
 
     const clearAnimation = () => {
       if (!animation) {
@@ -35,27 +63,70 @@ const useAutoHeight = <T extends HTMLElement>() => {
       const current = animation
       animation = null
       current.cancel()
-      outer.style.overflow = overflowBefore
+      restoreStyles()
     }
 
-    const animateOuter = (from: number, to: number) => {
-      if (
-        Math.abs(to - from) < 0.5 ||
-        typeof outer.animate !== "function" ||
-        prefersReducedMotion()
-      ) {
-        lastOuterHeight = to
+    const lockStyles = () => {
+      if (stylesLocked) {
         return
       }
-      const distance = Math.abs(to - from)
-      const duration = Math.min(280, Math.max(160, 140 + distance * 0.4))
-      overflowBefore = outer.style.overflow
-      outer.style.overflow = "hidden"
-      const current = outer.animate([{ height: `${from}px` }, { height: `${to}px` }], {
+      stylesLocked = true
+      overflowXBefore = outer.style.overflowX
+      overflowYBefore = outer.style.overflowY
+      outer.style.overflowX = "hidden"
+      outer.style.overflowY = "hidden"
+      flexGrowBefore = inner.style.flexGrow
+      flexShrinkBefore = inner.style.flexShrink
+      flexBasisBefore = inner.style.flexBasis
+      // Keep the measured child at its natural size while the outer box animates.
+      // Otherwise a flex-grow child (the Card inner) tracks the outer height.
+      // That makes the ResizeObserver retarget the animation every frame.
+      inner.style.flexGrow = "0"
+      inner.style.flexShrink = "0"
+      inner.style.flexBasis = "auto"
+    }
+
+    const animateOuter = (
+      fromWidth: number,
+      fromHeight: number,
+      toWidth: number,
+      toHeight: number,
+      animateWidth: boolean,
+      animateHeight: boolean,
+    ) => {
+      const widthDistance = animateWidth ? Math.abs(toWidth - fromWidth) : 0
+      const heightDistance = animateHeight ? Math.abs(toHeight - fromHeight) : 0
+      const distance = Math.max(widthDistance, heightDistance)
+
+      if (distance < 0.5 || typeof outer.animate !== "function" || prefersReducedMotion()) {
+        if (animateWidth) {
+          lastOuterWidth = toWidth
+        }
+        if (animateHeight) {
+          lastOuterHeight = toHeight
+        }
+        return
+      }
+
+      const duration = Math.min(300, Math.max(160, 140 + distance * 0.4))
+      const from: Keyframe = {}
+      const to: Keyframe = {}
+      if (animateWidth) {
+        from.width = `${fromWidth}px`
+        to.width = `${toWidth}px`
+      }
+      if (animateHeight) {
+        from.height = `${fromHeight}px`
+        to.height = `${toHeight}px`
+      }
+
+      lockStyles()
+      const current = outer.animate([from, to], {
         duration,
         easing: "cubic-bezier(0.22, 1, 0.36, 1)",
       })
       animation = current
+      animationAxes = { width: animateWidth, height: animateHeight }
       current.addEventListener(
         "finish",
         () => {
@@ -63,18 +134,21 @@ const useAutoHeight = <T extends HTMLElement>() => {
             return
           }
           animation = null
-          outer.style.overflow = overflowBefore
-          lastOuterHeight = outer.getBoundingClientRect().height
+          restoreStyles()
+          const rect = outer.getBoundingClientRect()
+          lastOuterWidth = rect.width
+          lastOuterHeight = rect.height
         },
         { once: true },
       )
       current.addEventListener(
         "cancel",
         () => {
-          if (animation === current) {
-            animation = null
-            outer.style.overflow = overflowBefore
+          if (animation !== current) {
+            return
           }
+          animation = null
+          restoreStyles()
         },
         { once: true },
       )
@@ -82,6 +156,7 @@ const useAutoHeight = <T extends HTMLElement>() => {
 
     const observer = new ResizeObserver(() => {
       const innerRect = inner.getBoundingClientRect()
+      const outerRect = outer.getBoundingClientRect()
       const innerWidth = innerRect.width
       const innerHeight = innerRect.height
 
@@ -89,46 +164,60 @@ const useAutoHeight = <T extends HTMLElement>() => {
         initialized = true
         lastInnerWidth = innerWidth
         lastInnerHeight = innerHeight
-        lastOuterHeight = outer.getBoundingClientRect().height
-        chrome = lastOuterHeight - innerHeight
+        lastOuterWidth = outerRect.width
+        lastOuterHeight = outerRect.height
+        chromeWidth = outerRect.width - innerWidth
+        chromeHeight = outerRect.height - innerHeight
         return
       }
 
-      if (Math.abs(innerWidth - lastInnerWidth) > 0.5) {
-        lastInnerWidth = innerWidth
-        clearAnimation()
-        const outerHeight = outer.getBoundingClientRect().height
-        chrome = outerHeight - innerHeight
-        lastInnerHeight = innerHeight
-        lastOuterHeight = outerHeight
+      const widthChanged = Math.abs(innerWidth - lastInnerWidth) > 0.5
+      const heightChanged = Math.abs(innerHeight - lastInnerHeight) > 0.5
+      if (!widthChanged && !heightChanged) {
         return
       }
 
-      if (Math.abs(innerHeight - lastInnerHeight) < 0.5) {
-        return
+      const currentOuter = outer.getBoundingClientRect()
+      const animateWidth = width && widthChanged
+      const animateHeight = height && heightChanged
+      const fromWidth = animation ? currentOuter.width : lastOuterWidth
+      const fromHeight = animation ? currentOuter.height : lastOuterHeight
+      const animatingWidth = animation !== null && animationAxes.width
+      const animatingHeight = animation !== null && animationAxes.height
+
+      if (!animateWidth && !animatingWidth) {
+        lastOuterWidth = currentOuter.width
+        chromeWidth = currentOuter.width - innerWidth
+      }
+      if (!animateHeight && !animatingHeight) {
+        lastOuterHeight = currentOuter.height
+        chromeHeight = currentOuter.height - innerHeight
       }
 
-      const from = animation ? outer.getBoundingClientRect().height : lastOuterHeight
-      const naturalOuterHeight = animation
-        ? innerHeight + chrome
-        : outer.getBoundingClientRect().height
-      if (animation) {
-        clearAnimation()
-      }
+      const targetWidth = innerWidth + chromeWidth
+      const targetHeight = innerHeight + chromeHeight
+      lastInnerWidth = innerWidth
       lastInnerHeight = innerHeight
-      lastOuterHeight = naturalOuterHeight
-      chrome = naturalOuterHeight - innerHeight
-      animateOuter(from, naturalOuterHeight)
+
+      if (!animateWidth && !animateHeight) {
+        return
+      }
+
+      clearAnimation()
+      animateOuter(fromWidth, fromHeight, targetWidth, targetHeight, animateWidth, animateHeight)
     })
 
     observer.observe(inner)
     return () => {
       observer.disconnect()
       clearAnimation()
+      restoreStyles()
     }
-  }, [])
+  }, [width, height])
 
   return { outerRef, innerRef }
 }
 
-export { useAutoHeight }
+const useAutoHeight = <T extends HTMLElement>() => useAutoSize<T>({ height: true })
+
+export { useAutoHeight, useAutoSize }

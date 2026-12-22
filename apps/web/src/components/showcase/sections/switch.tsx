@@ -1,4 +1,6 @@
 import { AnimatedNumber } from "@acme/ui/components/animated-number"
+import { AutoHeight } from "@acme/ui/components/auto-height"
+import { Swap } from "@acme/ui/components/swap"
 import { Switch } from "@acme/ui/components/switch"
 import { useState } from "react"
 
@@ -10,6 +12,12 @@ const SwitchSection = () => {
   const [publicProfile, setPublicProfile] = useState(false)
 
   const enabledCount = [emailNotifications, weeklyDigest, publicProfile].filter(Boolean).length
+  const enabledDetails = [
+    emailNotifications ? "email mentions" : null,
+    weeklyDigest ? "Monday digest" : null,
+    publicProfile ? "public profile" : null,
+  ].filter((part): part is string => part !== null)
+  const suffix = enabledDetails.length === 0 ? "" : ` · ${enabledDetails.join(" · ")}`
 
   return (
     <ShowcaseSection
@@ -76,18 +84,18 @@ const SwitchSection = () => {
               />
             </div>
           </div>
-          <output
-            className="rounded-lg bg-muted/50 px-3 py-2 text-sm leading-normal text-muted-foreground"
-            aria-live="polite"
-          >
-            <AnimatedNumber
-              value={enabledCount}
-              format={(value) => `${Math.round(value)} of 3 settings on`}
-            />
-            {emailNotifications ? " · email mentions" : ""}
-            {weeklyDigest ? " · Monday digest" : ""}
-            {publicProfile ? " · public profile" : ""}
-          </output>
+          <AutoHeight className="w-full">
+            <output
+              className="block rounded-lg bg-muted/50 px-3 py-2 text-sm leading-normal text-muted-foreground"
+              aria-live="polite"
+            >
+              <AnimatedNumber
+                value={enabledCount}
+                format={(value) => `${Math.round(value)} of 3 settings on`}
+              />
+              <Swap swapKey={suffix}>{suffix}</Swap>
+            </output>
+          </AutoHeight>
         </div>
       </Demo>
       <Demo label="Disabled and read-only">
