@@ -1,7 +1,6 @@
 import type { SubmitEvent } from "react"
 
 import { AnimatedList } from "@acme/ui/components/animated-list"
-import { AutoSize } from "@acme/ui/components/auto-size"
 import { Button } from "@acme/ui/components/button"
 import {
   DropdownMenu,
@@ -237,21 +236,18 @@ const DropdownMenuSection = () => {
               )}
             </AnimatedList>
           </div>
-          <AutoSize className="w-full">
-            <Swap swapKey={deletedProject === null ? "none" : deletedProject.id} block>
-              {deletedProject === null ? null : (
-                <div className="flex items-center justify-between gap-3 rounded-lg border bg-card px-3 py-2 text-sm">
-                  <span className="text-muted-foreground">
-                    Deleted{" "}
-                    <span className="font-medium text-foreground">{deletedProject.name}</span>
-                  </span>
-                  <Button variant="outline" size="xs" onClick={undoDelete}>
-                    Undo delete
-                  </Button>
-                </div>
-              )}
-            </Swap>
-          </AutoSize>
+          <Swap swapKey={deletedProject === null ? "none" : deletedProject.id} block>
+            {deletedProject === null ? null : (
+              <div className="flex items-center justify-between gap-3 rounded-lg border bg-card px-3 py-2 text-sm">
+                <span className="text-muted-foreground">
+                  Deleted <span className="font-medium text-foreground">{deletedProject.name}</span>
+                </span>
+                <Button variant="outline" size="xs" onClick={undoDelete}>
+                  Undo delete
+                </Button>
+              </div>
+            )}
+          </Swap>
           <Swap swapKey={active === null ? "none" : active.id} block>
             {active === null ? (
               <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed p-6 text-center">

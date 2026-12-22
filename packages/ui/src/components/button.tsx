@@ -6,7 +6,7 @@ import type { WithClassName } from "#lib/props"
 import { cn } from "#lib/utils"
 
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 touch-manipulation items-center justify-center rounded-lg border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[background-color,border-color,color,box-shadow,filter,opacity] duration-150 ease-out outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:brightness-95 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-pending:cursor-progress data-pending:opacity-60 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/button inline-flex shrink-0 touch-manipulation items-center justify-center rounded-lg border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-[background-color,border-color,color,box-shadow,filter,opacity,scale] duration-150 ease-out outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:scale-[0.97] active:not-aria-[haspopup]:brightness-95 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-pending:cursor-progress data-pending:opacity-60 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_[data-show]]:transition-[opacity,scale] [&_[data-show]]:duration-[180ms] [&_[data-show]]:ease-[cubic-bezier(0.22,1,0.36,1)] [&[data-pending]_[data-show=idle]]:scale-[0.6] [&[data-pending]_[data-show=idle]]:opacity-0 [&:not([data-pending])_[data-show=pending]]:scale-[0.6] [&:not([data-pending])_[data-show=pending]]:opacity-0 [&:not([data-pending])_[data-slot=spinner][data-show=pending]]:[animation-play-state:paused] motion-reduce:transition-none motion-reduce:[&_[data-show]]:transition-none motion-reduce:active:not-aria-[haspopup]:scale-100",
   {
     variants: {
       variant: {
@@ -35,6 +35,13 @@ const buttonVariants = cva(
         "icon-lg": "size-9",
       },
     },
+    compoundVariants: [
+      {
+        variant: ["ghost", "outline"],
+        size: ["icon", "icon-xs", "icon-sm", "icon-lg"],
+        class: "text-muted-foreground hover:text-foreground",
+      },
+    ],
     defaultVariants: {
       variant: "default",
       size: "default",

@@ -1,5 +1,4 @@
 import { AnimatedNumber } from "@acme/ui/components/animated-number"
-import { AutoSize } from "@acme/ui/components/auto-size"
 import { Button } from "@acme/ui/components/button"
 import {
   Card,
@@ -203,16 +202,9 @@ const WeeklyPlanningCard = () => {
             setShowBoard((current) => !current)
           }}
         >
-          <AutoSize
-            animateWidth
-            animateHeight={false}
-            className="inline-flex shrink-0 items-center"
-            innerClassName="inline-flex items-center"
-          >
-            <Swap swapKey={showBoard ? "close" : "open"}>
-              {showBoard ? "Close board" : "Open board"}
-            </Swap>
-          </AutoSize>
+          <Swap swapKey={showBoard ? "close" : "open"}>
+            {showBoard ? "Close board" : "Open board"}
+          </Swap>
         </Button>
         <Button
           variant="ghost"
@@ -222,26 +214,19 @@ const WeeklyPlanningCard = () => {
             void share()
           }}
         >
-          <AutoSize
-            animateWidth
-            animateHeight={false}
-            className="inline-flex shrink-0 items-center"
-            innerClassName="inline-flex items-center"
-          >
-            <Swap swapKey={shared ? "copied" : "share"} contentClassName="gap-1">
-              {shared ? (
-                <>
-                  <CheckIcon data-icon="inline-start" aria-hidden="true" />
-                  Link copied
-                </>
-              ) : (
-                <>
-                  <CopyIcon data-icon="inline-start" aria-hidden="true" />
-                  Share board
-                </>
-              )}
-            </Swap>
-          </AutoSize>
+          <Swap swapKey={shared ? "copied" : "share"} contentClassName="gap-1">
+            {shared ? (
+              <>
+                <CheckIcon data-icon="inline-start" aria-hidden="true" />
+                Link copied
+              </>
+            ) : (
+              <>
+                <CopyIcon data-icon="inline-start" aria-hidden="true" />
+                Share board
+              </>
+            )}
+          </Swap>
         </Button>
       </CardFooter>
     </Card>

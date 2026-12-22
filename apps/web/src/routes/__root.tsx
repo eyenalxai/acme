@@ -3,7 +3,6 @@ import type { ErrorComponentProps } from "@tanstack/react-router"
 import type { ReactNode } from "react"
 
 import { Spinner } from "@acme/ui/components/spinner"
-import globalsCss from "@acme/ui/globals.css?url"
 import {
   HeadContent,
   Outlet,
@@ -18,6 +17,7 @@ import { ErrorSurface } from "@/components/error-surface"
 import { NotFoundSurface } from "@/components/not-found-surface"
 import { Toaster } from "@/components/toaster"
 import { themeInitScript } from "@/lib/theme"
+import appCss from "@/styles/app.css?url"
 
 type RouterContext = {
   queryClient: QueryClient
@@ -76,7 +76,7 @@ const Route = createRootRouteWithContext<RouterContext>()({
             "width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content",
         },
       ],
-      links: [{ rel: "stylesheet", href: globalsCss }],
+      links: [{ rel: "stylesheet", href: appCss }],
       scripts: [{ children: themeInitScript }],
     }
   },

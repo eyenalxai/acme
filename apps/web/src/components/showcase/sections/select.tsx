@@ -1,6 +1,5 @@
 import { AnimatedList } from "@acme/ui/components/animated-list"
 import { AnimatedNumber } from "@acme/ui/components/animated-number"
-import { AutoHeight } from "@acme/ui/components/auto-height"
 import { Badge } from "@acme/ui/components/badge"
 import { Button } from "@acme/ui/components/button"
 import { Collapsible, CollapsiblePanel } from "@acme/ui/components/collapsible"
@@ -86,15 +85,13 @@ const SelectSection = () => {
                 </SelectItem>
               </SelectContent>
             </Select>
-            <AutoHeight className="w-full">
-              <Swap
-                swapKey={role}
-                block
-                contentClassName="text-xs leading-normal text-muted-foreground"
-              >
-                {roleCopy[role]}
-              </Swap>
-            </AutoHeight>
+            <Swap
+              swapKey={role}
+              block
+              contentClassName="text-xs leading-normal text-muted-foreground"
+            >
+              {roleCopy[role]}
+            </Swap>
           </div>
           <div className="mt-4 flex flex-wrap items-center gap-2">
             <Button variant="outline" size="sm" onClick={invite}>

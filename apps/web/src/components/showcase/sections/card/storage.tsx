@@ -126,6 +126,7 @@ const StorageCard = () => {
                     variant="ghost"
                     size="icon-sm"
                     aria-label={`Delete ${file.name}`}
+                    className="text-destructive hover:bg-destructive/10 hover:text-destructive"
                     onClick={() => {
                       removeFile(file.id)
                     }}

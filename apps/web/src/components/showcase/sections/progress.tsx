@@ -1,5 +1,4 @@
 import { AnimatedNumber } from "@acme/ui/components/animated-number"
-import { AutoSize } from "@acme/ui/components/auto-size"
 import { Button } from "@acme/ui/components/button"
 import {
   Progress,
@@ -66,16 +65,9 @@ const ProgressSection = () => {
           </Progress>
           <div className="flex flex-wrap items-center gap-2">
             <Button size="sm" disabled={running} onClick={start}>
-              <AutoSize
-                animateWidth
-                animateHeight={false}
-                className="inline-flex shrink-0 items-center"
-                innerClassName="inline-flex items-center"
-              >
-                <Swap swapKey={progress >= 100 ? "again" : "start"}>
-                  {progress >= 100 ? "Upload again" : "Start upload"}
-                </Swap>
-              </AutoSize>
+              <Swap swapKey={progress >= 100 ? "again" : "start"}>
+                {progress >= 100 ? "Upload again" : "Start upload"}
+              </Swap>
             </Button>
             <Button
               variant="outline"
@@ -86,26 +78,19 @@ const ProgressSection = () => {
               Reset upload
             </Button>
             <output className="text-sm leading-normal text-muted-foreground" aria-live="polite">
-              <AutoSize
-                animateWidth
-                animateHeight={false}
-                className="inline-flex items-center"
-                innerClassName="inline-flex items-center"
-              >
-                <Swap swapKey={running ? "running" : progress >= 100 ? "complete" : "ready"}>
-                  {running ? (
-                    <AnimatedNumber
-                      value={Math.round(progress)}
-                      duration={300}
-                      format={(value) => `Uploading… ${Math.round(value)}%`}
-                    />
-                  ) : progress >= 100 ? (
-                    "Upload complete"
-                  ) : (
-                    "Ready to upload"
-                  )}
-                </Swap>
-              </AutoSize>
+              <Swap swapKey={running ? "running" : progress >= 100 ? "complete" : "ready"}>
+                {running ? (
+                  <AnimatedNumber
+                    value={Math.round(progress)}
+                    duration={300}
+                    format={(value) => `Uploading… ${Math.round(value)}%`}
+                  />
+                ) : progress >= 100 ? (
+                  "Upload complete"
+                ) : (
+                  "Ready to upload"
+                )}
+              </Swap>
             </output>
           </div>
         </div>

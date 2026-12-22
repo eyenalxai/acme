@@ -25,7 +25,7 @@ const popupMotion =
   "origin-(--transform-origin) transition-[opacity,scale] duration-150 ease-out data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0 motion-reduce:transition-none"
 
 const itemLayout =
-  "group/dropdown-menu-item relative flex min-h-8 cursor-default items-center gap-2 rounded-md py-1.5 pr-2 pl-7 text-sm leading-5 outline-hidden select-none [&>svg]:pointer-events-none [&>svg]:absolute [&>svg]:left-1.5 [&>svg]:top-1/2 [&>svg]:shrink-0 [&>svg]:-translate-y-1/2 [&>svg:not([class*='size-'])]:size-4"
+  "group/dropdown-menu-item relative flex min-h-8 cursor-default items-center gap-2 rounded-md py-1.5 pr-2 pl-7 text-sm leading-5 outline-hidden select-none [&>svg]:pointer-events-none [&>svg]:absolute [&>svg]:left-1.5 [&>svg]:top-1/2 [&>svg]:shrink-0 [&>svg]:-translate-y-1/2 [&>svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground"
 
 const checkableItemLayout =
   "relative flex min-h-8 cursor-default items-center gap-2 rounded-md py-1.5 pr-8 pl-7 text-sm leading-5 outline-hidden select-none [&>svg]:pointer-events-none [&>svg]:shrink-0 [&>svg:not([class*='size-'])]:size-4"
@@ -101,7 +101,7 @@ function DropdownMenuItem({ className, inset, ...props }: DropdownMenuItemProps)
       data-inset={inset}
       className={cn(
         itemLayout,
-        "data-highlighted:bg-accent data-highlighted:text-accent-foreground data-inset:pl-7 data-destructive:text-destructive data-destructive:data-highlighted:bg-destructive/10 data-destructive:data-highlighted:text-destructive dark:data-destructive:data-highlighted:bg-destructive/20 data-disabled:pointer-events-none data-disabled:opacity-50 data-pending:opacity-50 data-destructive:*:[svg]:text-destructive **:data-[slot=menu-shortcut]:ml-auto **:data-[slot=menu-shortcut]:text-xs **:data-[slot=menu-shortcut]:leading-4 **:data-[slot=menu-shortcut]:tracking-wide **:data-[slot=menu-shortcut]:text-muted-foreground [&[data-highlighted]_*[data-slot=menu-shortcut]]:text-inherit",
+        "data-highlighted:bg-accent data-highlighted:text-accent-foreground data-highlighted:[&_svg:not([class*='text-'])]:text-accent-foreground data-inset:pl-7 data-destructive:text-destructive data-destructive:data-highlighted:bg-destructive/10 data-destructive:data-highlighted:text-destructive dark:data-destructive:data-highlighted:bg-destructive/20 data-disabled:pointer-events-none data-disabled:opacity-50 data-pending:opacity-50 data-destructive:*:[svg]:text-destructive! **:data-[slot=menu-shortcut]:ml-auto **:data-[slot=menu-shortcut]:text-xs **:data-[slot=menu-shortcut]:leading-4 **:data-[slot=menu-shortcut]:tracking-wide **:data-[slot=menu-shortcut]:text-muted-foreground [&[data-highlighted]_*[data-slot=menu-shortcut]]:text-inherit",
         className,
       )}
       {...props}
@@ -227,7 +227,7 @@ function DropdownMenuSubTrigger({
       data-inset={inset}
       className={cn(
         itemLayout,
-        "data-highlighted:bg-accent data-highlighted:text-accent-foreground data-open:bg-accent data-open:text-accent-foreground data-inset:pl-7 data-disabled:pointer-events-none data-disabled:opacity-50",
+        "data-highlighted:bg-accent data-highlighted:text-accent-foreground data-highlighted:[&_svg:not([class*='text-'])]:text-accent-foreground data-open:bg-accent data-open:text-accent-foreground data-open:[&_svg:not([class*='text-'])]:text-accent-foreground data-inset:pl-7 data-disabled:pointer-events-none data-disabled:opacity-50",
         className,
       )}
       {...props}

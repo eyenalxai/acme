@@ -1,0 +1,7 @@
+@import "@acme/ui/globals.css";
+@source "../**/*.{ts,tsx}";
+
+.no-transitions,
+.no-transitions * {
+  transition: none !important;
+}

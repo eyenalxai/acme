@@ -1,0 +1,5 @@
+/* Unlayered so it beats the base button reset even if component CSS loads before the global entry. */
+[data-slot="tabs-list"]:not(:has(> [data-slot="tabs-indicator"][data-visible]))
+  > [data-slot="tabs-tab"][aria-selected="true"] {
+  background-color: var(--background);
+}
