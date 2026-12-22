@@ -4,7 +4,8 @@ A full-stack web-app starter with no product domain. TanStack Start and React 19
 the browser. Effect v4, oRPC, Drizzle and Better Auth run on the server. varlock manages
 the environment, ui-sdk provides the component behaviors behind `@acme/ui`, and Bun and Turbo
 provide the tooling. The Notes example is the end-to-end reference that shows how to wire a
-feature. [AGENTS.md](./AGENTS.md) is the operating manual.
+feature. [AGENTS.md](./AGENTS.md) is the operating manual. The public `/components`
+route shows every component and its states on one page.
 
 ## Requirements
 
