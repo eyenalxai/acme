@@ -22,6 +22,18 @@ const categories: CategoriesConfig = {
 
 const basePlugins: PluginConfig = [...cloudflarePlugins, "node"]
 
+const noRestrictedImportsRule: NonNullable<RuleConfig["no-restricted-imports"]> = [
+  "error",
+  {
+    patterns: [
+      {
+        regex: String.raw`^\.{1,2}/`,
+        message: "Use workspace aliases instead of relative imports.",
+      },
+    ],
+  },
+]
+
 const baseRules: RuleConfig = {
   // Category members we deliberately do not want.
   "no-console": "error",
@@ -89,17 +101,7 @@ const baseRules: RuleConfig = {
   "import/no-nodejs-modules": "off", // These are full-stack workspaces. The bundler catches client-side Node imports.
   "import/prefer-default-export": "off",
   "import/unambiguous": "error",
-  "no-restricted-imports": [
-    "error",
-    {
-      patterns: [
-        {
-          regex: String.raw`^\.{1,2}/`,
-          message: "Use workspace aliases instead of relative imports.",
-        },
-      ],
-    },
-  ],
+  "no-restricted-imports": noRestrictedImportsRule,
   "node/callback-return": "off", // The rule reports false positives in every case.
   "node/no-process-env": "error", // Read config through @acme/env.
   "node/no-top-level-await": "off", // Bun runs ESM natively.
@@ -166,6 +168,7 @@ export {
   basePlugins,
   baseRules,
   categories,
+  noRestrictedImportsRule,
   rootIgnorePatterns,
   schemaFileOverrides,
 }

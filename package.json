@@ -1,14 +1,17 @@
 {
   "name": "acme",
   "version": "0.0.1",
-  "description": "A full-stack web-app starter with no product domain: TanStack Start, Effect, oRPC, Drizzle and Better Auth.",
   "private": true,
+  "description": "A full-stack web-app starter with no product domain: TanStack Start, Effect, oRPC, Drizzle and Better Auth.",
   "license": "MIT",
   "workspaces": [
     "apps/*",
     "packages/*"
   ],
   "type": "module",
+  "imports": {
+    "#scripts/*": "./scripts/*.ts"
+  },
   "scripts": {
     "dev": "turbo run dev --framework-inference=false",
     "dev:worktree": "bun scripts/dev-worktree.ts",
@@ -17,11 +20,11 @@
     "codegen": "turbo run codegen",
     "tsc": "bun run codegen && bun run typegen && turbo run tsc",
     "test": "turbo run test",
-    "lint": "turbo run lint",
-    "lint:fix": "turbo run lint:fix",
+    "lint": "oxlint --config oxlint.scripts.config.ts scripts && turbo run lint",
+    "lint:fix": "oxlint --config oxlint.scripts.config.ts scripts --fix && turbo run lint:fix",
     "format": "turbo run format",
     "format:fix": "turbo run format:fix",
-    "check": "bun run codegen && bun run typegen && turbo run format lint tsc test --continue=always",
+    "check": "bun run codegen && bun run typegen && oxlint --config oxlint.scripts.config.ts scripts && turbo run format lint tsc test --continue=always",
     "check:env": "varlock load && varlock scan 'apps/*/src/**/*' 'packages/*/src/**/*'",
     "db:generate": "turbo run db:generate",
     "db:migrate": "turbo run db:migrate",
@@ -36,9 +39,9 @@
     "varlock": "1.26.0"
   },
   "devDependencies": {
+    "@acme/oxlint-config": "workspace:*",
     "@types/bun": "1.5.0",
     "@types/node": "26.6.12",
-    "@acme/oxlint-config": "workspace:*",
     "oxfmt": "0.82.0",
     "oxlint": "1.98.0",
     "oxlint-plugin-react-doctor": "0.9.23",

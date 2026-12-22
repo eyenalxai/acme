@@ -7,6 +7,7 @@ import {
   basePlugins,
   baseRules,
   categories,
+  noRestrictedImportsRule,
   rootIgnorePatterns,
   schemaFileOverrides,
 } from "#base-config"
@@ -90,4 +91,4 @@ const createFrontendOxlintConfig = ({
     settings: frontendSettings,
   })
 
-export { createFrontendOxlintConfig, createOxlintConfig }
+export { createFrontendOxlintConfig, createOxlintConfig, noRestrictedImportsRule }
