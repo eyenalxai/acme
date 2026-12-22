@@ -129,7 +129,17 @@ const SidebarNav = ({
                   <StickyNoteIcon />
                   <span>Notes</span>
                 </SidebarMenuButton>
-                {showNotesBadge ? <SidebarMenuBadge>{notesCount}</SidebarMenuBadge> : null}
+                <SidebarMenuBadge
+                  aria-hidden={showNotesBadge ? undefined : true}
+                  inert={!showNotesBadge}
+                  className={
+                    showNotesBadge
+                      ? "transition-opacity duration-200 ease-out motion-reduce:transition-none"
+                      : "opacity-0 transition-opacity duration-200 ease-out motion-reduce:transition-none"
+                  }
+                >
+                  {notesCount}
+                </SidebarMenuBadge>
               </SidebarMenuItem>
               <SidebarMenuItem>
                 <SidebarMenuButton
@@ -233,13 +243,15 @@ const SidebarNav = ({
                         </SidebarMenuSubButton>
                       )}
                     </AnimatedList>
-                    {filteredViews.length === 0 ? (
-                      <div className="mx-3.5 translate-x-px border-l border-sidebar-border px-2.5 py-0.5">
-                        <span className="block px-2 py-1 text-xs leading-normal text-muted-foreground">
-                          No saved views match.
-                        </span>
-                      </div>
-                    ) : null}
+                    <Collapsible open={filteredViews.length === 0}>
+                      <CollapsiblePanel>
+                        <div className="mx-3.5 translate-x-px border-l border-sidebar-border px-2.5 py-0.5">
+                          <span className="block px-2 py-1 text-xs leading-normal text-muted-foreground">
+                            No saved views match.
+                          </span>
+                        </div>
+                      </CollapsiblePanel>
+                    </Collapsible>
                   </CollapsiblePanel>
                 </Collapsible>
               </SidebarMenuItem>

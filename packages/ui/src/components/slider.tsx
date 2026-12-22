@@ -57,7 +57,7 @@ function SliderIndicator({ className, ...props }: SliderIndicatorProps) {
   return (
     <SliderIndicatorPrimitive
       className={cn(
-        "absolute h-full rounded-full bg-primary transition-[inset-inline-start,width,bottom,height] duration-150 ease-out data-[dragging]:transition-none motion-reduce:transition-none",
+        "absolute h-full rounded-full bg-primary transition-[inset-inline-start,width,bottom,height] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
         className,
       )}
       {...props}
@@ -71,7 +71,7 @@ function SliderThumb({ className, ...props }: SliderThumbProps) {
   return (
     <SliderThumbPrimitive
       className={cn(
-        "block size-4 rounded-full border border-primary bg-background shadow-sm transition-[inset-inline-start,inset-inline-end,bottom,translate,box-shadow,scale] duration-150 ease-out outline-none select-none has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/50 active:scale-95 data-[dragging]:transition-none data-disabled:pointer-events-none data-disabled:opacity-50 motion-reduce:transition-none",
+        "block size-4 rounded-full border border-primary bg-background shadow-sm transition-[inset-inline-start,inset-inline-end,bottom,translate,box-shadow,scale] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none select-none has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/50 active:scale-95 data-disabled:pointer-events-none data-disabled:opacity-50 motion-reduce:transition-none",
         className,
       )}
       {...props}
@@ -89,7 +89,7 @@ function SliderValue({ className, children, ...props }: SliderValueProps) {
     >
       {children ??
         ((state) => {
-          return <AnimatedNumberText text={state.text} duration={140} />
+          return <AnimatedNumberText text={state.text} duration={180} />
         })}
     </SliderValuePrimitive>
   )

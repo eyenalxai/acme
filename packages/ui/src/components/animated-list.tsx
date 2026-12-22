@@ -15,6 +15,7 @@ type AnimatedListProps<T> = {
   className?: string
   itemClassName?: string
   duration?: number
+  orientation?: "vertical" | "horizontal"
 }
 
 const useIsomorphicLayoutEffect =
@@ -24,43 +25,46 @@ function AnimatedListItem({
   phase,
   className,
   duration,
+  orientation,
   children,
 }: {
   phase: AnimatedListEntry<unknown>["phase"]
   className?: string
   duration: number
+  orientation: "vertical" | "horizontal"
   children: React.ReactNode
 }) {
   const [entered, setEntered] = React.useState(phase !== "entering")
+  const itemRef = React.useRef<HTMLLIElement>(null)
 
-  React.useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     if (phase !== "entering") {
       setEntered(true)
       return
     }
-    const frame = requestAnimationFrame(() => {
-      setEntered(true)
-    })
-    return () => {
-      cancelAnimationFrame(frame)
-    }
+    itemRef.current?.getBoundingClientRect()
+    setEntered(true)
   }, [phase])
 
   const open = phase !== "exiting" && (phase !== "entering" || entered)
 
   return (
     <li
+      ref={itemRef}
       data-slot="animated-list-item"
       data-state={phase === "exiting" ? "exiting" : open ? "open" : "entering"}
       aria-hidden={phase === "exiting" ? true : undefined}
       inert={phase === "exiting"}
       className={cn(
-        "grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] ease-out data-[state=open]:grid-rows-[1fr] data-[state=open]:opacity-100 data-[state=exiting]:pointer-events-none motion-reduce:transition-none",
+        "grid opacity-0 transition-[grid-template-rows,grid-template-columns,opacity] ease-out data-[state=open]:opacity-100 data-[state=exiting]:pointer-events-none motion-reduce:transition-none",
+        orientation === "horizontal"
+          ? "grid-cols-[0fr] data-[state=open]:grid-cols-[1fr]"
+          : "grid-rows-[0fr] data-[state=open]:grid-rows-[1fr]",
         className,
       )}
       style={{ transitionDuration: `${duration}ms` }}
     >
-      <div className="min-h-0 overflow-hidden">{children}</div>
+      <div className="min-h-0 min-w-0 overflow-hidden">{children}</div>
     </li>
   )
 }
@@ -72,6 +76,7 @@ function AnimatedList<T>({
   className,
   itemClassName,
   duration = 200,
+  orientation = "vertical",
 }: AnimatedListProps<T>) {
   const [entries, setEntries] = React.useState<AnimatedListEntry<T>[]>(() =>
     items.map((item) => ({ key: getKey(item), item, phase: "present" })),
@@ -144,13 +149,18 @@ function AnimatedList<T>({
   }, [entries, duration])
 
   return (
-    <ul data-slot="animated-list" className={entries.length === 0 ? "hidden" : className}>
+    <ul
+      data-slot="animated-list"
+      data-orientation={orientation}
+      className={entries.length === 0 ? "hidden" : className}
+    >
       {entries.map((entry) => (
         <AnimatedListItem
           key={entry.key}
           phase={entry.phase}
           className={itemClassName}
           duration={duration}
+          orientation={orientation}
         >
           {children(entry.item, { exiting: entry.phase === "exiting" })}
         </AnimatedListItem>

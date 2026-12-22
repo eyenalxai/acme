@@ -4,6 +4,7 @@ import { Alert, AlertDescription, AlertTitle } from "@acme/ui/components/alert"
 import { Button } from "@acme/ui/components/button"
 import { Collapsible, CollapsiblePanel } from "@acme/ui/components/collapsible"
 import { Input } from "@acme/ui/components/input"
+import { Swap } from "@acme/ui/components/swap"
 import { CircleAlertIcon, CircleCheckIcon } from "lucide-react"
 import { useState } from "react"
 
@@ -161,15 +162,30 @@ const InputSection = () => {
               Copy
             </Button>
           </div>
-          <p id="showcase-account-hint" className="text-xs leading-normal text-muted-foreground">
-            Read-only values can be focused and copied.
-          </p>
-          {copyStatus === "copied" && (
-            <output className="block text-xs leading-normal text-muted-foreground">Copied</output>
-          )}
-          {copyStatus === "failed" && (
-            <output className="block text-xs leading-normal text-destructive">Copy failed</output>
-          )}
+          <div className="flex flex-col">
+            <p id="showcase-account-hint" className="text-xs leading-normal text-muted-foreground">
+              Read-only values can be focused and copied.
+            </p>
+            <Collapsible open={copyStatus !== "idle"}>
+              <CollapsiblePanel>
+                <output
+                  className={
+                    copyStatus === "failed"
+                      ? "block pt-2 text-xs leading-normal text-destructive"
+                      : "block pt-2 text-xs leading-normal text-muted-foreground"
+                  }
+                >
+                  <Swap swapKey={copyStatus}>
+                    {copyStatus === "failed"
+                      ? "Copy failed"
+                      : copyStatus === "copied"
+                        ? "Copied"
+                        : null}
+                  </Swap>
+                </output>
+              </CollapsiblePanel>
+            </Collapsible>
+          </div>
         </div>
         <div className="flex w-full max-w-sm flex-col">
           <label htmlFor="showcase-recovery" className="mb-2 text-sm font-medium">

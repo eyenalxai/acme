@@ -10,7 +10,6 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@acme/ui/components/dropdown-menu"
-import { Separator } from "@acme/ui/components/separator"
 import {
   Sidebar,
   SidebarContent,
@@ -178,7 +177,6 @@ const AppShell = ({ user, defaultOpen, onSignOut, children }: AppShellProps) => 
     <SidebarInset>
       <header className="flex h-16 shrink-0 items-center gap-2 px-4">
         <SidebarTrigger className="-ms-1" />
-        <Separator orientation="vertical" className="h-4" />
         <div className="ms-auto">
           <ThemeToggle />
         </div>

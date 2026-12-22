@@ -9,6 +9,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@acme/ui/components/card"
+import { Collapsible, CollapsiblePanel } from "@acme/ui/components/collapsible"
 import {
   Dialog,
   DialogBackdrop,
@@ -105,39 +106,43 @@ const StorageCard = () => {
               />
             </DialogDescription>
           </DialogHeader>
-          <AnimatedList
-            items={files}
-            getKey={(file) => file.id}
-            className="flex flex-col divide-y divide-border rounded-lg ring-1 ring-foreground/10"
-          >
-            {(file) => (
-              <div className="flex items-center gap-3 p-3">
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate text-sm leading-snug font-medium">
-                    {file.name}
+          <div>
+            <AnimatedList
+              items={files}
+              getKey={(file) => file.id}
+              className="flex flex-col divide-y divide-border rounded-lg inset-ring-1 inset-ring-foreground/10"
+            >
+              {(file) => (
+                <div className="flex items-center gap-3 p-3">
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-sm leading-snug font-medium">
+                      {file.name}
+                    </span>
+                    <span className="block text-xs leading-normal text-muted-foreground tabular-nums">
+                      {file.size.toFixed(1)} GB
+                    </span>
                   </span>
-                  <span className="block text-xs leading-normal text-muted-foreground tabular-nums">
-                    {file.size.toFixed(1)} GB
-                  </span>
-                </span>
-                <Button
-                  variant="ghost"
-                  size="icon-sm"
-                  aria-label={`Delete ${file.name}`}
-                  onClick={() => {
-                    removeFile(file.id)
-                  }}
-                >
-                  <Trash2Icon aria-hidden="true" />
-                </Button>
-              </div>
-            )}
-          </AnimatedList>
-          {files.length === 0 ? (
-            <p className="rounded-lg bg-muted/50 px-3 py-2 text-sm leading-normal text-muted-foreground">
-              Storage is empty. Add a sample file to try the flow again.
-            </p>
-          ) : null}
+                  <Button
+                    variant="ghost"
+                    size="icon-sm"
+                    aria-label={`Delete ${file.name}`}
+                    onClick={() => {
+                      removeFile(file.id)
+                    }}
+                  >
+                    <Trash2Icon aria-hidden="true" />
+                  </Button>
+                </div>
+              )}
+            </AnimatedList>
+            <Collapsible open={files.length === 0}>
+              <CollapsiblePanel>
+                <p className="rounded-lg bg-muted/50 px-3 py-2 text-sm leading-normal text-muted-foreground">
+                  Storage is empty. Add a sample file to try the flow again.
+                </p>
+              </CollapsiblePanel>
+            </Collapsible>
+          </div>
           <DialogFooter>
             <Button
               type="button"

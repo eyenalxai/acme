@@ -78,7 +78,7 @@
  * utilities that only those components mention.
  */
 @source "../../../../apps/web/src/**/*.{ts,tsx}";
-@source "../components/{alert,animated-list,animated-number,auto-height,avatar,badge,button,card,checkbox,collapsible,dialog,dropdown-menu,empty,input,item,progress,select,separator,sheet,sidebar,skeleton,slider,spinner,switch,tabs,textarea,toast,tooltip}.tsx";
+@source "../components/{alert,animated-list,animated-number,auto-height,auto-size,avatar,badge,button,card,checkbox,collapsible,dialog,dropdown-menu,empty,input,item,progress,select,separator,sheet,sidebar,skeleton,slider,spinner,switch,swap,tabs,textarea,toast,tooltip}.tsx";
 
 @theme inline {
   --color-background: var(--background);
@@ -227,9 +227,20 @@
   }
 }
 
+[data-slot="button"] [data-show] {
+  transition:
+    opacity 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    scale 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 [data-slot="button"]:not([data-pending]) [data-show="pending"],
 [data-slot="button"][data-pending] [data-show="idle"] {
-  display: none;
+  opacity: 0;
+  scale: 0.6;
+}
+
+[data-slot="button"]:not([data-pending]) [data-show="pending"][data-slot="spinner"] {
+  animation-play-state: paused;
 }
 
 [data-slot="tabs-list"]:not(:has(> [data-slot="tabs-indicator"][data-visible]))
@@ -240,6 +251,29 @@
 .no-transitions,
 .no-transitions * {
   transition: none !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+
+  ::view-transition-group(separator-draft),
+  ::view-transition-group(separator-published),
+  ::view-transition-group(separator-divider) {
+    animation-duration: 260ms;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  ::view-transition-old(separator-draft),
+  ::view-transition-new(separator-draft),
+  ::view-transition-old(separator-published),
+  ::view-transition-new(separator-published),
+  ::view-transition-old(separator-divider),
+  ::view-transition-new(separator-divider) {
+    animation-duration: 200ms;
+  }
 }
 
 /*

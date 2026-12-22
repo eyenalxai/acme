@@ -22,6 +22,7 @@ import {
   SheetHeader,
   SheetTitle,
 } from "@acme/ui/components/sheet"
+import { Swap } from "@acme/ui/components/swap"
 import { Switch } from "@acme/ui/components/switch"
 import { BellIcon, BellOffIcon, FileTextIcon } from "lucide-react"
 import { useState } from "react"
@@ -129,7 +130,9 @@ const ItemSection = () => {
             </ItemActions>
           </Item>
           <Item variant="muted" size="xs">
-            <ItemMedia>{reminderOn ? <BellIcon /> : <BellOffIcon />}</ItemMedia>
+            <ItemMedia variant="icon">
+              <Swap swapKey={reminderOn}>{reminderOn ? <BellIcon /> : <BellOffIcon />}</Swap>
+            </ItemMedia>
             <ItemContent>
               <ItemTitle id="weekly-review-title">Weekly review reminder</ItemTitle>
               <ItemDescription>Fridays at 16:00</ItemDescription>
@@ -215,7 +218,13 @@ const ItemSection = () => {
                       toggleChecklistStep(step.id, checked === true)
                     }}
                   />
-                  <span className={step.done ? "text-muted-foreground line-through" : undefined}>
+                  <span
+                    className={
+                      step.done
+                        ? "text-muted-foreground line-through transition-colors duration-200"
+                        : "transition-colors duration-200"
+                    }
+                  >
                     {step.label}
                   </span>
                 </label>

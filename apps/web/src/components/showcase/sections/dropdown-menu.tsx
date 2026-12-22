@@ -1,5 +1,7 @@
 import type { SubmitEvent } from "react"
 
+import { AnimatedList } from "@acme/ui/components/animated-list"
+import { AutoSize } from "@acme/ui/components/auto-size"
 import { Button } from "@acme/ui/components/button"
 import {
   DropdownMenu,
@@ -17,6 +19,7 @@ import {
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "@acme/ui/components/dropdown-menu"
+import { Swap } from "@acme/ui/components/swap"
 import {
   ArchiveIcon,
   CopyIcon,
@@ -214,49 +217,62 @@ const DropdownMenuSection = () => {
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
-            {projects.map((project) => (
-              <Button
-                key={project.id}
-                size="xs"
-                variant={project.id === active?.id ? "secondary" : "ghost"}
-                aria-pressed={project.id === active?.id}
-                onClick={() => {
-                  setActiveId(project.id)
-                }}
-              >
-                {project.name}
-              </Button>
-            ))}
+            <AnimatedList
+              items={projects}
+              getKey={(project) => project.id}
+              orientation="horizontal"
+              className="flex flex-wrap items-center gap-2"
+            >
+              {(project) => (
+                <Button
+                  size="xs"
+                  variant={project.id === active?.id ? "secondary" : "ghost"}
+                  aria-pressed={project.id === active?.id}
+                  onClick={() => {
+                    setActiveId(project.id)
+                  }}
+                >
+                  {project.name}
+                </Button>
+              )}
+            </AnimatedList>
           </div>
-          {deletedProject === null ? null : (
-            <div className="flex items-center justify-between gap-3 rounded-lg border bg-card px-3 py-2 text-sm">
-              <span className="text-muted-foreground">
-                Deleted <span className="font-medium text-foreground">{deletedProject.name}</span>
-              </span>
-              <Button variant="outline" size="xs" onClick={undoDelete}>
-                Undo delete
-              </Button>
-            </div>
-          )}
-          {active === null ? (
-            <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed p-6 text-center">
-              <p className="text-sm leading-normal text-muted-foreground">
-                No projects left in the workspace.
-              </p>
-              <Button variant="outline" size="sm" onClick={restoreSamples}>
-                Restore sample projects
-              </Button>
-            </div>
-          ) : (
-            <ProjectPreview
-              project={active}
-              onClose={() => {
-                updateActive((project) => {
-                  return { ...project, open: false }
-                })
-              }}
-            />
-          )}
+          <AutoSize className="w-full">
+            <Swap swapKey={deletedProject === null ? "none" : deletedProject.id} block>
+              {deletedProject === null ? null : (
+                <div className="flex items-center justify-between gap-3 rounded-lg border bg-card px-3 py-2 text-sm">
+                  <span className="text-muted-foreground">
+                    Deleted{" "}
+                    <span className="font-medium text-foreground">{deletedProject.name}</span>
+                  </span>
+                  <Button variant="outline" size="xs" onClick={undoDelete}>
+                    Undo delete
+                  </Button>
+                </div>
+              )}
+            </Swap>
+          </AutoSize>
+          <Swap swapKey={active === null ? "none" : active.id} block>
+            {active === null ? (
+              <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed p-6 text-center">
+                <p className="text-sm leading-normal text-muted-foreground">
+                  No projects left in the workspace.
+                </p>
+                <Button variant="outline" size="sm" onClick={restoreSamples}>
+                  Restore sample projects
+                </Button>
+              </div>
+            ) : (
+              <ProjectPreview
+                project={active}
+                onClose={() => {
+                  updateActive((project) => {
+                    return { ...project, open: false }
+                  })
+                }}
+              />
+            )}
+          </Swap>
         </div>
       </Demo>
       <RenameDialog

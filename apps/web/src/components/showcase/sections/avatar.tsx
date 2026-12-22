@@ -6,6 +6,7 @@ import {
   AvatarGroupCount,
   AvatarImage,
 } from "@acme/ui/components/avatar"
+import { Swap } from "@acme/ui/components/swap"
 import { useState } from "react"
 
 import { Demo, ShowcaseSection } from "@/components/showcase/section"
@@ -67,14 +68,16 @@ const PresenceDemo = () => {
               >
                 <Avatar>
                   <AvatarFallback>{person.initials}</AvatarFallback>
-                  <AvatarBadge className={meta.badgeClassName}>
+                  <AvatarBadge className={`${meta.badgeClassName} transition-colors duration-200`}>
                     <span className="sr-only">{meta.label}</span>
                   </AvatarBadge>
                 </Avatar>
               </button>
               <div className="flex flex-col">
                 <span className="text-sm font-medium">{person.name}</span>
-                <span className="text-xs leading-normal text-muted-foreground">{meta.label}</span>
+                <span className="text-xs leading-normal text-muted-foreground">
+                  <Swap swapKey={status}>{meta.label}</Swap>
+                </span>
               </div>
             </div>
           )

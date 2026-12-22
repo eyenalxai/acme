@@ -1,6 +1,8 @@
+import { AutoSize } from "@acme/ui/components/auto-size"
 import { Badge } from "@acme/ui/components/badge"
 import { Button } from "@acme/ui/components/button"
 import { Collapsible, CollapsiblePanel } from "@acme/ui/components/collapsible"
+import { Swap } from "@acme/ui/components/swap"
 import { Switch } from "@acme/ui/components/switch"
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@acme/ui/components/tabs"
 import { CheckIcon, CircleDotIcon } from "lucide-react"
@@ -97,15 +99,17 @@ const TabsSection = () => {
                     <CircleDotIcon
                       className={
                         entry.unread
-                          ? "mt-0.5 size-3.5 shrink-0 text-info"
-                          : "mt-0.5 size-3.5 shrink-0 text-muted-foreground/50"
+                          ? "mt-0.5 size-3.5 shrink-0 text-info transition-colors duration-200"
+                          : "mt-0.5 size-3.5 shrink-0 text-muted-foreground/50 transition-colors duration-200"
                       }
                       aria-hidden="true"
                     />
                     <span className="flex min-w-0 flex-1 flex-col">
                       <span
                         className={
-                          entry.unread ? "leading-snug" : "leading-snug text-muted-foreground"
+                          entry.unread
+                            ? "leading-snug transition-colors duration-200"
+                            : "leading-snug text-muted-foreground transition-colors duration-200"
                         }
                       >
                         {entry.text}
@@ -168,9 +172,18 @@ const TabsSection = () => {
                   Save preferences
                 </Button>
                 <output className="text-sm leading-normal text-muted-foreground" aria-live="polite">
-                  {saved
-                    ? `Saved: ${emailOnChange ? "email on" : "email off"}, ${mentionsOnly ? "mentions only" : "all updates"}`
-                    : "Changes not saved yet"}
+                  <AutoSize
+                    animateWidth
+                    animateHeight={false}
+                    className="inline-flex items-center"
+                    innerClassName="inline-flex items-center"
+                  >
+                    <Swap swapKey={saved ? "saved" : "draft"}>
+                      {saved
+                        ? `Saved: ${emailOnChange ? "email on" : "email off"}, ${mentionsOnly ? "mentions only" : "all updates"}`
+                        : "Changes not saved yet"}
+                    </Swap>
+                  </AutoSize>
                 </output>
               </div>
             </form>

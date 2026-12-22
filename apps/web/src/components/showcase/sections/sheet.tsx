@@ -84,13 +84,17 @@ const SheetSection = () => {
             <Sheet
               key={side}
               side={side}
+              modal="trap-focus"
               open={openSide === side}
               onOpenChange={(open) => {
                 handleOpenChange(side, open)
               }}
             >
               <SheetTrigger render={<Button variant="outline" />}>Open {side} sheet</SheetTrigger>
-              <SheetContent showCloseButton={side !== "bottom"}>
+              <SheetContent
+                showCloseButton={side !== "bottom"}
+                backdropClassName="pointer-events-none"
+              >
                 <SheetHeader>
                   <SheetTitle>Sheet from {side}</SheetTitle>
                   <SheetDescription>
