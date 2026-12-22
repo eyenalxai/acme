@@ -12,7 +12,7 @@ const HomePage = () => (
       </p>
     </div>
     <div>
-      <Button size="lg" nativeButton={false} render={<Link to="/sign-in" />}>
+      <Button size="lg" render={<Link to="/sign-in" />}>
         Sign in with GitHub
       </Button>
     </div>

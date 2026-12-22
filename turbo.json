@@ -33,6 +33,19 @@
       ],
       "outputs": []
     },
+    "test": {
+      "dependsOn": ["transit", "typegen"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "src/**/*.ts",
+        "src/**/*.tsx",
+        "tsconfig.json",
+        "bunfig.toml",
+        "$TURBO_ROOT$/.env.schema",
+        "$TURBO_ROOT$/packages/typescript-config/**"
+      ],
+      "outputs": []
+    },
     "build": {
       "dependsOn": ["transit", "typegen"],
       "env": [

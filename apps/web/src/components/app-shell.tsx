@@ -98,7 +98,7 @@ const AccountMenu = ({
         render={
           <SidebarMenuButton
             size="lg"
-            className="data-popup-open:bg-sidebar-accent data-popup-open:text-sidebar-accent-foreground"
+            className="data-open:bg-sidebar-accent data-open:text-sidebar-accent-foreground"
           />
         }
       >
@@ -116,9 +116,9 @@ const AccountMenu = ({
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
           <DropdownMenuItem
-            closeOnClick={false}
+            closeOnSelect={false}
             disabled={signingOut}
-            onClick={() => {
+            onSelect={() => {
               void signOut()
             }}
           >

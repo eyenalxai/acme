@@ -21,7 +21,7 @@ const NotFoundSurface = () => (
         <EmptyDescription>The page you asked for doesn’t exist.</EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
-        <Button nativeButton={false} render={<Link to="/" />}>
+        <Button render={<Link to="/" />}>
           <ArrowLeftIcon data-icon="inline-start" />
           Back to the start
         </Button>

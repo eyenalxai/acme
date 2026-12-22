@@ -1,17 +1,21 @@
-import { Avatar as AvatarPrimitive } from "@base-ui/react/avatar"
+import {
+  Avatar as AvatarPrimitive,
+  AvatarFallback as AvatarFallbackPrimitive,
+  AvatarImage as AvatarImagePrimitive,
+} from "@ui-sdk/react/avatar"
 import * as React from "react"
+
+import type { WithClassName } from "#lib/props"
 
 import { cn } from "#lib/utils"
 
-function Avatar({
-  className,
-  size = "default",
-  ...props
-}: AvatarPrimitive.Root.Props & {
+type AvatarProps = WithClassName<React.ComponentProps<typeof AvatarPrimitive>> & {
   size?: "default" | "sm" | "lg"
-}) {
+}
+
+function Avatar({ className, size = "default", ...props }: AvatarProps) {
   return (
-    <AvatarPrimitive.Root
+    <AvatarPrimitive
       data-slot="avatar"
       data-size={size}
       className={cn(
@@ -23,9 +27,11 @@ function Avatar({
   )
 }
 
-function AvatarImage({ className, ...props }: AvatarPrimitive.Image.Props) {
+type AvatarImageProps = WithClassName<React.ComponentProps<typeof AvatarImagePrimitive>>
+
+function AvatarImage({ className, ...props }: AvatarImageProps) {
   return (
-    <AvatarPrimitive.Image
+    <AvatarImagePrimitive
       data-slot="avatar-image"
       className={cn("aspect-square size-full rounded-full object-cover", className)}
       {...props}
@@ -33,9 +39,11 @@ function AvatarImage({ className, ...props }: AvatarPrimitive.Image.Props) {
   )
 }
 
-function AvatarFallback({ className, ...props }: AvatarPrimitive.Fallback.Props) {
+type AvatarFallbackProps = WithClassName<React.ComponentProps<typeof AvatarFallbackPrimitive>>
+
+function AvatarFallback({ className, ...props }: AvatarFallbackProps) {
   return (
-    <AvatarPrimitive.Fallback
+    <AvatarFallbackPrimitive
       data-slot="avatar-fallback"
       className={cn(
         "flex size-full items-center justify-center rounded-full bg-muted text-sm text-muted-foreground group-data-[size=sm]/avatar:text-xs",
@@ -89,3 +97,4 @@ function AvatarGroupCount({ className, ...props }: React.ComponentProps<"div">) 
 }
 
 export { Avatar, AvatarImage, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarBadge }
+export type { AvatarProps, AvatarImageProps, AvatarFallbackProps }
