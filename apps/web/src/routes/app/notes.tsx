@@ -84,9 +84,9 @@ const NotesPage = () => {
         </form>
 
         {createNote.isError ? (
-          <p role="status" className="mt-2 text-xs text-destructive">
+          <output className="mt-2 block text-xs text-destructive">
             The note could not be saved. Try again.
-          </p>
+          </output>
         ) : null}
 
         {notes.length === 0 ? (
@@ -133,9 +133,9 @@ const NotesPage = () => {
         )}
 
         {removeNote.isError ? (
-          <p role="status" className="mt-2 text-xs text-destructive">
+          <output className="mt-2 block text-xs text-destructive">
             The note could not be deleted. Try again.
-          </p>
+          </output>
         ) : null}
       </div>
     </div>

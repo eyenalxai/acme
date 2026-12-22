@@ -11,6 +11,13 @@ import {
   schemaFileOverrides,
 } from "#base-config"
 import {
+  cloudflareEnv,
+  cloudflareJsPlugins,
+  cloudflareOptions,
+  cloudflareOverrides,
+  cloudflareRules,
+} from "#cloudflare-config"
+import {
   frontendJsPlugins,
   frontendOverrides,
   frontendPlugins,
@@ -39,27 +46,35 @@ type CreateFrontendOxlintConfigOptions = {
 
 const createOxlintConfig = ({
   ignorePatterns = rootIgnorePatterns,
-  jsPlugins,
+  jsPlugins = cloudflareJsPlugins,
   overrides = [],
   plugins = basePlugins,
   rules = {},
   settings,
 }: CreateOxlintConfigOptions = {}): OxlintConfig => {
-  return {
+  const config: OxlintConfig = {
     categories,
-    env: {
-      builtin: true,
-    },
+    env: cloudflareEnv,
     ignorePatterns: [...ignorePatterns],
-    overrides: [...baseOverrides, ...schemaFileOverrides, ...overrides],
+    options: {
+      ...cloudflareOptions,
+      typeCheck: false,
+    },
+    overrides: [...cloudflareOverrides, ...baseOverrides, ...schemaFileOverrides, ...overrides],
     plugins,
     rules: {
+      ...cloudflareRules,
       ...baseRules,
       ...rules,
     },
-    ...(jsPlugins === undefined ? {} : { jsPlugins }),
-    ...(settings === undefined ? {} : { settings }),
+    jsPlugins,
   }
+
+  if (settings !== undefined) {
+    config.settings = settings
+  }
+
+  return config
 }
 
 const createFrontendOxlintConfig = ({

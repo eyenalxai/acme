@@ -8,7 +8,7 @@ feature. [AGENTS.md](./AGENTS.md) is the operating manual.
 
 ## Requirements
 
-- Bun 1.4.2
+- Bun 1.5.0
 - Node >=22.12.0
 - Docker, for the local Postgres
 

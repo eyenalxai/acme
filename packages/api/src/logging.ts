@@ -37,11 +37,21 @@ const LoggingLayer = Layer.unwrap(
 )
 
 const annotations = (fields: Partial<RequestLogFields>): Record<string, string> => {
-  return {
-    ...(fields.requestId === undefined ? {} : { requestId: fields.requestId }),
-    ...(fields.route === undefined ? {} : { route: fields.route }),
-    ...(fields.userId === undefined ? {} : { userId: fields.userId }),
+  const result: Record<string, string> = {}
+
+  if (fields.requestId !== undefined) {
+    result.requestId = fields.requestId
   }
+
+  if (fields.route !== undefined) {
+    result.route = fields.route
+  }
+
+  if (fields.userId !== undefined) {
+    result.userId = fields.userId
+  }
+
+  return result
 }
 
 const annotateRequestLog =

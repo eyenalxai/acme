@@ -127,9 +127,9 @@ const AccountMenu = ({
           </DropdownMenuItem>
         </DropdownMenuGroup>
         {signOutFailed ? (
-          <p role="status" className="px-1.5 py-1 text-xs text-destructive">
+          <output className="block px-1.5 py-1 text-xs text-destructive">
             Couldn’t sign out. Try again.
-          </p>
+          </output>
         ) : null}
       </DropdownMenuContent>
     </DropdownMenu>
