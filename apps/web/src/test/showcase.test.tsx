@@ -37,17 +37,27 @@ const renderSections = (...ids: ShowcaseComponentId[]) => {
 }
 
 for (const { id, label, Section } of showcaseComponents) {
-  test(`${label} exposes an accessible name for every control`, () => {
+  test(`${label} exposes an accessible name for every control`, async () => {
     render(<Section />)
-    const entries = createAgent().snapshot()
+    const agent = createAgent()
+    const snapshotEntries = agent.snapshot()
 
     expect(
-      entries.some((entry) => entry.component === "more"),
+      snapshotEntries.some((entry) => entry.component === "more"),
       `${label} has more than 100 controls and the snapshot is truncated`,
     ).toBe(false)
 
-    for (const entry of entries) {
-      if (entry.component === "closed") {
+    const queryEntries = await act(async () => await agent.query({ closed: true }))
+    if ("error" in queryEntries) {
+      throw new TypeError(`Query failed for ${label}: ${queryEntries.error}`)
+    }
+    expect(
+      queryEntries.some((entry) => entry.component === "more"),
+      `${label} has more than 100 controls and the closed-panel query is truncated`,
+    ).toBe(false)
+
+    for (const entry of [...snapshotEntries, ...queryEntries]) {
+      if (entry.component === "closed" || entry.component === "more") {
         continue
       }
       expect(entry.label, `${entry.component} ${entry.ref} in ${id} has no name`).toBeTruthy()
