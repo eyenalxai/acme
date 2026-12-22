@@ -1,4 +1,4 @@
-import type { Toaster as ToasterImpl } from "@acme/ui/components/sonner"
+import type { Toaster as ToasterImpl } from "@acme/ui/components/toast"
 
 import { useEffect, useState } from "react"
 
@@ -10,7 +10,7 @@ const Toaster = () => {
 
     const load = async () => {
       try {
-        const module = await import("@acme/ui/components/sonner")
+        const module = await import("@acme/ui/components/toast")
         if (!closed) {
           setImpl(() => module.Toaster)
         }

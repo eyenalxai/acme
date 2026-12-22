@@ -14,8 +14,8 @@ import { SeparatorSection } from "./sections/separator"
 import { SheetSection } from "./sections/sheet"
 import { SidebarSection } from "./sections/sidebar"
 import { SkeletonSection } from "./sections/skeleton"
-import { SonnerSection } from "./sections/sonner"
 import { SpinnerSection } from "./sections/spinner"
+import { ToastSection } from "./sections/toast"
 import { TooltipSection } from "./sections/tooltip"
 
 const showcaseSections = [
@@ -31,7 +31,7 @@ const showcaseSections = [
   { id: "sheet", label: "Sheet", Section: SheetSection },
   { id: "sidebar", label: "Sidebar", Section: SidebarSection },
   { id: "skeleton", label: "Skeleton", Section: SkeletonSection },
-  { id: "sonner", label: "Sonner", Section: SonnerSection },
+  { id: "toast", label: "Toast", Section: ToastSection },
   { id: "spinner", label: "Spinner", Section: SpinnerSection },
   { id: "tooltip", label: "Tooltip", Section: TooltipSection },
 ] as const

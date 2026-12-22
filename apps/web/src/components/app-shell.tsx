@@ -23,13 +23,14 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarProvider,
-  SidebarRail,
   SidebarTrigger,
 } from "@acme/ui/components/sidebar"
 import { Spinner } from "@acme/ui/components/spinner"
 import { Link } from "@tanstack/react-router"
 import { ChevronsUpDownIcon, HouseIcon, LogOutIcon, StickyNoteIcon } from "lucide-react"
 import { useState } from "react"
+
+import { ThemeToggle } from "@/components/theme-toggle"
 
 type AppShellUser = {
   name: string
@@ -173,12 +174,14 @@ const AppShell = ({ user, defaultOpen, onSignOut, children }: AppShellProps) => 
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarFooter>
-      <SidebarRail />
     </Sidebar>
     <SidebarInset>
       <header className="flex h-16 shrink-0 items-center gap-2 px-4">
         <SidebarTrigger className="-ms-1" />
         <Separator orientation="vertical" className="h-4" />
+        <div className="ms-auto">
+          <ThemeToggle />
+        </div>
       </header>
       <div className="flex min-h-0 flex-1 flex-col">{children}</div>
     </SidebarInset>

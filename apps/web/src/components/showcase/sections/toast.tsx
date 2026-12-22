@@ -1,13 +1,13 @@
 import { Button } from "@acme/ui/components/button"
-import { toast } from "@acme/ui/components/sonner"
+import { toast } from "@acme/ui/components/toast"
 
 import { Demo, ShowcaseSection } from "@/components/showcase/section"
 
-const SonnerSection = () => (
+const ToastSection = () => (
   <ShowcaseSection
-    id="sonner"
-    title="Sonner"
-    module="components/sonner.tsx"
+    id="toast"
+    title="Toast"
+    module="components/toast.tsx"
     description="Toasts for confirmations and errors, mounted once by the app root."
   >
     <Demo label="Trigger a toast">
@@ -79,4 +79,4 @@ const SonnerSection = () => (
   </ShowcaseSection>
 )
 
-export { SonnerSection }
+export { ToastSection }

@@ -98,7 +98,7 @@ type SheetTitleProps = WithClassName<React.ComponentProps<typeof SheetTitlePrimi
 function SheetTitle({ className, ...props }: SheetTitleProps) {
   return (
     <SheetTitlePrimitive
-      className={cn("text-base font-medium text-foreground", className)}
+      className={cn("text-base leading-snug font-medium text-foreground", className)}
       {...props}
     />
   )
@@ -109,7 +109,7 @@ type SheetDescriptionProps = WithClassName<React.ComponentProps<typeof SheetDesc
 function SheetDescription({ className, ...props }: SheetDescriptionProps) {
   return (
     <SheetDescriptionPrimitive
-      className={cn("text-sm text-muted-foreground", className)}
+      className={cn("text-sm leading-normal text-muted-foreground", className)}
       {...props}
     />
   )
