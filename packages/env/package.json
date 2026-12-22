@@ -5,6 +5,7 @@
   "license": "MIT",
   "type": "module",
   "imports": {
+    "#env": "./src/env.d.ts",
     "#*": "./src/*.ts"
   },
   "exports": {

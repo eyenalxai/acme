@@ -4,7 +4,7 @@ import { Button } from "@acme/ui/components/button"
 import { Switch } from "@acme/ui/components/switch"
 import { PlusIcon } from "lucide-react"
 
-import type { Plan, SavedView } from "./types"
+import type { Plan, SavedView } from "@/components/showcase/sections/sidebar/types"
 
 const HomePanel = ({
   onAddNote,

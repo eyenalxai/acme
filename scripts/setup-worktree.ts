@@ -3,7 +3,7 @@ import { lstatSync, symlinkSync } from "node:fs"
 import { join } from "node:path"
 import process from "node:process"
 
-import { readWorktrees, selectCurrentWorktree } from "./lib/worktree"
+import { readWorktrees, selectCurrentWorktree } from "#scripts/lib/worktree"
 
 const ENV_FILE = ".env.local"
 

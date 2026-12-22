@@ -3,8 +3,7 @@ import { createRouter } from "@tanstack/react-router"
 import { setupRouterSsrQueryIntegration } from "@tanstack/react-router-ssr-query"
 
 import { readInitialTheme } from "@/lib/theme"
-
-import { routeTree } from "./routeTree.gen"
+import { routeTree } from "@/routeTree.gen"
 
 const getRouter = () => {
   const queryClient = new QueryClient({

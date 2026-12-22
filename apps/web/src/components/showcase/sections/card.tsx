@@ -1,7 +1,6 @@
 import { Demo, ShowcaseSection } from "@/components/showcase/section"
-
-import { WeeklyPlanningCard } from "./card/planning"
-import { StorageCard } from "./card/storage"
+import { WeeklyPlanningCard } from "@/components/showcase/sections/card/planning"
+import { StorageCard } from "@/components/showcase/sections/card/storage"
 
 const CardSection = () => (
   <ShowcaseSection

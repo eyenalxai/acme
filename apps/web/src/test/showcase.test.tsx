@@ -2,7 +2,9 @@ import { act, render, screen } from "@testing-library/react"
 import { createAgent } from "@ui-sdk/react/agent"
 import { expect, test } from "bun:test"
 
-import { ShowcasePage } from "@/components/showcase/page"
+import type { ShowcaseComponentId } from "@/components/showcase/catalog"
+
+import { findShowcaseComponent, showcaseComponents } from "@/components/showcase/catalog"
 
 type Agent = ReturnType<typeof createAgent>
 
@@ -14,22 +16,57 @@ const actWithAgent = async (agent: Agent, steps: Parameters<Agent["act"]>[0]["st
   return results.at(0)
 }
 
-const renderShowcase = () => {
-  render(<ShowcasePage />)
+const renderSections = (...ids: ShowcaseComponentId[]) => {
+  render(
+    <>
+      {ids.map((id) => {
+        const component = findShowcaseComponent(id)
+        if (!component) {
+          throw new Error(`Unknown showcase component: ${id}`)
+        }
+        return <component.Section key={id} />
+      })}
+    </>,
+  )
   const agent = createAgent()
-  const entries = agent
+  const labels = agent
     .snapshot()
     .filter((entry) => entry.component !== "more" && entry.component !== "closed")
+    .map((entry) => entry.label)
+  return { agent, labels }
+}
 
-  for (const entry of entries) {
-    expect(entry.label, `${entry.component} ${entry.ref} has no name`).toBeTruthy()
-  }
+for (const { id, label, Section } of showcaseComponents) {
+  test(`${label} exposes an accessible name for every control`, async () => {
+    render(<Section />)
+    const agent = createAgent()
+    const snapshotEntries = agent.snapshot()
 
-  return { agent, labels: entries.map((entry) => entry.label) }
+    expect(
+      snapshotEntries.some((entry) => entry.component === "more"),
+      `${label} has more than 100 controls and the snapshot is truncated`,
+    ).toBe(false)
+
+    const queryEntries = await act(async () => await agent.query({ closed: true }))
+    if ("error" in queryEntries) {
+      throw new TypeError(`Query failed for ${label}: ${queryEntries.error}`)
+    }
+    expect(
+      queryEntries.some((entry) => entry.component === "more"),
+      `${label} has more than 100 controls and the closed-panel query is truncated`,
+    ).toBe(false)
+
+    for (const entry of [...snapshotEntries, ...queryEntries]) {
+      if (entry.component === "closed" || entry.component === "more") {
+        continue
+      }
+      expect(entry.label, `${entry.component} ${entry.ref} in ${id} has no name`).toBeTruthy()
+    }
+  })
 }
 
 test("an agent can find and operate the core component controls", async () => {
-  const { agent, labels } = renderShowcase()
+  const { agent, labels } = renderSections("input", "toast", "sheet", "dropdown-menu", "card")
 
   for (const label of [
     "Email address",
@@ -37,7 +74,6 @@ test("an agent can find and operate the core component controls", async () => {
     "Open right sheet",
     "Show success toast",
     "Manage storage",
-    "Invite teammate",
   ]) {
     expect(labels, `${label} is missing from the snapshot`).toContain(label)
   }
@@ -76,7 +112,17 @@ test("an agent can find and operate the core component controls", async () => {
 })
 
 test("the expanded component demos change local state", async () => {
-  const { agent } = renderShowcase()
+  const { agent } = renderSections(
+    "checkbox",
+    "tabs",
+    "select",
+    "badge",
+    "switch",
+    "slider",
+    "textarea",
+    "progress",
+    "dialog",
+  )
 
   act(() => {
     screen.getByRole("checkbox", { name: "Review the open pull request" }).click()

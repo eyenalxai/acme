@@ -1,6 +1,6 @@
 import { Config } from "effect"
 
-import type { CoercedEnvSchema } from "./env"
+import type { CoercedEnvSchema } from "#env"
 
 type AppEnv = CoercedEnvSchema["APP_ENV"]
 

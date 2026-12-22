@@ -1,9 +1,9 @@
 import { Badge } from "@acme/ui/components/badge"
 import { Button } from "@acme/ui/components/button"
 
-import type { Project } from "./project"
+import type { Project } from "@/components/showcase/sections/dropdown-menu/project"
 
-import { densityPadding } from "./project"
+import { densityPadding } from "@/components/showcase/sections/dropdown-menu/project"
 
 const ProjectPreview = ({ project, onClose }: { project: Project; onClose: () => void }) => (
   <div className="overflow-hidden rounded-xl bg-card text-card-foreground ring-1 ring-foreground/10">

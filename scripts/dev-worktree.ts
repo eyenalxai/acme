@@ -8,7 +8,7 @@ import {
   readWorktrees,
   selectCurrentWorktree,
   worktreePrefix,
-} from "./lib/worktree"
+} from "#scripts/lib/worktree"
 
 const POSTGRES_HOST = "127.0.0.1"
 const POSTGRES_PORT = 5434

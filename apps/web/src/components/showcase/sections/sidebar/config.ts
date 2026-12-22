@@ -1,4 +1,8 @@
-import type { SidebarCollapsible, SidebarSide, SidebarVariant } from "./types"
+import type {
+  SidebarCollapsible,
+  SidebarSide,
+  SidebarVariant,
+} from "@/components/showcase/sections/sidebar/types"
 
 const variantOptions: readonly { label: string; value: SidebarVariant }[] = [
   { label: "Default", value: "sidebar" },

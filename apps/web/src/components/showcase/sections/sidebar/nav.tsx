@@ -28,9 +28,9 @@ import {
   StickyNoteIcon,
 } from "lucide-react"
 
-import type { ActivePage, SavedView } from "./types"
+import type { ActivePage, SavedView } from "@/components/showcase/sections/sidebar/types"
 
-import { AccountMenu } from "./account-menu"
+import { AccountMenu } from "@/components/showcase/sections/sidebar/account-menu"
 
 type SidebarNavProps = {
   activePage: ActivePage
