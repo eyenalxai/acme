@@ -68,7 +68,7 @@ function DialogContent({
         <DialogClosePrimitive
           className={cn(
             buttonVariants({ variant: "ghost", size: "icon-sm" }),
-            "absolute top-4 right-4",
+            "absolute top-4 right-4 text-muted-foreground",
           )}
         >
           <XIcon />

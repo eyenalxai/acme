@@ -10,6 +10,7 @@ import * as React from "react"
 
 import type { WithClassName } from "#lib/props"
 
+import "#components-css/tabs.css"
 import { useAutoHeight } from "#hooks/use-auto-height"
 import { cn } from "#lib/utils"
 
@@ -134,7 +135,7 @@ function TabsPanel({ className, ...props }: TabsPanelProps) {
   return (
     <TabsPanelPrimitive
       className={cn(
-        "rounded-lg text-sm text-foreground outline-none transition-[opacity,translate] duration-200 ease-out focus-visible:ring-3 focus-visible:ring-ring/50 data-starting-style:translate-y-1 data-starting-style:opacity-0 data-ending-style:pointer-events-none data-ending-style:absolute data-ending-style:inset-x-0 data-ending-style:top-0 data-ending-style:translate-y-1 data-ending-style:opacity-0 motion-reduce:transition-none",
+        "rounded-lg text-sm text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50 data-[selected]:transition-[opacity,translate] data-[selected]:duration-200 data-[selected]:ease-out data-starting-style:translate-y-1 data-starting-style:opacity-0 motion-reduce:transition-none motion-reduce:data-starting-style:translate-y-0 motion-reduce:data-starting-style:opacity-100 data-[selected]:motion-reduce:transition-none",
         className,
       )}
       {...props}

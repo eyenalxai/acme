@@ -23,7 +23,7 @@ const ErrorSurface = ({ error, reset }: ErrorComponentProps) => (
     <Empty className="border">
       <EmptyHeader>
         <EmptyMedia variant="icon">
-          <TriangleAlertIcon />
+          <TriangleAlertIcon className="text-destructive" />
         </EmptyMedia>
         <EmptyTitle>This page stopped rendering</EmptyTitle>
         <EmptyDescription>{describeError(error)}</EmptyDescription>

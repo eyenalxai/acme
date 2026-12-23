@@ -1,5 +1,4 @@
 import { AnimatedNumber } from "@acme/ui/components/animated-number"
-import { AutoHeight } from "@acme/ui/components/auto-height"
 import { Swap } from "@acme/ui/components/swap"
 import { Switch } from "@acme/ui/components/switch"
 import { useState } from "react"
@@ -84,18 +83,16 @@ const SwitchSection = () => {
               />
             </div>
           </div>
-          <AutoHeight className="w-full">
-            <output
-              className="block rounded-lg bg-muted/50 px-3 py-2 text-sm leading-normal text-muted-foreground"
-              aria-live="polite"
-            >
-              <AnimatedNumber
-                value={enabledCount}
-                format={(value) => `${Math.round(value)} of 3 settings on`}
-              />
-              <Swap swapKey={suffix}>{suffix}</Swap>
-            </output>
-          </AutoHeight>
+          <output
+            className="block rounded-lg bg-muted/50 px-3 py-2 text-sm leading-normal text-muted-foreground"
+            aria-live="polite"
+          >
+            <AnimatedNumber
+              value={enabledCount}
+              format={(value) => `${Math.round(value)} of 3 settings on`}
+            />
+            <Swap swapKey={suffix}>{suffix}</Swap>
+          </output>
         </div>
       </Demo>
       <Demo label="Disabled and read-only">

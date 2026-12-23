@@ -1,4 +1,3 @@
-import { AutoSize } from "@acme/ui/components/auto-size"
 import { Button } from "@acme/ui/components/button"
 import { Spinner } from "@acme/ui/components/spinner"
 import { Swap } from "@acme/ui/components/swap"
@@ -37,25 +36,18 @@ const SyncDemo = () => {
         Run sync
       </Button>
       <output aria-live="polite" className="text-sm leading-normal text-muted-foreground">
-        <AutoSize
-          animateWidth
-          animateHeight={false}
-          className="inline-flex items-center"
-          innerClassName="inline-flex items-center"
-        >
-          <Swap swapKey={status} contentClassName="gap-2">
-            {status === "syncing" ? (
-              <>
-                <Spinner aria-hidden="true" />
-                Syncing notes…
-              </>
-            ) : status === "synced" ? (
-              "Last synced just now"
-            ) : (
-              "Not synced yet"
-            )}
-          </Swap>
-        </AutoSize>
+        <Swap swapKey={status} contentClassName="gap-2">
+          {status === "syncing" ? (
+            <>
+              <Spinner aria-hidden="true" />
+              Syncing notes…
+            </>
+          ) : status === "synced" ? (
+            "Last synced just now"
+          ) : (
+            "Not synced yet"
+          )}
+        </Swap>
       </output>
     </div>
   )

@@ -1,4 +1,3 @@
-import { AutoSize } from "@acme/ui/components/auto-size"
 import { Button } from "@acme/ui/components/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@acme/ui/components/card"
 import { Skeleton } from "@acme/ui/components/skeleton"
@@ -76,21 +75,15 @@ const ReloadablePreview = () => {
         aria-label="Reloadable note preview"
         className="flex w-full flex-col items-start gap-2"
       >
-        <AutoSize
-          animateWidth
-          animateHeight={false}
-          className="inline-flex items-center text-xs leading-normal text-muted-foreground"
-          innerClassName="inline-flex items-center"
+        <Swap
+          swapKey={loading ? "loading" : "ready"}
+          className="text-xs leading-normal text-muted-foreground"
         >
-          <Swap swapKey={loading ? "loading" : "ready"}>
-            {loading ? "Loading note preview…" : "Note preview ready"}
-          </Swap>
-        </AutoSize>
-        <AutoSize className="w-full">
-          <Swap swapKey={loading ? "loading" : "ready"} block>
-            {loading ? <LoadingCard /> : <LoadedCard />}
-          </Swap>
-        </AutoSize>
+          {loading ? "Loading note preview…" : "Note preview ready"}
+        </Swap>
+        <Swap swapKey={loading ? "loading" : "ready"} block>
+          {loading ? <LoadingCard /> : <LoadedCard />}
+        </Swap>
       </output>
     </div>
   )

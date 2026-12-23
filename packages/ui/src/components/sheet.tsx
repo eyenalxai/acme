@@ -70,7 +70,7 @@ function SheetContent({
           <SheetClosePrimitive
             className={cn(
               buttonVariants({ variant: "ghost", size: "icon-sm" }),
-              "absolute top-3 right-3",
+              "absolute top-3 right-3 text-muted-foreground",
             )}
           >
             <XIcon />

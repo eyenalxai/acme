@@ -1,6 +1,5 @@
 import { AnimatedList } from "@acme/ui/components/animated-list"
 import { AnimatedNumber } from "@acme/ui/components/animated-number"
-import { AutoSize } from "@acme/ui/components/auto-size"
 import { Avatar, AvatarFallback } from "@acme/ui/components/avatar"
 import { Badge } from "@acme/ui/components/badge"
 import { Button } from "@acme/ui/components/button"
@@ -196,18 +195,11 @@ const BillingPanel = ({ plan, onSetPlan }: { plan: Plan; onSetPlan: (plan: Plan)
   <div className="flex max-w-sm flex-col gap-3">
     <div className="flex items-center gap-2">
       <h3 className="text-sm leading-snug font-medium">Workspace plan</h3>
-      <AutoSize
-        animateWidth
-        animateHeight={false}
-        className="inline-flex items-center"
-        innerClassName="inline-flex items-center"
-      >
-        <Swap swapKey={plan}>
-          <Badge variant={plan === "Pro" ? "info" : "secondary"} size="sm">
-            {plan}
-          </Badge>
-        </Swap>
-      </AutoSize>
+      <Swap swapKey={plan}>
+        <Badge variant={plan === "Pro" ? "info" : "secondary"} size="sm">
+          {plan}
+        </Badge>
+      </Swap>
     </div>
     <Swap swapKey={plan} block>
       <p className="text-sm leading-normal text-muted-foreground">
@@ -224,14 +216,7 @@ const BillingPanel = ({ plan, onSetPlan }: { plan: Plan; onSetPlan: (plan: Plan)
           onSetPlan(plan === "Pro" ? "Free" : "Pro")
         }}
       >
-        <AutoSize
-          animateWidth
-          animateHeight={false}
-          className="inline-flex shrink-0 items-center"
-          innerClassName="inline-flex items-center"
-        >
-          <Swap swapKey={plan}>{plan === "Pro" ? "Switch to Free" : "Upgrade to Pro"}</Swap>
-        </AutoSize>
+        <Swap swapKey={plan}>{plan === "Pro" ? "Switch to Free" : "Upgrade to Pro"}</Swap>
       </Button>
     </div>
   </div>

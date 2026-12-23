@@ -1,6 +1,5 @@
 import type { ReactNode } from "react"
 
-import { AutoHeight } from "@acme/ui/components/auto-height"
 import { Badge } from "@acme/ui/components/badge"
 import { Collapsible, CollapsiblePanel } from "@acme/ui/components/collapsible"
 import { Sidebar, SidebarInset, SidebarProvider, SidebarTrigger } from "@acme/ui/components/sidebar"
@@ -263,11 +262,9 @@ const SidebarSection = () => {
                 </Collapsible>
               </header>
               <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-6">
-                <AutoHeight className="shrink-0">
-                  <Swap swapKey={activePage} block>
-                    {panels[activePage]}
-                  </Swap>
-                </AutoHeight>
+                <Swap swapKey={activePage} block className="shrink-0">
+                  {panels[activePage]}
+                </Swap>
               </div>
             </SidebarInset>
           </SidebarProvider>

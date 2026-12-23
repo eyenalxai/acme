@@ -1,4 +1,3 @@
-import { AutoSize } from "@acme/ui/components/auto-size"
 import { buttonVariants } from "@acme/ui/components/button"
 import { Collapsible, CollapsiblePanel } from "@acme/ui/components/collapsible"
 import { Swap } from "@acme/ui/components/swap"
@@ -84,20 +83,18 @@ const TooltipSection = () => {
               </TooltipTrigger>
               <TooltipContent>Anyone with the link can view this note.</TooltipContent>
             </Tooltip>
-            <AutoSize className="min-w-0">
-              <output
-                className="block text-sm leading-normal text-muted-foreground"
-                aria-live="polite"
-              >
-                <Swap swapKey={copyState} block>
-                  {copyState === "copied"
-                    ? "Link copied"
-                    : copyState === "unavailable"
-                      ? `Could not copy automatically. Copy this link: ${shareLink}`
-                      : "Share link ready"}
-                </Swap>
-              </output>
-            </AutoSize>
+            <output
+              className="block min-w-0 text-sm leading-normal text-muted-foreground"
+              aria-live="polite"
+            >
+              <Swap swapKey={copyState} block>
+                {copyState === "copied"
+                  ? "Link copied"
+                  : copyState === "unavailable"
+                    ? `Could not copy automatically. Copy this link: ${shareLink}`
+                    : "Share link ready"}
+              </Swap>
+            </output>
           </div>
           <Collapsible open={sharingInfoOpen}>
             <CollapsiblePanel>

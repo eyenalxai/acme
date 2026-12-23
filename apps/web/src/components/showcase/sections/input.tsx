@@ -121,7 +121,7 @@ const InputSection = () => {
             <CollapsiblePanel>
               <div className="pt-3">
                 <Alert>
-                  <CircleCheckIcon />
+                  <CircleCheckIcon className="text-success" />
                   <AlertTitle>Email saved</AlertTitle>
                   <AlertDescription>
                     Sign-in and notifications will go to {savedEmail}.
