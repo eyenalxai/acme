@@ -4,39 +4,20 @@
   "envMode": "strict",
   "tasks": {
     "transit": {
-      "dependsOn": [
-        "^transit"
-      ]
+      "dependsOn": ["^transit"]
     },
     "codegen": {
       "cache": false,
-      "inputs": [
-        "$TURBO_DEFAULT$",
-        "$TURBO_ROOT$/.env.schema"
-      ],
-      "outputs": [
-        "src/env.d.ts"
-      ]
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/.env.schema"],
+      "outputs": ["src/env.d.ts"]
     },
     "typegen": {
-      "dependsOn": [
-        "transit"
-      ],
-      "inputs": [
-        "$TURBO_DEFAULT$",
-        "src/routes/**",
-        "vite.config.*",
-        "tsr.config.json"
-      ],
-      "outputs": [
-        "src/routeTree.gen.ts"
-      ]
+      "dependsOn": ["transit"],
+      "inputs": ["$TURBO_DEFAULT$", "src/routes/**", "vite.config.*", "tsr.config.json"],
+      "outputs": ["src/routeTree.gen.ts"]
     },
     "typecheck": {
-      "dependsOn": [
-        "transit",
-        "typegen"
-      ],
+      "dependsOn": ["transit", "typegen"],
       "inputs": [
         "$TURBO_DEFAULT$",
         "src/**/*.ts",
@@ -48,23 +29,9 @@
       "outputs": []
     },
     "build": {
-      "dependsOn": [
-        "transit",
-        "typegen"
-      ],
-      "env": [
-        "APP_ENV",
-        "NODE_ENV",
-        "VARLOCK_ENV",
-        "APP_URL",
-        "GITHUB_CLIENT_ID"
-      ],
-      "passThroughEnv": [
-        "DATABASE_URL",
-        "BETTER_AUTH_SECRET",
-        "GITHUB_CLIENT_SECRET",
-        "OP_TOKEN"
-      ],
+      "dependsOn": ["transit", "typegen"],
+      "env": ["APP_ENV", "NODE_ENV", "VARLOCK_ENV", "APP_URL", "GITHUB_CLIENT_ID"],
+      "passThroughEnv": ["DATABASE_URL", "BETTER_AUTH_SECRET", "GITHUB_CLIENT_SECRET", "OP_TOKEN"],
       "inputs": [
         "$TURBO_DEFAULT$",
         "src/**",
@@ -75,10 +42,7 @@
         "$TURBO_ROOT$/.env.development",
         "$TURBO_ROOT$/packages/typescript-config/**"
       ],
-      "outputs": [
-        ".output/**",
-        "dist/**"
-      ]
+      "outputs": [".output/**", "dist/**"]
     },
     "dev": {
       "cache": false,
@@ -100,10 +64,7 @@
       ]
     },
     "format": {
-      "inputs": [
-        "$TURBO_DEFAULT$",
-        "$TURBO_ROOT$/.oxfmtrc.json"
-      ],
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/.oxfmtrc.json"],
       "outputs": [],
       "outputLogs": "errors-only"
     },
@@ -111,10 +72,7 @@
       "cache": false
     },
     "lint": {
-      "dependsOn": [
-        "transit",
-        "typegen"
-      ],
+      "dependsOn": ["transit", "typegen"],
       "inputs": [
         "$TURBO_DEFAULT$",
         "src/**/*.ts",
@@ -133,9 +91,7 @@
     },
     "lint:fix": {
       "cache": false,
-      "dependsOn": [
-        "typegen"
-      ]
+      "dependsOn": ["typegen"]
     },
     "db:generate": {
       "cache": false,
