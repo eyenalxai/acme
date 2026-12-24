@@ -89,8 +89,6 @@ const frontendOverrides: OverridesConfig = [
 
 const webIgnorePatterns = [...baseIgnorePatterns, "src/components/ui/**"]
 
-const uiIgnorePatterns = [...baseIgnorePatterns, "src/components/**"]
-
 export {
   frontendJsPlugins,
   frontendOverrides,
@@ -98,6 +96,5 @@ export {
   frontendRules,
   frontendSettings,
   startConventionFileOverrides,
-  uiIgnorePatterns,
   webIgnorePatterns,
 }

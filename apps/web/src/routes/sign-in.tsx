@@ -1,12 +1,18 @@
-import { Alert, AlertDescription, AlertTitle } from "@acme/ui/components/alert"
-import { Button } from "@acme/ui/components/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@acme/ui/components/card"
-import { Spinner } from "@acme/ui/components/spinner"
 import { createFileRoute } from "@tanstack/react-router"
 import { TriangleAlertIcon } from "lucide-react"
 import { useState } from "react"
 
 import { GithubMark } from "@/components/github-mark"
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/zujian/alert"
+import { Button } from "@/components/ui/zujian/button"
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/zujian/card"
+import { Spinner } from "@/components/ui/zujian/spinner"
 import { redirectToApp, sessionQueryOptions, signInWithGithub } from "@/lib/session"
 
 const SignInPage = () => {

@@ -2,10 +2,12 @@
 
 A full-stack web-app starter with no product domain. TanStack Start and React 19 run in
 the browser. Effect v4, oRPC, Drizzle and Better Auth run on the server. varlock manages
-the environment, ui-sdk provides the component behaviors behind `@acme/ui`, and Bun and Turbo
-provide the tooling. The Notes example is the end-to-end reference that shows how to wire a
-feature. [AGENTS.md](./AGENTS.md) is the operating manual. The public `/components`
-route shows every component and its states on one page.
+the environment, ui-sdk provides the component behaviors behind the shadcn-installed kit,
+and Bun and Turbo provide the tooling. The Notes example is the end-to-end reference that
+shows how to wire a feature. [AGENTS.md](./AGENTS.md) is the operating manual. The
+component kit, showcase and shadcn registry live at
+[eyenalxai/zujian](https://github.com/eyenalxai/zujian); acme installs the components it
+uses from that registry with the shadcn CLI.
 
 ## Requirements
 
@@ -80,7 +82,6 @@ Otherwise use the main checkout for sign-in.
 ## Checks
 
 ```bash
-bun run check          # format, lint, typecheck and test every workspace
-bun run test           # run the workspace tests
+bun run check          # format, lint and typecheck every workspace
 bun run check:env      # validate the environment and scan the source for leaks
 ```

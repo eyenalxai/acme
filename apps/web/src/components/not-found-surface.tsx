@@ -1,4 +1,7 @@
-import { Button } from "@acme/ui/components/button"
+import { Link } from "@tanstack/react-router"
+import { ArrowLeftIcon, CompassIcon } from "lucide-react"
+
+import { Button } from "@/components/ui/zujian/button"
 import {
   Empty,
   EmptyContent,
@@ -6,9 +9,7 @@ import {
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
-} from "@acme/ui/components/empty"
-import { Link } from "@tanstack/react-router"
-import { ArrowLeftIcon, CompassIcon } from "lucide-react"
+} from "@/components/ui/zujian/empty"
 
 const NotFoundSurface = () => (
   <div className="mx-auto flex min-h-[60svh] w-full max-w-5xl items-center justify-center px-6 py-24">

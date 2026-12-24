@@ -1,5 +1,6 @@
-import { Button } from "@acme/ui/components/button"
 import { createFileRoute, Link } from "@tanstack/react-router"
+
+import { Button } from "@/components/ui/zujian/button"
 
 const HomePage = () => (
   <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col justify-center gap-8 px-6 py-24">

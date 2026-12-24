@@ -1,21 +1,21 @@
 import type { SubmitEvent } from "react"
 
-import { Button } from "@acme/ui/components/button"
+import { useMutation, useQueryClient, useSuspenseQuery } from "@tanstack/react-query"
+import { createFileRoute } from "@tanstack/react-router"
+import { PlusIcon, StickyNoteIcon, Trash2Icon } from "lucide-react"
+import { useState } from "react"
+
+import { Button } from "@/components/ui/zujian/button"
 import {
   Empty,
   EmptyDescription,
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
-} from "@acme/ui/components/empty"
-import { Input } from "@acme/ui/components/input"
-import { Item, ItemActions, ItemContent, ItemTitle } from "@acme/ui/components/item"
-import { Spinner } from "@acme/ui/components/spinner"
-import { useMutation, useQueryClient, useSuspenseQuery } from "@tanstack/react-query"
-import { createFileRoute } from "@tanstack/react-router"
-import { PlusIcon, StickyNoteIcon, Trash2Icon } from "lucide-react"
-import { useState } from "react"
-
+} from "@/components/ui/zujian/empty"
+import { Input } from "@/components/ui/zujian/input"
+import { Item, ItemActions, ItemContent, ItemTitle } from "@/components/ui/zujian/item"
+import { Spinner } from "@/components/ui/zujian/spinner"
 import { orpc } from "@/lib/orpc"
 
 const NotesPage = () => {

@@ -13,12 +13,7 @@
     },
     "typegen": {
       "dependsOn": ["transit"],
-      "inputs": [
-        "$TURBO_DEFAULT$",
-        "src/routes/**",
-        "vite.config.*",
-        "tsr.config.json"
-      ],
+      "inputs": ["$TURBO_DEFAULT$", "src/routes/**", "vite.config.*", "tsr.config.json"],
       "outputs": ["src/routeTree.gen.ts"]
     },
     "typecheck": {
@@ -33,34 +28,10 @@
       ],
       "outputs": []
     },
-    "test": {
-      "dependsOn": ["transit", "typegen"],
-      "inputs": [
-        "$TURBO_DEFAULT$",
-        "src/**/*.ts",
-        "src/**/*.tsx",
-        "tsconfig.json",
-        "bunfig.toml",
-        "$TURBO_ROOT$/.env.schema",
-        "$TURBO_ROOT$/packages/typescript-config/**"
-      ],
-      "outputs": []
-    },
     "build": {
       "dependsOn": ["transit", "typegen"],
-      "env": [
-        "APP_ENV",
-        "NODE_ENV",
-        "VARLOCK_ENV",
-        "APP_URL",
-        "GITHUB_CLIENT_ID"
-      ],
-      "passThroughEnv": [
-        "DATABASE_URL",
-        "BETTER_AUTH_SECRET",
-        "GITHUB_CLIENT_SECRET",
-        "OP_TOKEN"
-      ],
+      "env": ["APP_ENV", "NODE_ENV", "VARLOCK_ENV", "APP_URL", "GITHUB_CLIENT_ID"],
+      "passThroughEnv": ["DATABASE_URL", "BETTER_AUTH_SECRET", "GITHUB_CLIENT_SECRET", "OP_TOKEN"],
       "inputs": [
         "$TURBO_DEFAULT$",
         "src/**",

@@ -1,7 +1,14 @@
-import { Button } from "@acme/ui/components/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@acme/ui/components/card"
 import { Link, createFileRoute } from "@tanstack/react-router"
 import { ArrowRightIcon } from "lucide-react"
+
+import { Button } from "@/components/ui/zujian/button"
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/zujian/card"
 
 const HomePage = () => (
   <div className="mx-auto flex w-full max-w-5xl flex-1 items-center justify-center px-6 py-16">

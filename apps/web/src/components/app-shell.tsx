@@ -1,6 +1,11 @@
 import type { ReactNode } from "react"
 
-import { Avatar, AvatarFallback, AvatarImage } from "@acme/ui/components/avatar"
+import { Link } from "@tanstack/react-router"
+import { ChevronsUpDownIcon, HouseIcon, LogOutIcon, StickyNoteIcon } from "lucide-react"
+import { useState } from "react"
+
+import { ThemeToggle } from "@/components/theme-toggle"
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/zujian/avatar"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -9,7 +14,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@acme/ui/components/dropdown-menu"
+} from "@/components/ui/zujian/dropdown-menu"
 import {
   Sidebar,
   SidebarContent,
@@ -23,13 +28,8 @@ import {
   SidebarMenuItem,
   SidebarProvider,
   SidebarTrigger,
-} from "@acme/ui/components/sidebar"
-import { Spinner } from "@acme/ui/components/spinner"
-import { Link } from "@tanstack/react-router"
-import { ChevronsUpDownIcon, HouseIcon, LogOutIcon, StickyNoteIcon } from "lucide-react"
-import { useState } from "react"
-
-import { ThemeToggle } from "@/components/theme-toggle"
+} from "@/components/ui/zujian/sidebar"
+import { Spinner } from "@/components/ui/zujian/spinner"
 
 type AppShellUser = {
   name: string
