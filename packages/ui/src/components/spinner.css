@@ -1,6 +1,0 @@
-@media (prefers-reduced-motion: reduce) {
-  [data-slot="spinner"] {
-    animation-duration: 1.5s !important;
-    animation-iteration-count: infinite !important;
-  }
-}

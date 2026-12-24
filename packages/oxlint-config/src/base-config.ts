@@ -160,7 +160,7 @@ const schemaFileOverrides: OverridesConfig = [
   },
 ]
 
-const rootIgnorePatterns = [...baseIgnorePatterns, "packages/ui/src/components/**"]
+const rootIgnorePatterns = [...baseIgnorePatterns]
 
 export {
   baseIgnorePatterns,

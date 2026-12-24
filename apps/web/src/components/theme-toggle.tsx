@@ -1,6 +1,6 @@
-import { Button } from "@acme/ui/components/button"
 import { MoonIcon, SunIcon } from "lucide-react"
 
+import { Button } from "@/components/ui/zujian/button"
 import { applyTheme, getDocumentTheme } from "@/lib/theme"
 
 const handleToggle = (): void => {

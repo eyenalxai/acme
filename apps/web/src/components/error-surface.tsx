@@ -1,6 +1,8 @@
 import type { ErrorComponentProps } from "@tanstack/react-router"
 
-import { Button } from "@acme/ui/components/button"
+import { RotateCcwIcon, TriangleAlertIcon } from "lucide-react"
+
+import { Button } from "@/components/ui/zujian/button"
 import {
   Empty,
   EmptyContent,
@@ -8,8 +10,7 @@ import {
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
-} from "@acme/ui/components/empty"
-import { RotateCcwIcon, TriangleAlertIcon } from "lucide-react"
+} from "@/components/ui/zujian/empty"
 
 const describeError = (error: unknown): string =>
   error instanceof Error

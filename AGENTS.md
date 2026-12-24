@@ -31,4 +31,4 @@
 - When the directory already names the concept (singular or plural), drop the redundant prefix in place: `users/user-card.tsx` becomes `users/card.tsx`.
 - A file named exactly after the prefix (or its plural) stays as the entry file next to the group directory: `report.ts` next to `report/`.
 - React hook files keep the `use-` prefix; only the domain prefix after it is grouped or dropped: `use-report-filter-options.ts` becomes `report/filter/use-options.ts`.
-- Imports across workspace files use the workspace aliases (`@/*` inside `apps/web`, `@acme/*` package subpaths, `#*` inside workspace packages, `#scripts/*` inside root scripts, and `#components/*`/`#hooks/*`/`#lib/*` inside `@acme/ui`); relative imports are lint errors.
+- Imports across workspace files use the workspace aliases (`@/*` inside `apps/web`, `@acme/*` package subpaths, `#*` inside workspace packages, and `#scripts/*` inside root scripts); relative imports are lint errors. Components installed from the zujian registry live under `apps/web/src/components/ui/zujian` and supporting modules under `src/lib/zujian` and `src/hooks/zujian`.

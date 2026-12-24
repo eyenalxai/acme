@@ -2,7 +2,6 @@ import type { QueryClient } from "@tanstack/react-query"
 import type { ErrorComponentProps } from "@tanstack/react-router"
 import type { ReactNode } from "react"
 
-import { Spinner } from "@acme/ui/components/spinner"
 import {
   HeadContent,
   Outlet,
@@ -16,6 +15,7 @@ import type { Theme } from "@/lib/theme"
 import { ErrorSurface } from "@/components/error-surface"
 import { NotFoundSurface } from "@/components/not-found-surface"
 import { Toaster } from "@/components/toaster"
+import { Spinner } from "@/components/ui/zujian/spinner"
 import { themeInitScript } from "@/lib/theme"
 import appCss from "@/styles/app.css?url"
 
